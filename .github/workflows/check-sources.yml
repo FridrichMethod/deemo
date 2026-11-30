@@ -33,7 +33,9 @@ jobs:
     # Installs packages from PyPI and parses wiki responses, so it gets a read-only token and keeps no
     # credentials on disk. Only the new snapshot files leave this job, as an artifact.
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Discovery takes a minute when BWIKI's other CDN answers it and about eleven when EdgeOne does: fetch_wikis.py
+    # then waits ten and a half minutes before its sixth request, and after a block it asks again for 45 more.
+    timeout-minutes: 90
     permissions:
       contents: read
     outputs:

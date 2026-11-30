@@ -15,6 +15,7 @@ import json
 import math
 import os
 import re
+import sys
 import threading
 import time
 import unicodedata
@@ -54,11 +55,34 @@ RETRY_STATUSES = {429, 500, 502, 503, 504, 567}
 ATTEMPTS = 3
 # Rate limiting outlasts a server hiccup, so these statuses get RATE_LIMIT_ATTEMPTS attempts, counted apart from the
 # other errors (see retried()), and without a Retry-After the waits start at RATE_LIMIT_DELAY seconds and double up to
-# MAX_RETRY_AFTER (5, 10, 20, 30 and 30 s).
+# MAX_RETRY_AFTER (5, 10, 20, 30 and 30 s), which also caps a Retry-After so that a run stays bounded. A host of
+# EDGEONE_QUOTA has a schedule of its own (see rate_limit_schedule()).
 RATE_LIMITED = {429, 567}
 RATE_LIMIT_ATTEMPTS = 6
 RATE_LIMIT_DELAY = 5
-MAX_RETRY_AFTER = 30  # seconds; a longer Retry-After is capped so a run stays bounded
+MAX_RETRY_AFTER = 30
+# BWIKI's API host resolves by turns to Tencent EdgeOne and to another CDN. Measured from GitHub's runners on
+# 2026-11-30, EdgeOne answered five API requests of an address and blocked the sixth with HTTP 567 whether the six were
+# sent within 5 s or over 5 minutes, also over one keep-alive connection; nine requests sent 125 s apart were all
+# answered. A blocked address was still blocked 20 minutes later and answered again after 30, for five requests more.
+# The other CDN answered every request. Discovery sends BWIKI nine requests, so it used to be blocked whenever EdgeOne
+# answered them (the source checks of 2026-10-19, 2026-10-26, 2026-11-09 and 2026-11-30). EDGEONE_QUOTA is the most a
+# host is asked for, as (requests, seconds): the five requests within the ten minutes measured, and half a minute more.
+# Only the requests that EdgeOne answered count, by EDGEONE_HEADER, its request ID on every answer, and those that got
+# no answer. See await_quota() and count_request().
+EDGEONE_HEADER = "EO-LOG-UUID"
+EDGEONE_QUOTA = {"wiki.biligame.com": (5, 630)}
+EDGEONE_REQUESTS = defaultdict(list)  # host: time.monotonic() at each of the latest requests that count
+QUOTA_LOCK = threading.Lock()
+# A request to a host of EDGEONE_QUOTA that is rate limited all the same gets EDGEONE_ATTEMPTS attempts and waits
+# EDGEONE_WAIT seconds before each further one (2,700 s in all), which also caps a Retry-After there. Discovery needs
+# every one of these requests, and EdgeOne blocked an address for up to 30 minutes, or 35 when this script asked again
+# every five minutes from 10 s into the block: a request sent while more than five came within the ten minutes seems
+# to start the block anew, which the first two attempts here can do, so a block may last 40 minutes from its start.
+# The attempts go on for 45, they are far fewer than EdgeOne answers, and one of them is answered as soon as the host
+# name resolves to BWIKI's other CDN, which took up to ten minutes.
+EDGEONE_ATTEMPTS = 10
+EDGEONE_WAIT = 300
 TIMEOUT = (10, 25)  # seconds to connect, and to wait for each read
 # A request follows at most this many redirects, each checked like the first URL (see download_allowed() and get()).
 MAX_REDIRECTS = 5
@@ -127,10 +151,10 @@ def http_status(error):
     return error.response.status_code if isinstance(error, requests.HTTPError) else None
 
 
-def retry_delay(error, attempt):
+def retry_delay(error, attempt, first, longest):
     """Seconds to wait before the next attempt, where attempt counts (from 0) the earlier failures of error's kind (see
-    retried()): the server's Retry-After (seconds or an HTTP date), capped at MAX_RETRY_AFTER, or else exponential
-    backoff, from RATE_LIMIT_DELAY seconds for a RATE_LIMITED status and from 1 second for any other error."""
+    retried()): the server's Retry-After (seconds or an HTTP date), or else exponential backoff from first seconds for
+    a RATE_LIMITED status, either one capped at longest; for any other error without a Retry-After, 1 s, then 2 s."""
     response = getattr(error, "response", None)
     value = response.headers.get("Retry-After") if response is not None else None
     if value:
@@ -142,31 +166,61 @@ def retry_delay(error, attempt):
             except (TypeError, ValueError):
                 seconds = math.nan
         if not math.isnan(seconds):
-            return min(max(seconds, 0.0), MAX_RETRY_AFTER)
+            return min(max(seconds, 0.0), longest)
     if http_status(error) in RATE_LIMITED:
-        return min(RATE_LIMIT_DELAY * 2**attempt, MAX_RETRY_AFTER)
+        return min(first * 2**attempt, longest)
     return min(2**attempt, 8)
 
 
-def retried(call, *args, **kwargs):
-    """call(*args, **kwargs), called again after a connection error, a timeout or an HTTP error whose status is in
-    RETRY_STATUSES, waiting retry_delay() in between; any other HTTP error is raised at once. Rate limiting (a
-    RATE_LIMITED status) and the other retried errors are counted apart: the error that is the RATE_LIMIT_ATTEMPTS-th
-    of the one kind or the ATTEMPTS-th of the other is raised, so call is made at most
-    ATTEMPTS + RATE_LIMIT_ATTEMPTS - 1 times."""
+def report(message):
+    """A line on standard error about a wait, before a failed request is made again or for a host's quota, so that a
+    run's log shows what the run waited for and how long (standard output keeps the progress lines and a full run's
+    JSON summary)."""
+    print(message, file=sys.stderr, flush=True)
+
+
+def failed_request(error):
+    """A requests error for a log line, without the URL's query (a batch of 30 titles): the status and host of an
+    HTTPError ("HTTP 567 from wiki.biligame.com"), else the error's class and, if requests names it, the host."""
+    status = http_status(error)
+    url = getattr(error.response if status is not None else error.request, "url", None)
+    host = urlsplit(url).hostname if isinstance(url, str) else None
+    return (f"HTTP {status}" if status is not None else type(error).__name__) + (f" from {host}" if host else "")
+
+
+def rate_limit_schedule(host):
+    """What a request to host gets after rate limiting, as (attempts, first wait, longest wait) in seconds: for a host
+    of EDGEONE_QUOTA, EDGEONE_ATTEMPTS attempts EDGEONE_WAIT apart; for any other, RATE_LIMIT_ATTEMPTS attempts from
+    RATE_LIMIT_DELAY to MAX_RETRY_AFTER apart. The longest wait also caps a Retry-After (see retry_delay())."""
+    if host in EDGEONE_QUOTA:
+        return EDGEONE_ATTEMPTS, EDGEONE_WAIT, EDGEONE_WAIT
+    return RATE_LIMIT_ATTEMPTS, RATE_LIMIT_DELAY, MAX_RETRY_AFTER
+
+
+def retried(call, *args, schedule):
+    """call(*args), called again after a connection error, a timeout or an HTTP error whose status is in
+    RETRY_STATUSES, waiting retry_delay() in between and saying so with report(); any other HTTP error is raised at
+    once. schedule is a rate_limit_schedule(): rate limiting (a RATE_LIMITED status) and the other retried errors are
+    counted apart, and the error that is the schedule's attempts-th of the one kind or the ATTEMPTS-th of the other is
+    raised, so call is made at most ATTEMPTS + the schedule's attempts - 1 times."""
+    rate_limit_attempts, first, longest = schedule
     failures = Counter()  # the failed calls so far, keyed by whether they were rate limited
     while True:
         try:
-            return call(*args, **kwargs)
+            return call(*args)
         except requests.RequestException as error:
             status = http_status(error)
             if status is not None and status not in RETRY_STATUSES:
                 raise
             limited = status in RATE_LIMITED
-            if failures[limited] + 1 >= (RATE_LIMIT_ATTEMPTS if limited else ATTEMPTS):
+            limit = rate_limit_attempts if limited else ATTEMPTS
+            if failures[limited] + 1 >= limit:
                 raise
-            time.sleep(retry_delay(error, failures[limited]))
+            delay = retry_delay(error, failures[limited], first, longest)
             failures[limited] += 1
+            kind = "rate-limited attempt" if limited else "failed attempt"
+            report(f"{failed_request(error)}: {kind} {failures[limited]} of {limit}, the next one in {delay:g} s")
+            time.sleep(delay)
 
 
 def on_host(url, host):
@@ -212,13 +266,47 @@ def close_redirect(response, *args, **kwargs):
         response.close()
 
 
+def await_quota(host):
+    """Waits until EdgeOne would answer one more request to host, a host of EDGEONE_QUOTA: until fewer requests than
+    the quota's count (see count_request()) within the quota's seconds, and says so with report() unless the wait is
+    under a second. The wait comes before it is known which CDN answers next, and no host waits while only the other
+    CDN has answered. It holds for requests made one after another, as the callers of get() make them: a request
+    still on its way is not counted, so several threads asking at once could pass together."""
+    if host not in EDGEONE_QUOTA:
+        return
+    requests_allowed, seconds = EDGEONE_QUOTA[host]
+    with QUOTA_LOCK:
+        counted = EDGEONE_REQUESTS[host]
+        wait = counted[-requests_allowed] + seconds - time.monotonic() if len(counted) >= requests_allowed else 0
+    if wait >= 1:
+        report(
+            f"EdgeOne answered {requests_allowed} requests to {host} within {seconds} s, as many as it answers:"
+            f" the next request in {wait:.0f} s"
+        )
+    if wait > 0:
+        time.sleep(wait)
+
+
+def count_request(url, response=None):
+    """Counts a request of url towards the quota of url's host if EdgeOne answered it, a refusal included, or if it
+    got no answer (response None): it may have reached EdgeOne all the same. An answer of the host's other CDN is not
+    counted. Only as many requests as the quota's are kept."""
+    host = urlsplit(url).hostname
+    if host in EDGEONE_QUOTA and (response is None or EDGEONE_HEADER in response.headers):
+        with QUOTA_LOCK:
+            counted = EDGEONE_REQUESTS[host]
+            counted.append(time.monotonic())
+            del counted[: -EDGEONE_QUOTA[host][0]]
+
+
 def send(url, headers, **options):
     """requests.get(url) with HEADERS and headers, this script's timeout and options, streamed and following no redirect;
     a redirect response is closed before its body is read (see close_redirect()). requests still reads its Location
     (Session.send prepares the request Response.next would send) and raises UnicodeDecodeError, which is no
-    RequestException, for a Location that is not UTF-8 before it returns the response: that is raised as not_utf8()."""
+    RequestException, for a Location that is not UTF-8 before it returns the response: that is raised as not_utf8().
+    The request is counted towards its host's quota, whether it was answered or failed (see count_request())."""
     try:
-        return requests.get(
+        response = requests.get(
             url,
             headers={**HEADERS, **headers},
             timeout=TIMEOUT,
@@ -228,13 +316,21 @@ def send(url, headers, **options):
             **options,
         )
     except UnicodeDecodeError as error:
+        count_request(url)
         raise not_utf8(bytes(error.object).decode("latin-1")) from None
+    except requests.RequestException:
+        count_request(url)
+        raise
+    count_request(url, response)
+    return response
 
 
 def page_response(url, params, headers):
     """One request of get(), following no redirect, its body read here up to MAX_RESPONSE_BYTES, so a connection lost
     mid-body is retried like any other request. A response that is not a redirect is returned with the bytes read as
-    its body (see with_body())."""
+    its body (see with_body()). Every one of these requests, also one that retried() makes again, first waits for its
+    host's quota of EdgeOne answers, if it has one (see await_quota())."""
+    await_quota(urlsplit(url).hostname)
     response = send(url, headers or {}, params=params)
     try:
         response.raise_for_status()
@@ -249,12 +345,14 @@ def get(url, *, params=None, headers=None):
 
     Redirects are followed by hand (see redirect_target()), at most MAX_REDIRECTS of them and only to https URLs on url's
     own host, and the body is read up to MAX_RESPONSE_BYTES; otherwise RefusedDownload is raised before anything more is
-    requested or read. Connection errors and RETRY_STATUSES are retried (see retried())."""
+    requested or read. Connection errors and RETRY_STATUSES are retried (see retried()), rate limiting on the schedule
+    of url's host (see rate_limit_schedule()). Every request waits for its host's quota of EdgeOne answers, if it has
+    one (see page_response())."""
     host = urlsplit(url).hostname
     for _ in range(MAX_REDIRECTS + 1):
         if not on_host(url, host):
             raise RefusedDownload(f"Refusing a request off {host}: {url!r}")
-        response = retried(page_response, url, params, headers)
+        response = retried(page_response, url, params, headers, schedule=rate_limit_schedule(host))
         if not response.is_redirect:
             return response
         url, params = redirect_target(response), None  # the Location carries its own query
@@ -324,7 +422,7 @@ def get_image(source, url, headers):
     for _ in range(MAX_REDIRECTS + 1):
         if not download_allowed(source, url):
             raise RefusedDownload(f"Refusing a download URL outside the wiki's image path: {url!r}")
-        response, body = retried(image_response, url, headers)
+        response, body = retried(image_response, url, headers, schedule=rate_limit_schedule(urlsplit(url).hostname))
         if body is not None:
             return response, body
         url = redirect_target(response)
