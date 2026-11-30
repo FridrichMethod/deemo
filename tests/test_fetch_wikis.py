@@ -227,6 +227,8 @@ class FetcherRun(unittest.TestCase):
             patch.object(fetch.requests, "get", self.web),
             patch.object(fetch.time, "sleep", self.sleeps.append),
             patch.object(fetch, "report", self.reports.append),
+            # No test starts with requests that an earlier one counted towards the quota of BWIKI's API host.
+            patch.object(fetch, "EDGEONE_REQUESTS", collections.defaultdict(list)),
             patch.object(fetch, "fetch_illustrator_index", lambda manifest: None),
         ):
             patcher.start()
@@ -839,21 +841,46 @@ class GetTests(FetcherRun):
 
 
 class RetryTests(FetcherRun):
-    """The retries of a page read, get(): of an image download, only the rate-limited attempts and their waits differ
+    """The retries of get() for BWIKI's API host, whose rate limiting has a schedule of its own, and for any other
+    host (OTHER). An image download retries like any other host
     (DownloadGuardTests.test_rate_limiting_fails_the_candidate_without_trying_its_other_urls)."""
 
     URL = "https://wiki.biligame.com/deemo/api.php"
-    # The waits after each rate-limited attempt of a page read but the last.
-    PAGE_WAITS = [300] * 9
+    OTHER = fetch.SOURCES["fandom"]["api_url"]
+    # The waits after each rate-limited attempt but the last: of a request to BWIKI's API host, and of any other.
+    EDGEONE_WAITS = [300] * 9
+    WAITS = [5, 10, 20, 30, 30]
 
     def setUp(self):
         super().setUp()
         self.web.limit = 20  # retried() loops until it returns or raises; a broken bound fails here instead of hanging
 
-    def restart(self, route):
+    def restart(self, route, url=URL):
         for log in (self.web.calls, self.sleeps, self.reports):
             log.clear()
-        self.web.routes[self.URL] = route
+        self.web.routes[url] = route
+
+    def test_only_a_host_with_an_edgeone_quota_has_the_long_schedule(self):
+        """The 45 minutes are for the host that EdgeOne blocks for 30: a Fandom API query, the DeemoSongs mapping, the
+        illustrator index and an image download still give up after 95 s, and a Retry-After stays capped at 30 s."""
+        long = (fetch.EDGEONE_ATTEMPTS, fetch.EDGEONE_WAIT, fetch.EDGEONE_WAIT)
+        short = (fetch.RATE_LIMIT_ATTEMPTS, fetch.RATE_LIMIT_DELAY, fetch.MAX_RETRY_AFTER)
+        self.assertEqual((long, short), ((10, 300, 300), (6, 5, 30)))
+        for host in fetch.EDGEONE_QUOTA:
+            self.assertEqual(fetch.rate_limit_schedule(host), long)
+        for host in ("deemo.fandom.com", "raw.githubusercontent.com", "wikiwiki.jp", "patchwiki.biligame.com", None):
+            self.assertEqual(fetch.rate_limit_schedule(host), short)
+        for status in (429, 567):
+            with self.subTest(status=status):
+                self.restart((status, b"", {}), self.OTHER)
+                with self.assertRaises(requests.HTTPError):
+                    fetch.get(self.OTHER)
+                self.assertEqual((len(self.web.calls), self.sleeps), (len(self.WAITS) + 1, self.WAITS))
+        self.restart(
+            [(429, b"", {"Retry-After": "86400"}), (503, b"", {"Retry-After": "86400"}), (200, b"", {})], self.OTHER
+        )
+        fetch.get(self.OTHER)
+        self.assertEqual(self.sleeps, [fetch.MAX_RETRY_AFTER, fetch.MAX_RETRY_AFTER])
 
     def test_bwiki_edgeone_567_is_retried(self):
         self.web.routes[self.URL] = [(567, b"", {}), (200, b"{}", {})]
@@ -864,9 +891,9 @@ class RetryTests(FetcherRun):
         # The source check of 2026-10-19 stopped at a third 567 in a row from BWIKI, 1 s and 2 s after the first.
         for status in (429, 567):
             with self.subTest(status=status):
-                self.restart([(status, b"", {})] * len(self.PAGE_WAITS) + [(200, b"{}", {})])
+                self.restart([(status, b"", {})] * len(self.EDGEONE_WAITS) + [(200, b"{}", {})])
                 self.assertEqual(fetch.get(self.URL).content, b"{}")
-                self.assertEqual((len(self.web.calls), self.sleeps), (len(self.PAGE_WAITS) + 1, self.PAGE_WAITS))
+                self.assertEqual((len(self.web.calls), self.sleeps), (len(self.EDGEONE_WAITS) + 1, self.EDGEONE_WAITS))
 
     def test_a_page_read_outlasts_the_block_measured_on_bwiki(self):
         """The source checks of 2026-10-26, 2026-11-09 and 2026-11-30 stopped at a sixth 567 in a row, 95 s after the
@@ -876,8 +903,8 @@ class RetryTests(FetcherRun):
         seventh attempt, 30 minutes on, and answered at the eighth, 35 minutes on, then the last attempt there was. A
         page read asks again every five minutes, twice in the ten minutes over which EdgeOne answers five requests,
         and still once after the 40 minutes that a block may last if those first attempts start it anew."""
-        self.assertEqual(fetch.PAGE_RATE_LIMIT_ATTEMPTS, len(self.PAGE_WAITS) + 1)
-        self.assertEqual(set(self.PAGE_WAITS), {fetch.PAGE_RATE_LIMIT_WAIT})
+        self.assertEqual(fetch.EDGEONE_ATTEMPTS, len(self.EDGEONE_WAITS) + 1)
+        self.assertEqual(set(self.EDGEONE_WAITS), {fetch.EDGEONE_WAIT})
         block = 30 * 60
         for answered_after, asked_at in (
             (600, [0, 300, 600]),  # the other CDN takes over ten minutes later
@@ -897,7 +924,7 @@ class RetryTests(FetcherRun):
                 self.assertEqual(asked, asked_at)
         # A block that every attempt of its first ten minutes started anew ends 40 minutes after the first attempt at
         # the latest: one more attempt comes after that.
-        self.assertGreater(sum(self.PAGE_WAITS), block + 600)
+        self.assertGreater(sum(self.EDGEONE_WAITS), block + 600)
 
     def test_retry_after_is_honoured_up_to_a_cap(self):
         self.web.routes[self.URL] = [
@@ -907,7 +934,7 @@ class RetryTests(FetcherRun):
             (200, b"", {}),
         ]
         fetch.get(self.URL)
-        self.assertEqual(self.sleeps, [7, fetch.PAGE_RATE_LIMIT_WAIT, fetch.PAGE_RATE_LIMIT_WAIT])
+        self.assertEqual(self.sleeps, [7, fetch.EDGEONE_WAIT, fetch.EDGEONE_WAIT])
 
     def test_retry_after_may_be_an_http_date(self):
         when = email.utils.format_datetime(datetime.now(timezone.utc) + timedelta(seconds=20), usegmt=True)
@@ -919,8 +946,8 @@ class RetryTests(FetcherRun):
         for route, error, sleeps in (
             ((503, b"", {}), requests.HTTPError, [1, 2]),
             (None, requests.ConnectionError, [1, 2]),  # FakeWeb answers a URL without a route as if offline
-            ((429, b"", {}), requests.HTTPError, self.PAGE_WAITS),
-            ((567, b"", {}), requests.HTTPError, self.PAGE_WAITS),
+            ((429, b"", {}), requests.HTTPError, self.EDGEONE_WAITS),
+            ((567, b"", {}), requests.HTTPError, self.EDGEONE_WAITS),
             ((404, b"", {}), requests.HTTPError, []),
         ):
             with self.subTest(route=route):
@@ -930,15 +957,15 @@ class RetryTests(FetcherRun):
                 self.assertEqual((len(self.web.calls), self.sleeps), (len(sleeps) + 1, sleeps))
 
     def test_rate_limiting_and_other_errors_are_counted_apart(self):
-        """Each kind of failure has its own attempts and its own waits, whatever came before it, so a page read is
-        requested at most ATTEMPTS + PAGE_RATE_LIMIT_ATTEMPTS - 1 times."""
+        """Each kind of failure has its own attempts and its own waits, whatever came before it, so BWIKI's API host
+        is asked at most ATTEMPTS + EDGEONE_ATTEMPTS - 1 times for one request."""
         limited, server = (567, b"", {}), (503, b"", {})
         for route, sleeps in (
             ([limited, limited, server, (200, b"{}", {})], [300, 300, 1]),
             ([server, server, limited, limited, limited, (200, b"{}", {})], [1, 2, 300, 300, 300]),
             ([limited] * 3 + [server], [300, 300, 300, 1, 2]),  # the third 503 in a row ends it
-            ([server] * 2 + [limited] * 9 + [server], [1, 2, *self.PAGE_WAITS]),
-            ([server] * 2 + [limited], [1, 2, *self.PAGE_WAITS]),  # the tenth 567 ends it
+            ([server] * 2 + [limited] * 9 + [server], [1, 2, *self.EDGEONE_WAITS]),
+            ([server] * 2 + [limited], [1, 2, *self.EDGEONE_WAITS]),  # the tenth 567 ends it
         ):
             with self.subTest(route=route):
                 self.restart(list(route))  # FakeWeb pops the responses it serves; the subtest keeps the whole route
@@ -948,7 +975,7 @@ class RetryTests(FetcherRun):
                     with self.assertRaises(requests.HTTPError):
                         fetch.get(self.URL)
                 self.assertEqual((len(self.web.calls), self.sleeps), (len(sleeps) + 1, sleeps))
-        self.assertEqual(len(self.web.calls), fetch.ATTEMPTS + fetch.PAGE_RATE_LIMIT_ATTEMPTS - 1)
+        self.assertEqual(len(self.web.calls), fetch.ATTEMPTS + fetch.EDGEONE_ATTEMPTS - 1)
 
     def test_every_wait_is_reported_without_the_query(self):
         """A run's log says what each wait was for: the status and host (or the error's class), which attempt of its
@@ -1022,7 +1049,6 @@ class QuotaTests(FetcherRun):
 
         for patcher in (
             patch.object(fetch, "time", self.clock),
-            patch.object(fetch, "EDGEONE_ANSWERS", collections.defaultdict(list)),
             patch.object(fetch.requests, "get", timed),
         ):
             patcher.start()
@@ -1093,6 +1119,19 @@ class QuotaTests(FetcherRun):
         fetch.get(self.API)
         self.assertEqual((self.clock.sleeps, self.reports), ([0.25], []))
 
+    def test_a_request_without_an_answer_counts(self):
+        """A timeout or a lost connection may come after EdgeOne received the request, so it counts like an answer of
+        EdgeOne; retried() makes the request again after its 1 s and 2 s."""
+        self.answer(self.EDGEONE)
+        for _ in range(3):
+            fetch.get(self.API)
+        self.web.routes[self.API] = None  # FakeWeb answers a URL without a route as if offline
+        with self.assertRaises(requests.ConnectionError):
+            fetch.get(self.API)
+        # Three answers and two failures make five; the third attempt waits until 630 s after the first answer.
+        self.assertEqual(self.clock.sleeps, [1, 2, 1 + 630 - 8])
+        self.assertEqual(self.asked, [0, 1, 2, 3, 5, 631])
+
     def test_an_answer_older_than_the_time_no_longer_counts(self):
         self.answer(self.EDGEONE)
         for _ in range(5):
@@ -1150,7 +1189,8 @@ class QuotaTests(FetcherRun):
         self.assertEqual((len(self.asked), self.clock.sleeps), (12, []))
 
     def test_threads_share_one_count(self):
-        """A count read and written by several threads at once still lets no sixth request out early."""
+        """Requests that several threads count at once are all kept, so the request after them waits. (Requests still
+        on their way are not counted: six threads asking at once would all pass, and get() is not used that way.)"""
         self.answer(self.EDGEONE)
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
             for future in [executor.submit(fetch.get, self.API) for _ in range(5)]:
@@ -2211,8 +2251,8 @@ class DocumentationTests(unittest.TestCase):
 
     def test_the_retries_are_documented_as_they_are_made(self):
         """docs/sources-wikis.md and its Chinese mirror state which errors are retried, how many attempts each kind
-        gets for an image download and for any other request, the waits retry_delay() puts between them when the server
-        sends no Retry-After, the cap of a Retry-After, and that download() tries no other URL after rate limiting."""
+        gets, for BWIKI's API host and for any other, the waits retry_delay() puts between them when the server sends
+        no Retry-After, the cap of a Retry-After, and that download() tries no other URL after rate limiting."""
 
         def waits(status, attempts, first, longest):
             response = requests.Response()
@@ -2225,34 +2265,34 @@ class DocumentationTests(unittest.TestCase):
 
         server = [str(status) for status in sorted(fetch.RETRY_STATUSES - fetch.RATE_LIMITED)]
         self.assertEqual(sorted(fetch.RATE_LIMITED), [429, 567])
-        image = (fetch.RATE_LIMIT_DELAY, fetch.MAX_RETRY_AFTER)
-        page = (fetch.PAGE_RATE_LIMIT_WAIT, fetch.PAGE_RATE_LIMIT_WAIT)
+        ((bwiki, _),) = fetch.EDGEONE_QUOTA.items()
+        attempts, *other = fetch.rate_limit_schedule("deemo.fandom.com")
+        edgeone_attempts, *edgeone = fetch.rate_limit_schedule(bwiki)
         # Neither schedule changes the waits after a server error.
-        server_waits = waits(503, fetch.ATTEMPTS, *image)
-        self.assertEqual(server_waits, waits(503, fetch.ATTEMPTS, *page))
-        image_waits = waits(567, fetch.RATE_LIMIT_ATTEMPTS, *image)
-        (page_wait,) = set(waits(567, fetch.PAGE_RATE_LIMIT_ATTEMPTS, *page))  # the same wait every time
+        server_waits = waits(503, fetch.ATTEMPTS, *other)
+        self.assertEqual(server_waits, waits(503, fetch.ATTEMPTS, *edgeone))
+        limit_waits = waits(567, attempts, *other)
+        (edgeone_wait,) = set(waits(567, edgeone_attempts, *edgeone))  # the same wait every time
         self.assertDocumented(
             {
                 "docs/sources-wikis.md": (
                     f"at most {fetch.ATTEMPTS} attempts on connection errors, timeouts and HTTP {listed(server)}, "
                     f"waiting {listed(server_waits)} s between them",
-                    "on the rate-limit statuses HTTP 429 and BWIKI's EdgeOne 567, counted apart from the other errors, "
-                    f"at most {fetch.RATE_LIMIT_ATTEMPTS} attempts for an image download, "
-                    f"waiting {listed(image_waits)} s, "
-                    f"and at most {fetch.PAGE_RATE_LIMIT_ATTEMPTS} attempts for any other request, {page_wait} s apart",
+                    f"at most {attempts} attempts on the rate-limit statuses HTTP 429 and BWIKI's "
+                    f"EdgeOne 567, waiting {listed(limit_waits)} s, counted apart from the other errors, "
+                    f"or at most {edgeone_attempts} attempts, {edgeone_wait} s apart, for a request to BWIKI's API host",
                     "the server's `Retry-After` replaces any of these waits, "
-                    f"capped at {image[1]} s for an image download and at {page_wait} s for any other request",
+                    f"capped at {other[1]} s, or at {edgeone[1]} s for BWIKI's API host",
                     "each of these waits is reported on standard error",
                     "Rate limiting (HTTP 429 or 567) instead fails the file at once, with no other URL tried",
                 ),
                 "docs/sources-wikis.zh-CN.md": (
                     f"连接错误、超时与 HTTP {'、'.join(server)} 最多尝试 {fetch.ATTEMPTS} 次，"
                     f"间隔 {'、'.join(server_waits)} 秒",
-                    "限流状态 HTTP 429 与 BWIKI 的 EdgeOne 567 与其他错误分开计数，"
-                    f"图片下载最多尝试 {fetch.RATE_LIMIT_ATTEMPTS} 次，间隔 {'、'.join(image_waits)} 秒，"
-                    f"其他请求最多尝试 {fetch.PAGE_RATE_LIMIT_ATTEMPTS} 次，每次间隔 {page_wait} 秒",
-                    f"服务器给出 `Retry-After` 时改按它等待，图片下载上限 {image[1]} 秒，其他请求上限 {page_wait} 秒",
+                    f"限流状态 HTTP 429 与 BWIKI 的 EdgeOne 567 最多尝试 {attempts} 次，"
+                    f"间隔 {'、'.join(limit_waits)} 秒，与其他错误分开计数，"
+                    f"对 BWIKI API 主机的请求则最多尝试 {edgeone_attempts} 次，每次间隔 {edgeone_wait} 秒",
+                    f"服务器给出 `Retry-After` 时改按它等待，上限 {other[1]} 秒，对 BWIKI API 主机则为 {edgeone[1]} 秒",
                     "上述每次等待都会报告到标准错误",
                     "遇到限流（HTTP 429 或 567）则立即判该文件失败，不再尝试其他 URL",
                 ),
@@ -2271,6 +2311,8 @@ class DocumentationTests(unittest.TestCase):
                 "docs/sources-wikis.md": (
                     f"once EdgeOne, recognised by the `{header}` header of its answers, has answered {answered} "
                     f"requests within {seconds} s, the next request waits until that is no longer so",
+                    "reports a wait of a second or more on standard error",
+                    "The count is kept within one run",
                     f"`{host}` resolves by turns to Tencent EdgeOne (one address) and to another CDN",
                     "EdgeOne answered five API requests of an address and blocked the sixth with HTTP 567",
                     "nine requests sent 125 s apart were all answered, so it counts over about ten minutes",
@@ -2278,6 +2320,8 @@ class DocumentationTests(unittest.TestCase):
                 "docs/sources-wikis.zh-CN.md": (
                     f"一旦 EdgeOne（以其答复中的 `{header}` 响应头识别）在 {seconds} 秒内答复了 {answered} 次请求，"
                     "下一次请求会等到不再如此为止",
+                    "并把一秒及以上的等待报告到标准错误",
+                    "计数只在一次运行内保留",
                     f"`{host}` 轮流解析到腾讯 EdgeOne（一个地址）和另一个 CDN",
                     "EdgeOne 对同一地址答复五次 API 请求，并以 HTTP 567 拦截第六次",
                     "间隔 125 秒发出的九次请求全部得到答复，可见它按大约十分钟计数",
@@ -2296,8 +2340,8 @@ class DocumentationTests(unittest.TestCase):
         response.status_code = 567
         error = requests.HTTPError(response=response)
         retries = sum(
-            fetch.retry_delay(error, attempt, fetch.PAGE_RATE_LIMIT_WAIT, fetch.PAGE_RATE_LIMIT_WAIT)
-            for attempt in range(fetch.PAGE_RATE_LIMIT_ATTEMPTS - 1)
+            fetch.retry_delay(error, attempt, fetch.EDGEONE_WAIT, fetch.EDGEONE_WAIT)
+            for attempt in range(fetch.EDGEONE_ATTEMPTS - 1)
         )
         self.assertEqual(retries, 2700)
         # Ten minutes are left for the installation, both wikis' requests and the comparison.
