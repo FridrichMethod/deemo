@@ -844,7 +844,7 @@ class RetryTests(FetcherRun):
 
     URL = "https://wiki.biligame.com/deemo/api.php"
     # The waits after each rate-limited attempt of a page read but the last.
-    PAGE_WAITS = [300] * 7
+    PAGE_WAITS = [300] * 9
 
     def setUp(self):
         super().setUp()
@@ -872,14 +872,17 @@ class RetryTests(FetcherRun):
         """The source checks of 2026-10-26, 2026-11-09 and 2026-11-30 stopped at a sixth 567 in a row, 95 s after the
         first. Measured from GitHub's runners on 2026-11-30, EdgeOne blocked an address for 20 to 30 minutes; before
         that, a blocked runner was answered again only when the host name resolved to BWIKI's other CDN, up to ten
-        minutes later. A page read asks again every five minutes, twice in the ten minutes over which EdgeOne answers
-        five requests, and once more after the 30 minutes."""
+        minutes later. A runner blocked 10 s before this script first asked (run 46442452715) was still refused at the
+        seventh attempt, 30 minutes on, and answered at the eighth, 35 minutes on, then the last attempt there was. A
+        page read asks again every five minutes, twice in the ten minutes over which EdgeOne answers five requests,
+        and still once after the 40 minutes that a block may last if those first attempts start it anew."""
         self.assertEqual(fetch.PAGE_RATE_LIMIT_ATTEMPTS, len(self.PAGE_WAITS) + 1)
         self.assertEqual(set(self.PAGE_WAITS), {fetch.PAGE_RATE_LIMIT_WAIT})
         block = 30 * 60
         for answered_after, asked_at in (
             (600, [0, 300, 600]),  # the other CDN takes over ten minutes later
             (block, [0, 300, 600, 900, 1200, 1500, 1800]),  # EdgeOne's own block ends
+            (block + 310, [0, 300, 600, 900, 1200, 1500, 1800, 2100, 2400]),  # the block of run 46442452715, and more
         ):
             with self.subTest(answered_after=answered_after):
                 self.sleeps.clear()
@@ -892,7 +895,9 @@ class RetryTests(FetcherRun):
                 with patch.object(fetch.requests, "get", answer):
                     self.assertEqual(fetch.get(self.URL).content, b"{}")
                 self.assertEqual(asked, asked_at)
-        self.assertGreater(sum(self.PAGE_WAITS), block)  # one more attempt comes after the block
+        # A block that every attempt of its first ten minutes started anew ends 40 minutes after the first attempt at
+        # the latest: one more attempt comes after that.
+        self.assertGreater(sum(self.PAGE_WAITS), block + 600)
 
     def test_retry_after_is_honoured_up_to_a_cap(self):
         self.web.routes[self.URL] = [
@@ -932,8 +937,8 @@ class RetryTests(FetcherRun):
             ([limited, limited, server, (200, b"{}", {})], [300, 300, 1]),
             ([server, server, limited, limited, limited, (200, b"{}", {})], [1, 2, 300, 300, 300]),
             ([limited] * 3 + [server], [300, 300, 300, 1, 2]),  # the third 503 in a row ends it
-            ([server] * 2 + [limited] * 7 + [server], [1, 2, *self.PAGE_WAITS]),
-            ([server] * 2 + [limited], [1, 2, *self.PAGE_WAITS]),  # the eighth 567 ends it
+            ([server] * 2 + [limited] * 9 + [server], [1, 2, *self.PAGE_WAITS]),
+            ([server] * 2 + [limited], [1, 2, *self.PAGE_WAITS]),  # the tenth 567 ends it
         ):
             with self.subTest(route=route):
                 self.restart(list(route))  # FakeWeb pops the responses it serves; the subtest keeps the whole route
@@ -953,9 +958,9 @@ class RetryTests(FetcherRun):
         self.assertEqual(
             self.reports,
             [
-                "HTTP 567 from wiki.biligame.com: rate-limited attempt 1 of 8, the next one in 300 s",
+                "HTTP 567 from wiki.biligame.com: rate-limited attempt 1 of 10, the next one in 300 s",
                 "HTTP 503 from wiki.biligame.com: failed attempt 1 of 3, the next one in 1 s",
-                "HTTP 567 from wiki.biligame.com: rate-limited attempt 2 of 8, the next one in 7 s",
+                "HTTP 567 from wiki.biligame.com: rate-limited attempt 2 of 10, the next one in 7 s",
             ],
         )
         self.restart(None)  # FakeWeb answers a URL without a route as if offline, with an error that names no request
@@ -970,10 +975,10 @@ class RetryTests(FetcherRun):
 
     def test_the_report_goes_to_standard_error(self):
         with contextlib.redirect_stderr(io.StringIO()) as stderr, contextlib.redirect_stdout(io.StringIO()) as stdout:
-            REPORT("HTTP 567 from wiki.biligame.com: rate-limited attempt 1 of 8, the next one in 300 s")
+            REPORT("HTTP 567 from wiki.biligame.com: rate-limited attempt 1 of 10, the next one in 300 s")
         self.assertEqual(stdout.getvalue(), "")
         self.assertEqual(
-            stderr.getvalue(), "HTTP 567 from wiki.biligame.com: rate-limited attempt 1 of 8, the next one in 300 s\n"
+            stderr.getvalue(), "HTTP 567 from wiki.biligame.com: rate-limited attempt 1 of 10, the next one in 300 s\n"
         )
 
 
@@ -1109,7 +1114,7 @@ class QuotaTests(FetcherRun):
         self.assertEqual(
             self.reports,
             [
-                "HTTP 567 from wiki.biligame.com: rate-limited attempt 1 of 8, the next one in 300 s",
+                "HTTP 567 from wiki.biligame.com: rate-limited attempt 1 of 10, the next one in 300 s",
                 "EdgeOne answered 5 requests to wiki.biligame.com within 630 s, as many as it answers:"
                 " the next request in 326 s",
             ],
@@ -2294,7 +2299,7 @@ class DocumentationTests(unittest.TestCase):
             fetch.retry_delay(error, attempt, fetch.PAGE_RATE_LIMIT_WAIT, fetch.PAGE_RATE_LIMIT_WAIT)
             for attempt in range(fetch.PAGE_RATE_LIMIT_ATTEMPTS - 1)
         )
-        self.assertEqual(retries, 2100)
+        self.assertEqual(retries, 2700)
         # Ten minutes are left for the installation, both wikis' requests and the comparison.
         self.assertGreaterEqual(int(minutes) * 60, 3 * seconds + retries + 600)
 

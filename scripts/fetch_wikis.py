@@ -63,11 +63,13 @@ RATE_LIMIT_ATTEMPTS = 6
 RATE_LIMIT_DELAY = 5
 MAX_RETRY_AFTER = 30
 # A page read of get() gets PAGE_RATE_LIMIT_ATTEMPTS attempts and waits PAGE_RATE_LIMIT_WAIT seconds before each further
-# one (2,100 s in all), which also caps a Retry-After there. Discovery needs every one of its reads, and EdgeOne
-# blocked an address for up to 30 minutes (see EDGEONE_QUOTA): the attempts go on for longer, they are far fewer than
-# EdgeOne answers, and one of them is answered as soon as the host name resolves to BWIKI's other CDN, which took up
-# to ten minutes.
-PAGE_RATE_LIMIT_ATTEMPTS = 8
+# one (2,700 s in all), which also caps a Retry-After there. Discovery needs every one of its reads, and EdgeOne
+# blocked an address for up to 30 minutes, or 35 when this script asked again every five minutes from 10 s into the
+# block (see EDGEONE_QUOTA): a request sent while more than five came within the ten minutes seems to start the block
+# anew, which the first two attempts here can do, so a block may last 40 minutes from its start. The attempts go on
+# for 45, they are far fewer than EdgeOne answers, and one of them is answered as soon as the host name resolves to
+# BWIKI's other CDN, which took up to ten minutes.
+PAGE_RATE_LIMIT_ATTEMPTS = 10
 PAGE_RATE_LIMIT_WAIT = 300
 # BWIKI's API host resolves by turns to Tencent EdgeOne and to another CDN. Measured from GitHub's runners on
 # 2026-11-30, EdgeOne answered five API requests of an address and blocked the sixth with HTTP 567 whether the six were
