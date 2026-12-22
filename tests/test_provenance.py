@@ -468,12 +468,14 @@ class CommittedWikiDataTests(unittest.TestCase):
             [],
             "Run fetch_wikis.py --resume",
         )
-        shown = {}
-        for row in self.candidates + [record for record in self.assets if not record.get("upstream_status")]:
-            for name in row["collections"]:
-                shown.setdefault(fetch.normalized(name) or name, set()).add(name)
-        self.assertEqual({key: sorted(names) for key, names in shown.items() if len(names) > 1}, {})
-        self.assertIn("RAC Collection #1", {name for names in shown.values() for name in names})
+        # Each file on its own: a newer snapshot may spell a collection otherwise until --resume (composer_drift()).
+        for rows in (self.candidates, [record for record in self.assets if not record.get("upstream_status")]):
+            shown = {}
+            for row in rows:
+                for name in row["collections"]:
+                    shown.setdefault(fetch.normalized(name) or name, set()).add(name)
+            self.assertEqual({key: sorted(names) for key, names in shown.items() if len(names) > 1}, {})
+            self.assertIn("RAC Collection #1", {name for names in shown.values() for name in names})
 
     def test_composers_sit_on_song_art_where_a_verified_rerun_puts_them(self):
         wikis = {row["source_id"] for row in self.songs}
