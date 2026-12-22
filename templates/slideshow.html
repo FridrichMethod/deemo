@@ -202,8 +202,12 @@ https://github.com/FridrichMethod/deemo
         // Each autoplay beat first hands Alice's dedication over to the current slide's notes, then moves on;
         // every fifth turn brings the dedication back over the new slide.
         function autoplayTick() {
-            // A beat before the page has loaded (and shown its first slide) would spend the opening dedication.
-            if (!slideShown) return;
+            // A beat before the page has loaded (and shown its first slide) would spend the opening dedication; one in a
+            // hidden tab or before the artwork has arrived would only pile up downloads nobody sees.
+            if (!slideShown || document.hidden || !imgTargets[slideIndex - 1].complete) return;
+            // A turn would swap a caption link under a visitor about to follow it (after a tap :hover sticks, so it only
+            // counts where a pointer can hover).
+            if (caption.querySelector(window.matchMedia("(hover: hover)").matches ? "a:hover, a:focus-visible" : "a:focus-visible")) return;
             if (dedicationShown) {
                 setDedication(false);
                 return;

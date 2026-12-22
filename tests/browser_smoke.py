@@ -1021,6 +1021,17 @@ def check_slideshow_controls(browser):
     clock.click()
     assert [clock.get_attribute("aria-pressed"), page.evaluate("randomFlag")] == ["false", 1]
     finish(page)
+    # An autoplay beat waits for an artwork that is still loading.
+    page = new_page(browser)
+    held = []
+    page.route("**/assets/legacy/**", lambda route: held.append(route))
+    navigate(page, "index.html?asset=legacy%3Amagnolia")
+    page.wait_for_function("slideShown")
+    start = page.evaluate("slideIndex")
+    assert page.evaluate("(autoplayTick(), slideIndex)") == start
+    for route in held:
+        route.continue_()
+    finish(page)
     checks.extend(
         ["slideshow control names in both languages", "arrow keys", "bottom-row focus order", "sand clock state"]
     )
