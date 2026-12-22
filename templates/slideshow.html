@@ -152,7 +152,8 @@ https://github.com/FridrichMethod/deemo
         "use strict";
 
         var slideIndex = 1;
-        var imgTargets = document.getElementsByClassName("deemo-draw");
+        // Static lists, here and in showSlides(): a live one is searched again after every class change.
+        var imgTargets = document.querySelectorAll(".deemo-draw");
         var requestedAsset = new URLSearchParams(location.search).get("asset");
         var requestedIndex = Array.from(imgTargets).findIndex(function(img) { return img.dataset.id === requestedAsset; });
         var linerText = document.querySelector("[data-slide-text]");
@@ -229,7 +230,7 @@ https://github.com/FridrichMethod/deemo
 
         function showSlides() {
             var i;
-            var slides = document.getElementsByClassName("mySlides");
+            var slides = document.querySelectorAll(".mySlides");
             // control
             if (slideIndex == 0) {
                 slideIndex = imgTargets.length;
