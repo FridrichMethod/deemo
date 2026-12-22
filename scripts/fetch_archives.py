@@ -336,6 +336,10 @@ def tumblr_mirror():
         for a in doc.find_all("a", href=True)
         if "/tagged/" in a["href"] and "Miscellaneous" not in a["href"]
     ]
+    # Tumblr's login page also answers 200; read as an empty blog, it would mark every archived repost "removed".
+    if not tags:
+        failure(sid, page, "No /tagged/ links on the page")
+        return
 
     def collect(tag):
         try:

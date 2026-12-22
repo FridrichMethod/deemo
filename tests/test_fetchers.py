@@ -1888,6 +1888,18 @@ class ArchiveSiteTests(TempRoot):
         )
         self.assertEqual({row["id"]: row["status"] for row in manifest["sources"]}, {f"archives:{sid}": "failed"})
 
+    def test_a_mirror_page_without_tag_links_is_a_failure(self):
+        # Tumblr redirects a blog hidden from logged-out visitors to its login page, which answers 200.
+        page, login = f"{MIRROR}/deemo", "https://www.tumblr.com/login_required/rayarkmusic"
+        web = self.web()
+        web.routes.update({page: (302, b"", {"Location": login}), login: "<title>Tumblr</title>"})
+        code, manifest = self.run_steps(web, "tumblr_mirror")
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            [(f["source_id"], f["url"]) for f in manifest["failures"]], [("archives:rayarkmusic-tumblr", page)]
+        )
+        self.assertEqual([row["status"] for row in manifest["sources"]], ["failed"])
+
 
 class ConnectionHostTests(unittest.TestCase):
     """The allow-list must judge the host requests really connects to, read here from the real HTTPAdapter."""
