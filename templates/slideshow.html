@@ -254,6 +254,9 @@ https://github.com/FridrichMethod/deemo
             }
             // check load condition
             var displayedIndex = slideIndex - 1;
+            // The slide has only now left display: none (see src/slideshow.css); compute its opacity 0 first, or a cached
+            // image would appear without the fade.
+            slides[displayedIndex].getBoundingClientRect();
             imgLoad(displayedIndex, function() {
                 // display
                 if (slideIndex - 1 === displayedIndex) {

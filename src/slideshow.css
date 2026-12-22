@@ -327,6 +327,11 @@ body {
     transition: opacity 1s;
 }
 
+/* A slide without its image yet (see lazyload()) stays out of style and layout: there are over a thousand. */
+.mySlides:has(> img:not([src])) {
+    display: none;
+}
+
 img {
     vertical-align: middle;
     height: 100%
