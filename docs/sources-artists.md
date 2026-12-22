@@ -33,7 +33,7 @@ When a song title cannot be confirmed directly from the original post, `song_tit
 
 ## Reproduction
 
-Requires Python 3.10 or newer, `requests`, `beautifulsoup4` and `Pillow`. Run from the repository root:
+Requires Python 3.11 or newer, `requests`, `beautifulsoup4` and `Pillow`. Run from the repository root:
 
 ```sh
 python -I scripts/fetch_artists.py --workers 4

@@ -33,7 +33,7 @@ Siyouko 的[履历页面](https://princeofglass.blogspot.com/p/blog-page_1146.ht
 
 ## 重现
 
-环境需要 Python 3.10 或更高版本、`requests`、`beautifulsoup4` 和 `Pillow`。从仓库根目录运行：
+环境需要 Python 3.11 或更高版本、`requests`、`beautifulsoup4` 和 `Pillow`。从仓库根目录运行：
 
 ```sh
 python -I scripts/fetch_artists.py --workers 4

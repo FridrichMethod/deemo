@@ -36,7 +36,7 @@ Fandom CDN 请求使用公开的 `format=original`，避免默认协商成 WebP�
 
 ## 复现
 
-环境依赖：Python 3.10+、`requests`、`Pillow`；抓取可选日本画师索引时还使用 `beautifulsoup4`。可以隔离模式运行：
+环境依赖：Python 3.11+、`requests`、`Pillow`；抓取可选日本画师索引时还使用 `beautifulsoup4`。可以隔离模式运行：
 
 ```sh
 python -I scripts/fetch_wikis.py --workers 4

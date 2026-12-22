@@ -36,7 +36,7 @@ A public wiki upload is not in itself the artist's working master, and native re
 
 ## Reproduction
 
-Requirements: Python 3.10+, `requests`, and `Pillow`; fetching the optional Japanese illustrator index also uses `beautifulsoup4`. The script can be run in isolated mode:
+Requirements: Python 3.11+, `requests`, and `Pillow`; fetching the optional Japanese illustrator index also uses `beautifulsoup4`. The script can be run in isolated mode:
 
 ```sh
 python -I scripts/fetch_wikis.py --workers 4
