@@ -169,6 +169,8 @@ body {
 .slide-notes {
     min-width: 0;
     color: var(--ink);
+    -webkit-user-select: text;
+    user-select: text;
 }
 
 /* The dot between kind and count sits in the gap before the count; when a narrow column wraps the count onto
@@ -704,7 +706,7 @@ canvas {
 
 /* File details as the sleeve's fine print, at the foot of the text column. Three lines are reserved so a
    longer source name does not shift the notes or the stage between slides. */
-.asset-caption { flex: none; box-sizing: content-box; min-height: 4.8em; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); max-width: 36em; font: 13px/1.6 system-ui, sans-serif; color: #555; user-select: text; }
+.asset-caption { flex: none; box-sizing: content-box; min-height: 4.8em; margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--rule); max-width: 36em; font: 13px/1.6 system-ui, sans-serif; color: #555; -webkit-user-select: text; user-select: text; }
 .asset-caption a { color: #333; }
 /* On a turn it already holds the new slide's details, so it is hidden at once (not faded, which would show them
    beside the previous notes) and fades back in with the new notes (see showNotes()). */
