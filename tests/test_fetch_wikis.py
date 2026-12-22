@@ -122,13 +122,15 @@ def bwiki_song_page(title, collection):
     }
 
 
-def discover_fandom(song_pages, infos):
-    """Run Fandom discovery against canned song pages (no collection pages) and canned imageinfo."""
+def discover_fandom(song_pages, infos, collection_pages=()):
+    """Run Fandom discovery against canned song pages, collection pages and imageinfo."""
     titles = [page["title"] for page in song_pages]
     members = [{"title": title, "ns": 0} for title in titles]
     with (
         patch.object(fetch, "category", lambda source, title: members if title == "Category:Songs" else []),
-        patch.object(fetch, "pages", lambda source, requested: song_pages if requested == titles else []),
+        patch.object(
+            fetch, "pages", lambda source, requested: song_pages if requested == titles else list(collection_pages)
+        ),
         patch.object(fetch, "imageinfo", lambda source, requested: infos),
     ):
         return fetch.discover_fandom()
@@ -1985,6 +1987,36 @@ class DiscoveryFilterTests(unittest.TestCase):
             {"File:Song A.png": "song_art", "File:Etude booksprites.png": "collection_cover"},
         )
         self.assertEqual([row["title"] for row in stats["excluded"]], ["File:Tiny booksprite.png"])
+
+    def test_a_fandom_cover_is_named_by_the_collection_page_that_links_it(self):
+        navbox = ("File:Booksprites 4.png", "File:Deemo Reborn Stone Monument.png", "File:Taiko booksprites.png")
+        mili, stone, taiko = navbox  # every collection page shows all three
+        selected, _, _ = discover_fandom(
+            [fandom_page("Song A", "{{Return|Mili collection}}", mili)],
+            {title: image_info(450, 450) for title in navbox},
+            [
+                fandom_page("MILI collection", "[[File:Booksprites_4.png|thumb|left]]", *navbox),
+                fandom_page("Stone Monument", "[[File:Deemo Reborn Stone Monument.png|thumb|left]]", *navbox),
+            ],
+        )
+        self.assertEqual(
+            {row["file_title"]: (row["collections"], row["related_pages"], row["song_titles"]) for row in selected},
+            {
+                mili: (["Mili collection"], ["https://fandom.example.test/MILI collection"], []),
+                stone: (["Stone Monument"], ["https://fandom.example.test/Stone Monument"], []),
+                taiko: ([], [], []),
+            },
+        )
+
+    def test_fandom_skips_the_background_music_of_deemo_ii(self):
+        pages = [
+            fandom_page("Daylife", "{{Song\n| book = [[Non-Playable Music in DEEMO II]]\n}}", "File:Daylife.png"),
+            fandom_page("Magnolia", "", "File:Magnolia.png"),
+        ]
+        infos = {f"File:{name}.png": image_info(1024, 1024) for name in ("Daylife", "Magnolia")}
+        selected, songs, _ = discover_fandom(pages, infos)
+        self.assertEqual([row["title"] for row in songs], ["Magnolia"])
+        self.assertEqual([row["file_title"] for row in selected], ["File:Magnolia.png"])
 
 
 class ContinuationTests(unittest.TestCase):

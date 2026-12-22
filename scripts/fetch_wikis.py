@@ -665,7 +665,13 @@ def song_metadata(source, page):
 
 def discover_fandom():
     song_pages = pages("fandom", [x["title"] for x in category("fandom", "Category:Songs")])
-    song_pages = [p for p in song_pages if not any("DEEMO II Songs" in c["title"] for c in p.get("categories", []))]
+    # DEEMO II's background music has no DEEMO II category; its pages name the game in the template's book.
+    song_pages = [
+        p
+        for p in song_pages
+        if not any("DEEMO II Songs" in c["title"] for c in p.get("categories", []))
+        and "DEEMO II" not in parameter(wikitext(p), "book")
+    ]
     songs = [song_metadata("fandom", page) for page in song_pages]
     candidates = {}
     # Merge in title order, so the lists and artist of an image shared by several pages do not depend on API order.
@@ -682,6 +688,8 @@ def discover_fandom():
             entry = candidates.setdefault(
                 image["title"], {"kind": kind, "song_titles": [], "related_pages": [], "collections": []}
             )
+            if kind == "collection_cover":
+                continue  # not a song's artwork: its collection page names it below
             if song["title"] not in entry["song_titles"]:
                 entry["song_titles"].append(song["title"])
             entry["related_pages"] = sorted(set(entry["related_pages"] + [song["page_url"]]))
@@ -692,17 +700,23 @@ def discover_fandom():
                 )
             if song.get("illustrator"):
                 entry["artist"] = song["illustrator"]
-    collection_names = [x["title"] for x in category("fandom", "Category:Collections")]
+    collection_names = [x["title"] for x in category("fandom", "Category:Books")]
     # Song Return templates also resolve older numbered collection aliases.
     for page in song_pages:
         collection_names.extend(re.findall(r"\{\{Return\|([^|}\n]+)", wikitext(page)))
     collection_pages = pages("fandom", sorted(set(collection_names)))
     covers = re.compile(
-        r"booksprites?|^(collection \d+|deemo1[ab]|ad-piano [23]?|nmst2|djmax|egoist|vocal|team grimoire)\.", re.I
+        r"booksprites?|^deemo reborn |"
+        r"^(collection \d+|deemo1[ab]|ad-piano [23]?|nmst2|djmax|egoist|vocal|team grimoire)\.",
+        re.I,
     )
+    # A cover takes the song pages' spelling of its collection, if any, so that it adds no other to the records.
+    spellings = {normalized(name): name for song in songs for name in song["collections"]}
     for page in collection_pages:
         if any("DEEMO II" in c["title"] for c in page.get("categories", [])):
             continue
+        # The navbox puts every cover on every collection page; the page's own cover is the file its wikitext links.
+        own = {normalized(name) for name in re.findall(r"\[\[(?:File|Image):([^|\]]+)", wikitext(page), re.I)}
         for image in page.get("images", []):
             filename = image["title"].split(":", 1)[1]
             if RASTER.search(filename) and not UI.search(filename) and covers.search(filename):
@@ -710,7 +724,10 @@ def discover_fandom():
                     image["title"],
                     {"kind": "collection_cover", "song_titles": [], "related_pages": [], "collections": []},
                 )
-                entry["related_pages"] = sorted(set(entry["related_pages"] + [page.get("fullurl", "")]))
+                if normalized(filename) in own:
+                    collection = spellings.get(normalized(page["title"]), page["title"])
+                    entry["related_pages"] = sorted({*entry["related_pages"], page["fullurl"]})
+                    entry["collections"] = unique_collections([*entry["collections"], collection])
     infos = imageinfo("fandom", sorted(candidates))
     selected = []
     excluded = []
