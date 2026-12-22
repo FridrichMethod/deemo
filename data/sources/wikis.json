@@ -991,7 +991,10 @@
       "related_pages": [
         "https://wiki.biligame.com/deemo/M2U%20%C3%97%20Nicode%20collection"
       ],
-      "provenance": "Public community wiki upload; original creator/upload lineage not independently established."
+      "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ]
     },
     {
       "id": "wikis:bwiki:19aaef59e2f4c9ca",
@@ -2460,7 +2463,10 @@
       "related_pages": [
         "https://wiki.biligame.com/deemo/Rabpit%20collection"
       ],
-      "provenance": "Public community wiki upload; original creator/upload lineage not independently established."
+      "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ]
     },
     {
       "id": "wikis:bwiki:44ea04c58f3a6bfa",
@@ -6074,6 +6080,7 @@
       ],
       "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
       "collection_aliases": [
+        "Eshen Chen Collection",
         "Eshen Chen collection Vol.1：Transmission"
       ]
     },
@@ -8159,7 +8166,10 @@
       "related_pages": [
         "https://wiki.biligame.com/deemo/M2U%20%C3%97%20Nicode%20collection%20Vol.2"
       ],
-      "provenance": "Public community wiki upload; original creator/upload lineage not independently established."
+      "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ]
     },
     {
       "id": "wikis:bwiki:d8764c80ef0e8468",
@@ -9141,7 +9151,10 @@
       "related_pages": [
         "https://wiki.biligame.com/deemo/Sakuzyo%20collection"
       ],
-      "provenance": "Public community wiki upload; original creator/upload lineage not independently established."
+      "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ]
     },
     {
       "id": "wikis:bwiki:ee0ac46d2333823b",
@@ -10328,7 +10341,7 @@
         "Poem of Rapture"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Poem_of_Rapture"
@@ -10348,7 +10361,10 @@
       "download_sha1": "50be3d87561dfb2250af29773fa856a09ae1cbfa",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Sakuzyo"
+      "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:05b83db78f91dce0",
@@ -10375,7 +10391,7 @@
         "Falling Ears"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Falling_Ears"
@@ -10395,7 +10411,11 @@
       "download_sha1": "482028ecda5f2155f355294b7ec7312d7f4017e9",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Eshen"
+      "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ]
     },
     {
       "id": "wikis:fandom:062990c2be743de7",
@@ -10477,7 +10497,7 @@
         "Deerstalker"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Deerstalker"
@@ -10494,7 +10514,10 @@
           "source": "mediawiki-metadata"
         }
       },
-      "composer": "NICODE"
+      "composer": "NICODE",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ]
     },
     {
       "id": "wikis:fandom:06e62400b6ac4b5a",
@@ -13295,7 +13318,7 @@
         "Delivery"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Delivery"
@@ -13315,7 +13338,10 @@
       "download_sha1": "4a5483df7e662e35729d490e16ab35342b7eda64",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Rabpit"
+      "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:20bec63a94e64297",
@@ -13678,7 +13704,7 @@
         "Rondo for 97Keys"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Rondo_for_97Keys"
@@ -13698,7 +13724,10 @@
       "download_sha1": "15d2f1830e9f21a0fcafcc6b12532609281da6e4",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Sakuzyo"
+      "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:252ea1089c938cab",
@@ -14366,7 +14395,7 @@
         "Overlong"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Overlong"
@@ -14387,7 +14416,10 @@
       "download_sha1": "b806b668a6687276ec74122931d7958bc2b4f31c",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Rabpit"
+      "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:28d6b81db19a6a0c",
@@ -15243,7 +15275,7 @@
         "Yoake no Uta"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Yoake_no_Uta"
@@ -15263,7 +15295,10 @@
       "download_sha1": "f449e4fe19c3ac371ab7b57f401db353866c218d",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U / Vocal: Dazbee"
+      "composer": "M2U / Vocal: Dazbee",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ]
     },
     {
       "id": "wikis:fandom:2ce9c2cec660389d",
@@ -16125,7 +16160,10 @@
       },
       "download_sha1": "d442e0a26b8314d6453800478e20ec28addb0992",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:337e2f11fbf68570",
@@ -16623,7 +16661,7 @@
         "MagiCatz"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/MagiCatz"
@@ -16643,7 +16681,10 @@
       "download_sha1": "69da72b589d4b11cec1d908752d5e077a1ec9cba",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Sakuzyo"
+      "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:377ce25ddc8b6c60",
@@ -16862,7 +16903,7 @@
         "Imp"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Imp"
@@ -16882,7 +16923,10 @@
       "download_sha1": "c9ddad41dc740c0feec5e5efd5f8f30034bcdea4",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Sakuzyo"
+      "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:3b4e82ebc67f9116",
@@ -17355,7 +17399,10 @@
       },
       "download_sha1": "f6f0d9f3a69d1f500d008f6046113fc26dd3a66a",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:3ff83f6a7872224a",
@@ -18097,7 +18144,7 @@
         "Almost Morning"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Almost_Morning"
@@ -18117,7 +18164,11 @@
       "download_sha1": "416039bc678f3ae6cf84ede527078f29ee0fa82f",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Eshen"
+      "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ]
     },
     {
       "id": "wikis:fandom:48af376afc47bcdb",
@@ -18332,7 +18383,7 @@
         "Stellar"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Stellar"
@@ -18352,7 +18403,10 @@
       "download_sha1": "8326e1471e17d38774dbb87c19cc57e157094f2c",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U / Arranger : M2U & NICODE"
+      "composer": "M2U / Arranger : M2U & NICODE",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ]
     },
     {
       "id": "wikis:fandom:49a42cf1e1f04bd9",
@@ -18598,6 +18652,7 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "collection_aliases": [
+        "Eshen Chen Collection",
         "Eshen Chen collection Vol.1：Transmission"
       ]
     },
@@ -21844,7 +21899,7 @@
         "Sea Side Road"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Sea_Side_Road"
@@ -21864,7 +21919,11 @@
       "download_sha1": "9747021549595e685e041da623ec4213710a7c1e",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Eshen"
+      "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ]
     },
     {
       "id": "wikis:fandom:6ced829ff671c2c7",
@@ -25676,7 +25735,7 @@
         "Flowers Above Your Head"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Flowers_Above_Your_Head"
@@ -25697,7 +25756,11 @@
       "download_sha1": "53154ad2def5152647fe5d89d89f6d1b8efebff6",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Eshen"
+      "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ]
     },
     {
       "id": "wikis:fandom:8b2d7a817605682a",
@@ -25869,7 +25932,7 @@
         "Sagashimono"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Sagashimono"
@@ -25889,7 +25952,10 @@
       "download_sha1": "bf3e7642ea53bcea92790de21509a53b74727e65",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U / Vocal: Soraru"
+      "composer": "M2U / Vocal: Soraru",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ]
     },
     {
       "id": "wikis:fandom:8d0ac5a3aa1b1d51",
@@ -26156,7 +26222,7 @@
         "AngelFalse"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/AngelFalse"
@@ -26176,7 +26242,10 @@
       "download_sha1": "9e4928afa3eae18f3830939849acfa0ae53b05f2",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Sakuzyo"
+      "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:90761e13b053c6e8",
@@ -26847,7 +26916,7 @@
         "Encumbrance"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Encumbrance"
@@ -26867,7 +26936,10 @@
       "download_sha1": "26f346a532e8c845ef5e103714142a84ea03087f",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Rabpit"
+      "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:97142e71df1724de",
@@ -27229,7 +27301,7 @@
         "Sandglass"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Sandglass"
@@ -27250,7 +27322,10 @@
       "download_sha1": "13cb216d3863739a931b3c84ba65e6272ce71dcb",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U"
+      "composer": "M2U",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ]
     },
     {
       "id": "wikis:fandom:9aaa5e902f9bed28",
@@ -27662,7 +27737,7 @@
         "Moon Halo"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Moon_Halo"
@@ -27682,7 +27757,10 @@
       "download_sha1": "a14da212d7818cacf7d975d3c88a3011ff63a51f",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U"
+      "composer": "M2U",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ]
     },
     {
       "id": "wikis:fandom:9d8f648ac1bb4d9c",
@@ -29047,7 +29125,7 @@
         "Loadstar"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Loadstar"
@@ -29067,7 +29145,10 @@
       "download_sha1": "0b190fd510fa997d345e2c6d7f4ee7d4da891b83",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U / Arranger : M2U & NICODE"
+      "composer": "M2U / Arranger : M2U & NICODE",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ]
     },
     {
       "id": "wikis:fandom:ac3490cac2af7335",
@@ -29425,7 +29506,7 @@
         "Wicked Fate"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Wicked_Fate"
@@ -29445,7 +29526,10 @@
       "download_sha1": "d4f804de9787395ebe8880c3a7cdeb91f152ca1e",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U"
+      "composer": "M2U",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ]
     },
     {
       "id": "wikis:fandom:af28032a0d4aa809",
@@ -29905,7 +29989,7 @@
         "Run Away Run"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Run_Away_Run"
@@ -29925,7 +30009,11 @@
       "download_sha1": "9855ee515f4ca3c4d0c971c7bf2f68424465a1a7",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Eshen"
+      "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ]
     },
     {
       "id": "wikis:fandom:b4cfa3de78a49701",
@@ -30727,7 +30815,10 @@
       },
       "download_sha1": "c36fce1f244c59f80d8471144d6d3f00fe91b24b",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ]
     },
     {
       "id": "wikis:fandom:bbf4c1a4ce0608fd",
@@ -30895,7 +30986,7 @@
         "Cradle Waltz"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Cradle_Waltz"
@@ -30915,7 +31006,10 @@
       "download_sha1": "74d7ae04cbeab38129d32ca5f2e72aad4fd8cb0f",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U"
+      "composer": "M2U",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ]
     },
     {
       "id": "wikis:fandom:bde4221385fb7def",
@@ -33253,7 +33347,7 @@
         "Expansion"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Expansion"
@@ -33273,7 +33367,10 @@
       "download_sha1": "3e07beb11faca6d2a6c9598145e0bdc7da8fdf0f",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Rabpit"
+      "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:d3bd6cadeb6b065b",
@@ -33411,7 +33508,10 @@
       },
       "download_sha1": "5d0373187d2ba610f994ed69986b85476242fdc4",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ]
     },
     {
       "id": "wikis:fandom:d55f7a0f164d314d",
@@ -34032,7 +34132,7 @@
         "Lune"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Lune"
@@ -34052,7 +34152,10 @@
       "download_sha1": "30229890a1db26c9e50ccea19df855eee7495120",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "M2U / Arranger : M2U & NICODE"
+      "composer": "M2U / Arranger : M2U & NICODE",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ]
     },
     {
       "id": "wikis:fandom:dbdee15d1f12e536",
@@ -34892,7 +34995,7 @@
         "Nyanya no Uta"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Nyanya_no_Uta"
@@ -34913,7 +35016,10 @@
       "download_sha1": "16a00f1e3f30a67ff4f69a974a7f89787469935d",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "NICODE / Vocal: Narae"
+      "composer": "NICODE / Vocal: Narae",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ]
     },
     {
       "id": "wikis:fandom:e3e35f91c052d39d",
@@ -35753,7 +35859,7 @@
         "Mellow"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Mellow"
@@ -35773,7 +35879,10 @@
       "download_sha1": "d3e85aecb7e332032fa2c144bb73a49be142ac0b",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
-      "composer": "Rabpit"
+      "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ]
     },
     {
       "id": "wikis:fandom:eec8f51370936382",

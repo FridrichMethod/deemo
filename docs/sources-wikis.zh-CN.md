@@ -16,7 +16,7 @@
 
 - `assets/public/wikis/fandom/`：从原版 `Category:Songs` 的歌页，以及原版曲包页面取得图片引用。DEEMO II 背景音乐的歌页也在该分类中，按其模板字段 `book` 排除。曲包封面的曲包名与 `related_pages` 取自自身 wikitext 链接该图片的曲包页面，因为导航框会把所有封面放到每个页面上。
 - `assets/public/wikis/bwiki/`：枚举 `allimages` 全部分页，以歌曲索引的规范化标题匹配图片名，另收录可确认的曲包封面。UI 图片（标题页签、标志、截图、DEEMO II）按与 Fandom 相同的规则排除；两个 Wiki 的曲包封面短边均须至少 100 px。
-- `data/sources/wikis.json`：最终图片清单、下载状态与失败记录，是图库整合的输入。`collections` 每个曲包只列一种拼写，且所有记录相同（取两个 Wiki 所用拼写中按码位排序的第一个）；`collection_aliases` 保存其他拼写，仅供搜索。单曲图的 `composer` 复制自歌曲索引（见上文）；署名取自另一个 Wiki 的歌页时，`composer_source` 注明该 Wiki。
+- `data/sources/wikis.json`：最终图片清单、下载状态与失败记录，是图库整合的输入。`collections` 每个曲包只列一种拼写，且所有记录相同（取两个 Wiki 所用拼写中按码位排序的第一个）；`collection_aliases` 保存其他拼写，仅供搜索。Fandom 歌页拼错或缩短的五个名称（如 `Rabpit Colllection`，见脚本中的 `COLLECTION_NAMES`）同样保存在其中，记录显示的是该曲包自身页面的标题。单曲图的 `composer` 复制自歌曲索引（见上文）；署名取自另一个 Wiki 的歌页时，`composer_source` 注明该 Wiki。
 - `data/sources/wiki-discovery.json`：可复查和继续下载的候选快照，包含原始 MediaWiki imageinfo，并在 `stats` 中记录产生该快照的枚举统计（歌页、曲包页或 `allimages` 项数，以及被排除的图片）。`--resume` 会把这些统计连同快照时间 `snapshot_fetched_at` 复制到 `wikis.json` 的 `discovery`。
 - `data/sources/wiki-song-index.json`：公开歌页的标题、曲包、作曲家和图片引用。模板字段 `Artist` 是作曲家，存为 `composer`，不会被误当成画师。多数 Fandom 歌页没有该字段，只用分类 `Songs by <作曲家>` 注明作曲家，保存在 `categories` 中；两个 Wiki 的歌页都没有 `composer` 时，单曲图的署名取自该分类。
 - `data/sources/wiki-illustrator-index.json`：日本 Wiki 目录的 479 条按原页面顺序保存的标题/表格行；页面同时含作曲家、Vocalist 和独立 `illustrator` 区段，最后者列出 9 位画师，不把其他区段当成画师归属。

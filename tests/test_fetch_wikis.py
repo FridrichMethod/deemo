@@ -1861,6 +1861,13 @@ class CollectionAliasTests(FetcherRun):
                 shown.setdefault(fetch.normalized(name), set()).add(name)
         self.assertEqual({key: len(names) for key, names in shown.items() if len(names) > 1}, {})
 
+    def test_a_wrong_fandom_name_becomes_an_alias_of_the_real_one(self):
+        songs = [song("Mellow", ["Rabpit Colllection"]), song("Mellow", ["Rabpit collection"], source="bwiki")]
+        candidates = [{"collections": ["Rabpit Colllection"]}, {"collections": ["Rabpit collection"]}]
+        expected = {"collections": ["Rabpit collection"], "collection_aliases": ["Rabpit Colllection"]}
+        self.assertEqual(fetch.with_collection_aliases(candidates, songs), [expected] * 2)
+        self.assertEqual(fetch.with_collection_aliases([expected], []), [expected])
+
     def test_discovery_stores_the_aliases_with_the_snapshot(self):
         candidate = self.offer("Art.png", png("red"), collections=["Etude Collection"])
         with (

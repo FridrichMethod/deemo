@@ -1075,7 +1075,11 @@
         "https://deemo.fandom.com/wiki/Almost_Morning"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
+      ],
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
       ],
       "composer": "Eshen"
     },
@@ -1342,6 +1346,9 @@
         "https://deemo.fandom.com/wiki/AngelFalse"
       ],
       "collections": [
+        "Sakuzyo collection"
+      ],
+      "collection_aliases": [
         "Sakuzyo Colllection"
       ],
       "composer": "Sakuzyo"
@@ -2525,6 +2532,9 @@
       ],
       "collections": [
         "Rabpit collection"
+      ],
+      "collection_aliases": [
+        "Rabpit Colllection"
       ]
     },
     {
@@ -2701,6 +2711,9 @@
       ],
       "collections": [
         "Sakuzyo collection"
+      ],
+      "collection_aliases": [
+        "Sakuzyo Colllection"
       ]
     },
     {
@@ -2877,6 +2890,7 @@
         "Eshen Chen collection Vol.1:Transmission"
       ],
       "collection_aliases": [
+        "Eshen Chen Collection",
         "Eshen Chen collection Vol.1：Transmission"
       ]
     },
@@ -4471,6 +4485,9 @@
         "https://deemo.fandom.com/wiki/Cradle_Waltz"
       ],
       "collections": [
+        "M2U × Nicode collection Vol.2"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection Vol.2"
       ],
       "composer": "M2U"
@@ -5367,6 +5384,9 @@
         "https://deemo.fandom.com/wiki/Deerstalker"
       ],
       "collections": [
+        "M2U × Nicode collection Vol.2"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection Vol.2"
       ],
       "composer": "NICODE"
@@ -5404,6 +5424,9 @@
         "https://deemo.fandom.com/wiki/Delivery"
       ],
       "collections": [
+        "Rabpit collection"
+      ],
+      "collection_aliases": [
         "Rabpit Colllection"
       ],
       "composer": "Rabpit"
@@ -6153,6 +6176,9 @@
         "https://deemo.fandom.com/wiki/Encumbrance"
       ],
       "collections": [
+        "Rabpit collection"
+      ],
+      "collection_aliases": [
         "Rabpit Colllection"
       ],
       "composer": "Rabpit"
@@ -6687,6 +6713,9 @@
         "https://deemo.fandom.com/wiki/Expansion"
       ],
       "collections": [
+        "Rabpit collection"
+      ],
+      "collection_aliases": [
         "Rabpit Colllection"
       ],
       "composer": "Rabpit"
@@ -6876,7 +6905,11 @@
         "https://deemo.fandom.com/wiki/Falling_Ears"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
+      ],
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
       ],
       "composer": "Eshen"
     },
@@ -7247,7 +7280,11 @@
         "https://deemo.fandom.com/wiki/Flowers_Above_Your_Head"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
+      ],
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
       ],
       "composer": "Eshen"
     },
@@ -9147,6 +9184,9 @@
         "https://deemo.fandom.com/wiki/Imp"
       ],
       "collections": [
+        "Sakuzyo collection"
+      ],
+      "collection_aliases": [
         "Sakuzyo Colllection"
       ],
       "composer": "Sakuzyo"
@@ -11058,6 +11098,9 @@
         "https://deemo.fandom.com/wiki/Loadstar"
       ],
       "collections": [
+        "M2U × Nicode collection"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection"
       ],
       "composer": "M2U / Arranger : M2U & NICODE"
@@ -11324,6 +11367,9 @@
         "https://deemo.fandom.com/wiki/Lune"
       ],
       "collections": [
+        "M2U × Nicode collection"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection"
       ],
       "composer": "M2U / Arranger : M2U & NICODE"
@@ -11508,6 +11554,9 @@
       ],
       "collections": [
         "M2U × Nicode collection"
+      ],
+      "collection_aliases": [
+        "M2U x Nicode Collection"
       ]
     },
     {
@@ -11542,6 +11591,9 @@
       ],
       "collections": [
         "M2U × Nicode collection Vol.2"
+      ],
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
       ]
     },
     {
@@ -11577,6 +11629,9 @@
         "https://deemo.fandom.com/wiki/MagiCatz"
       ],
       "collections": [
+        "Sakuzyo collection"
+      ],
+      "collection_aliases": [
         "Sakuzyo Colllection"
       ],
       "composer": "Sakuzyo"
@@ -11848,6 +11903,9 @@
         "https://deemo.fandom.com/wiki/Mellow"
       ],
       "collections": [
+        "Rabpit collection"
+      ],
+      "collection_aliases": [
         "Rabpit Colllection"
       ],
       "composer": "Rabpit"
@@ -12732,6 +12790,9 @@
         "https://deemo.fandom.com/wiki/Moon_Halo"
       ],
       "collections": [
+        "M2U × Nicode collection"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection"
       ],
       "composer": "M2U"
@@ -13602,6 +13663,9 @@
         "https://deemo.fandom.com/wiki/Nyanya_no_Uta"
       ],
       "collections": [
+        "M2U × Nicode collection Vol.2"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection Vol.2"
       ],
       "composer": "NICODE / Vocal: Narae"
@@ -13937,6 +14001,9 @@
         "https://deemo.fandom.com/wiki/Overlong"
       ],
       "collections": [
+        "Rabpit collection"
+      ],
+      "collection_aliases": [
         "Rabpit Colllection"
       ],
       "composer": "Rabpit"
@@ -14630,6 +14697,9 @@
         "https://deemo.fandom.com/wiki/Poem_of_Rapture"
       ],
       "collections": [
+        "Sakuzyo collection"
+      ],
+      "collection_aliases": [
         "Sakuzyo Colllection"
       ],
       "composer": "Sakuzyo"
@@ -16242,6 +16312,9 @@
         "https://deemo.fandom.com/wiki/Rondo_for_97Keys"
       ],
       "collections": [
+        "Sakuzyo collection"
+      ],
+      "collection_aliases": [
         "Sakuzyo Colllection"
       ],
       "composer": "Sakuzyo"
@@ -16357,7 +16430,11 @@
         "https://deemo.fandom.com/wiki/Run_Away_Run"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
+      ],
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
       ],
       "composer": "Eshen"
     },
@@ -16547,6 +16624,9 @@
         "https://deemo.fandom.com/wiki/Sagashimono"
       ],
       "collections": [
+        "M2U × Nicode collection Vol.2"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection Vol.2"
       ],
       "composer": "M2U / Vocal: Soraru"
@@ -17218,6 +17298,9 @@
         "https://deemo.fandom.com/wiki/Sandglass"
       ],
       "collections": [
+        "M2U × Nicode collection Vol.2"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection Vol.2"
       ],
       "composer": "M2U"
@@ -17440,7 +17523,11 @@
         "https://deemo.fandom.com/wiki/Sea_Side_Road"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
+      ],
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
       ],
       "composer": "Eshen"
     },
@@ -18371,6 +18458,9 @@
         "https://deemo.fandom.com/wiki/Stellar"
       ],
       "collections": [
+        "M2U × Nicode collection"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection"
       ],
       "composer": "M2U / Arranger : M2U & NICODE"
@@ -20601,6 +20691,9 @@
         "https://deemo.fandom.com/wiki/Wicked_Fate"
       ],
       "collections": [
+        "M2U × Nicode collection"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection"
       ],
       "composer": "M2U"
@@ -21173,6 +21266,9 @@
         "https://deemo.fandom.com/wiki/Yoake_no_Uta"
       ],
       "collections": [
+        "M2U × Nicode collection Vol.2"
+      ],
+      "collection_aliases": [
         "M2U x Nicode Collection Vol.2"
       ],
       "composer": "M2U / Vocal: Dazbee"
@@ -22976,6 +23072,7 @@
         "https://wiki.biligame.com/deemo/Eshen%20Chen%20collection%20Vol.1%EF%BC%9ATransmission"
       ],
       "collection_aliases": [
+        "Eshen Chen Collection",
         "Eshen Chen collection Vol.1：Transmission"
       ]
     },
@@ -24925,6 +25022,9 @@
       ],
       "related_pages": [
         "https://wiki.biligame.com/deemo/M2U%20%C3%97%20Nicode%20collection"
+      ],
+      "collection_aliases": [
+        "M2U x Nicode Collection"
       ]
     },
     {
@@ -24951,6 +25051,9 @@
       ],
       "related_pages": [
         "https://wiki.biligame.com/deemo/M2U%20%C3%97%20Nicode%20collection%20Vol.2"
+      ],
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
       ]
     },
     {
@@ -26210,6 +26313,9 @@
       ],
       "related_pages": [
         "https://wiki.biligame.com/deemo/Rabpit%20collection"
+      ],
+      "collection_aliases": [
+        "Rabpit Colllection"
       ]
     },
     {
@@ -27058,6 +27164,9 @@
       ],
       "related_pages": [
         "https://wiki.biligame.com/deemo/Sakuzyo%20collection"
+      ],
+      "collection_aliases": [
+        "Sakuzyo Colllection"
       ]
     },
     {

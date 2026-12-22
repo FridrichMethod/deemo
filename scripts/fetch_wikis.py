@@ -103,6 +103,14 @@ MIN_COVER_EDGE = 100
 # Characters MediaWiki forbids in page titles, so a link built from a name containing one cannot resolve.
 ILLEGAL_TITLE = re.compile(r"[#<>\[\]{}|]")
 COMPOSER_CATEGORY = "Category:Songs by "
+# Fandom's song pages link five collections under a misspelled or short name; its redirects give the pages' titles.
+COLLECTION_NAMES = {
+    "Eshen Chen Collection": "Eshen Chen collection Vol.1:Transmission",
+    "M2U x Nicode Collection": "M2U \u00d7 Nicode collection",
+    "M2U x Nicode Collection Vol.2": "M2U \u00d7 Nicode collection Vol.2",
+    "Rabpit Colllection": "Rabpit collection",
+    "Sakuzyo Colllection": "Sakuzyo collection",
+}
 # The manifest's entry for the Japanese wiki's illustrator directory, reference data kept next to the wiki sources.
 ILLUSTRATOR_SOURCE_ID = "wikis:wikiwiki-illustrators"
 # Optional record fields describing how a carried-forward record relates to the current upstream file.
@@ -558,7 +566,13 @@ def with_collection_aliases(candidates, songs):
     candidates use for names that differ only in case, spacing or punctuation, every record shows the first in
     code-point order, as unique_collections() picks within one record. The other spellings are the aliases, so a
     search for one of them still finds the record; the archive searches them, but does not show them. Aliases the
-    candidates already carry count as spellings too, so applying this to its own result changes nothing."""
+    candidates already carry count as spellings too, so applying this to its own result changes nothing. A name of
+    COLLECTION_NAMES is a spelling of the collection it stands for, but never the one shown."""
+
+    def folded(name):
+        name = COLLECTION_NAMES.get(name, name)
+        return normalized(name) or name
+
     spellings = defaultdict(set)
     for name in [
         *(name for song in songs for name in song["collections"]),
@@ -568,11 +582,11 @@ def with_collection_aliases(candidates, songs):
             for name in candidate["collections"] + candidate.get("collection_aliases", [])
         ),
     ]:
-        spellings[normalized(name) or name].add(name)
+        spellings[folded(name)] |= {name, COLLECTION_NAMES.get(name, name)}
     result = []
     for candidate in candidates:
-        keys = list(dict.fromkeys(normalized(name) or name for name in candidate["collections"]))
-        shown = [min(spellings[key]) for key in keys]
+        keys = list(dict.fromkeys(folded(name) for name in candidate["collections"]))
+        shown = [min(spellings[key] - COLLECTION_NAMES.keys()) for key in keys]
         aliases = sorted({alias for key in keys for alias in spellings[key]} - set(shown))
         rest = {key: value for key, value in candidate.items() if key != "collection_aliases"}
         result.append({**rest, "collections": shown, **({"collection_aliases": aliases} if aliases else {})})

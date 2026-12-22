@@ -8875,9 +8875,15 @@
             "https://wiki.biligame.com/deemo/M2U%20%C3%97%20Nicode%20collection"
           ],
           "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
+          "collection_aliases": [
+            "M2U x Nicode Collection"
+          ],
           "family": "wikis",
           "source_name": "Bilibili DEEMO Wiki"
         }
+      ],
+      "collection_aliases": [
+        "M2U x Nicode Collection"
       ],
       "family": "wikis",
       "source_name": "Bilibili DEEMO Wiki",
@@ -12162,9 +12168,15 @@
             "https://wiki.biligame.com/deemo/Rabpit%20collection"
           ],
           "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
+          "collection_aliases": [
+            "Rabpit Colllection"
+          ],
           "family": "wikis",
           "source_name": "Bilibili DEEMO Wiki"
         }
+      ],
+      "collection_aliases": [
+        "Rabpit Colllection"
       ],
       "family": "wikis",
       "source_name": "Bilibili DEEMO Wiki",
@@ -20383,6 +20395,7 @@
           ],
           "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
           "collection_aliases": [
+            "Eshen Chen Collection",
             "Eshen Chen collection Vol.1：Transmission"
           ],
           "family": "wikis",
@@ -20390,6 +20403,7 @@
         }
       ],
       "collection_aliases": [
+        "Eshen Chen Collection",
         "Eshen Chen collection Vol.1：Transmission"
       ],
       "family": "wikis",
@@ -25121,9 +25135,15 @@
             "https://wiki.biligame.com/deemo/M2U%20%C3%97%20Nicode%20collection%20Vol.2"
           ],
           "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
+          "collection_aliases": [
+            "M2U x Nicode Collection Vol.2"
+          ],
           "family": "wikis",
           "source_name": "Bilibili DEEMO Wiki"
         }
+      ],
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
       ],
       "family": "wikis",
       "source_name": "Bilibili DEEMO Wiki",
@@ -27405,9 +27425,15 @@
             "https://wiki.biligame.com/deemo/Sakuzyo%20collection"
           ],
           "provenance": "Public community wiki upload; original creator/upload lineage not independently established.",
+          "collection_aliases": [
+            "Sakuzyo Colllection"
+          ],
           "family": "wikis",
           "source_name": "Bilibili DEEMO Wiki"
         }
+      ],
+      "collection_aliases": [
+        "Sakuzyo Colllection"
       ],
       "family": "wikis",
       "source_name": "Bilibili DEEMO Wiki",
@@ -29977,7 +30003,7 @@
         "Poem of Rapture"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Poem_of_Rapture"
@@ -30008,7 +30034,7 @@
             "Poem of Rapture"
           ],
           "collections": [
-            "Sakuzyo Colllection"
+            "Sakuzyo collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Poem_of_Rapture"
@@ -30029,6 +30055,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Sakuzyo",
+          "collection_aliases": [
+            "Sakuzyo Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -30048,6 +30077,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -30079,7 +30111,7 @@
         "Falling Ears"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Falling_Ears"
@@ -30110,7 +30142,7 @@
             "Falling Ears"
           ],
           "collections": [
-            "Eshen Chen Collection"
+            "Eshen Chen collection Vol.1:Transmission"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Falling_Ears"
@@ -30131,6 +30163,10 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Eshen",
+          "collection_aliases": [
+            "Eshen Chen Collection",
+            "Eshen Chen collection Vol.1：Transmission"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -30150,6 +30186,10 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -30184,7 +30224,7 @@
         "Deerstalker"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Deerstalker"
@@ -30218,7 +30258,7 @@
             "Deerstalker"
           ],
           "collections": [
-            "M2U x Nicode Collection Vol.2"
+            "M2U × Nicode collection Vol.2"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Deerstalker"
@@ -30236,6 +30276,9 @@
             }
           },
           "composer": "NICODE",
+          "collection_aliases": [
+            "M2U x Nicode Collection Vol.2"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -30252,6 +30295,9 @@
         }
       },
       "composer": "NICODE",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -36193,7 +36239,7 @@
         "Delivery"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Delivery"
@@ -36224,7 +36270,7 @@
             "Delivery"
           ],
           "collections": [
-            "Rabpit Colllection"
+            "Rabpit collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Delivery"
@@ -36245,6 +36291,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Rabpit",
+          "collection_aliases": [
+            "Rabpit Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -36264,6 +36313,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -37023,7 +37075,7 @@
         "Rondo for 97Keys"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Rondo_for_97Keys"
@@ -37054,7 +37106,7 @@
             "Rondo for 97Keys"
           ],
           "collections": [
-            "Sakuzyo Colllection"
+            "Sakuzyo collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Rondo_for_97Keys"
@@ -37075,6 +37127,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Sakuzyo",
+          "collection_aliases": [
+            "Sakuzyo Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -37094,6 +37149,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -38399,7 +38457,7 @@
         "Overlong"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Overlong"
@@ -38430,7 +38488,7 @@
             "Overlong"
           ],
           "collections": [
-            "Rabpit Colllection"
+            "Rabpit collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Overlong"
@@ -38452,6 +38510,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Rabpit",
+          "collection_aliases": [
+            "Rabpit Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -38472,6 +38533,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -40070,7 +40134,7 @@
         "Yoake no Uta"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Yoake_no_Uta"
@@ -40101,7 +40165,7 @@
             "Yoake no Uta"
           ],
           "collections": [
-            "M2U x Nicode Collection Vol.2"
+            "M2U × Nicode collection Vol.2"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Yoake_no_Uta"
@@ -40122,6 +40186,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U / Vocal: Dazbee",
+          "collection_aliases": [
+            "M2U x Nicode Collection Vol.2"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -40141,6 +40208,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U / Vocal: Dazbee",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -41991,6 +42061,9 @@
           "download_sha1": "d442e0a26b8314d6453800478e20ec28addb0992",
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
+          "collection_aliases": [
+            "Rabpit Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -42009,6 +42082,9 @@
       "download_sha1": "d442e0a26b8314d6453800478e20ec28addb0992",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -43062,7 +43138,7 @@
         "MagiCatz"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/MagiCatz"
@@ -43093,7 +43169,7 @@
             "MagiCatz"
           ],
           "collections": [
-            "Sakuzyo Colllection"
+            "Sakuzyo collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/MagiCatz"
@@ -43114,6 +43190,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Sakuzyo",
+          "collection_aliases": [
+            "Sakuzyo Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -43133,6 +43212,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -43580,7 +43662,7 @@
         "Imp"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Imp"
@@ -43611,7 +43693,7 @@
             "Imp"
           ],
           "collections": [
-            "Sakuzyo Colllection"
+            "Sakuzyo collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Imp"
@@ -43632,6 +43714,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Sakuzyo",
+          "collection_aliases": [
+            "Sakuzyo Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -43651,6 +43736,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -44659,6 +44747,9 @@
           "download_sha1": "f6f0d9f3a69d1f500d008f6046113fc26dd3a66a",
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
+          "collection_aliases": [
+            "Sakuzyo Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -44677,6 +44768,9 @@
       "download_sha1": "f6f0d9f3a69d1f500d008f6046113fc26dd3a66a",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -46257,7 +46351,7 @@
         "Almost Morning"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Almost_Morning"
@@ -46288,7 +46382,7 @@
             "Almost Morning"
           ],
           "collections": [
-            "Eshen Chen Collection"
+            "Eshen Chen collection Vol.1:Transmission"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Almost_Morning"
@@ -46309,6 +46403,10 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Eshen",
+          "collection_aliases": [
+            "Eshen Chen Collection",
+            "Eshen Chen collection Vol.1：Transmission"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -46328,6 +46426,10 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -46767,7 +46869,7 @@
         "Stellar"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Stellar"
@@ -46798,7 +46900,7 @@
             "Stellar"
           ],
           "collections": [
-            "M2U x Nicode Collection"
+            "M2U × Nicode collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Stellar"
@@ -46819,6 +46921,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U / Arranger : M2U & NICODE",
+          "collection_aliases": [
+            "M2U x Nicode Collection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -46838,6 +46943,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U / Arranger : M2U & NICODE",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -47349,6 +47457,7 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "collection_aliases": [
+            "Eshen Chen Collection",
             "Eshen Chen collection Vol.1：Transmission"
           ],
           "family": "wikis",
@@ -47370,6 +47479,7 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "collection_aliases": [
+        "Eshen Chen Collection",
         "Eshen Chen collection Vol.1：Transmission"
       ],
       "family": "wikis",
@@ -54263,7 +54373,7 @@
         "Sea Side Road"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Sea_Side_Road"
@@ -54294,7 +54404,7 @@
             "Sea Side Road"
           ],
           "collections": [
-            "Eshen Chen Collection"
+            "Eshen Chen collection Vol.1:Transmission"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Sea_Side_Road"
@@ -54315,6 +54425,10 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Eshen",
+          "collection_aliases": [
+            "Eshen Chen Collection",
+            "Eshen Chen collection Vol.1：Transmission"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -54334,6 +54448,10 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -62565,7 +62683,7 @@
         "Flowers Above Your Head"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Flowers_Above_Your_Head"
@@ -62596,7 +62714,7 @@
             "Flowers Above Your Head"
           ],
           "collections": [
-            "Eshen Chen Collection"
+            "Eshen Chen collection Vol.1:Transmission"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Flowers_Above_Your_Head"
@@ -62618,6 +62736,10 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Eshen",
+          "collection_aliases": [
+            "Eshen Chen Collection",
+            "Eshen Chen collection Vol.1：Transmission"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -62638,6 +62760,10 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -62983,7 +63109,7 @@
         "Sagashimono"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Sagashimono"
@@ -63014,7 +63140,7 @@
             "Sagashimono"
           ],
           "collections": [
-            "M2U x Nicode Collection Vol.2"
+            "M2U × Nicode collection Vol.2"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Sagashimono"
@@ -63035,6 +63161,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U / Vocal: Soraru",
+          "collection_aliases": [
+            "M2U x Nicode Collection Vol.2"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -63054,6 +63183,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U / Vocal: Soraru",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -63604,7 +63736,7 @@
         "AngelFalse"
       ],
       "collections": [
-        "Sakuzyo Colllection"
+        "Sakuzyo collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/AngelFalse"
@@ -63635,7 +63767,7 @@
             "AngelFalse"
           ],
           "collections": [
-            "Sakuzyo Colllection"
+            "Sakuzyo collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/AngelFalse"
@@ -63656,6 +63788,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Sakuzyo",
+          "collection_aliases": [
+            "Sakuzyo Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -63675,6 +63810,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Sakuzyo",
+      "collection_aliases": [
+        "Sakuzyo Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -65098,7 +65236,7 @@
         "Encumbrance"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Encumbrance"
@@ -65129,7 +65267,7 @@
             "Encumbrance"
           ],
           "collections": [
-            "Rabpit Colllection"
+            "Rabpit collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Encumbrance"
@@ -65150,6 +65288,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Rabpit",
+          "collection_aliases": [
+            "Rabpit Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -65169,6 +65310,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -65926,7 +66070,7 @@
         "Sandglass"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Sandglass"
@@ -65957,7 +66101,7 @@
             "Sandglass"
           ],
           "collections": [
-            "M2U x Nicode Collection Vol.2"
+            "M2U × Nicode collection Vol.2"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Sandglass"
@@ -65979,6 +66123,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U",
+          "collection_aliases": [
+            "M2U x Nicode Collection Vol.2"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -65999,6 +66146,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -66864,7 +67014,7 @@
         "Moon Halo"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Moon_Halo"
@@ -66895,7 +67045,7 @@
             "Moon Halo"
           ],
           "collections": [
-            "M2U x Nicode Collection"
+            "M2U × Nicode collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Moon_Halo"
@@ -66916,6 +67066,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U",
+          "collection_aliases": [
+            "M2U x Nicode Collection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -66935,6 +67088,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -69865,7 +70021,7 @@
         "Loadstar"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Loadstar"
@@ -69896,7 +70052,7 @@
             "Loadstar"
           ],
           "collections": [
-            "M2U x Nicode Collection"
+            "M2U × Nicode collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Loadstar"
@@ -69917,6 +70073,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U / Arranger : M2U & NICODE",
+          "collection_aliases": [
+            "M2U x Nicode Collection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -69936,6 +70095,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U / Arranger : M2U & NICODE",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -70685,7 +70847,7 @@
         "Wicked Fate"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Wicked_Fate"
@@ -70716,7 +70878,7 @@
             "Wicked Fate"
           ],
           "collections": [
-            "M2U x Nicode Collection"
+            "M2U × Nicode collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Wicked_Fate"
@@ -70737,6 +70899,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U",
+          "collection_aliases": [
+            "M2U x Nicode Collection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -70756,6 +70921,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -71724,7 +71892,7 @@
         "Run Away Run"
       ],
       "collections": [
-        "Eshen Chen Collection"
+        "Eshen Chen collection Vol.1:Transmission"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Run_Away_Run"
@@ -71755,7 +71923,7 @@
             "Run Away Run"
           ],
           "collections": [
-            "Eshen Chen Collection"
+            "Eshen Chen collection Vol.1:Transmission"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Run_Away_Run"
@@ -71776,6 +71944,10 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Eshen",
+          "collection_aliases": [
+            "Eshen Chen Collection",
+            "Eshen Chen collection Vol.1：Transmission"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -71795,6 +71967,10 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Eshen",
+      "collection_aliases": [
+        "Eshen Chen Collection",
+        "Eshen Chen collection Vol.1：Transmission"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -73517,6 +73693,9 @@
           "download_sha1": "c36fce1f244c59f80d8471144d6d3f00fe91b24b",
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
+          "collection_aliases": [
+            "M2U x Nicode Collection Vol.2"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -73535,6 +73714,9 @@
       "download_sha1": "c36fce1f244c59f80d8471144d6d3f00fe91b24b",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -73872,7 +74054,7 @@
         "Cradle Waltz"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Cradle_Waltz"
@@ -73903,7 +74085,7 @@
             "Cradle Waltz"
           ],
           "collections": [
-            "M2U x Nicode Collection Vol.2"
+            "M2U × Nicode collection Vol.2"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Cradle_Waltz"
@@ -73924,6 +74106,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U",
+          "collection_aliases": [
+            "M2U x Nicode Collection Vol.2"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -73943,6 +74128,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -78866,7 +79054,7 @@
         "Expansion"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Expansion"
@@ -78897,7 +79085,7 @@
             "Expansion"
           ],
           "collections": [
-            "Rabpit Colllection"
+            "Rabpit collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Expansion"
@@ -78918,6 +79106,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Rabpit",
+          "collection_aliases": [
+            "Rabpit Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -78937,6 +79128,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -79117,6 +79311,9 @@
           "download_sha1": "5d0373187d2ba610f994ed69986b85476242fdc4",
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
+          "collection_aliases": [
+            "M2U x Nicode Collection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -79135,6 +79332,9 @@
       "download_sha1": "5d0373187d2ba610f994ed69986b85476242fdc4",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -80336,7 +80536,7 @@
         "Lune"
       ],
       "collections": [
-        "M2U x Nicode Collection"
+        "M2U × Nicode collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Lune"
@@ -80367,7 +80567,7 @@
             "Lune"
           ],
           "collections": [
-            "M2U x Nicode Collection"
+            "M2U × Nicode collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Lune"
@@ -80388,6 +80588,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "M2U / Arranger : M2U & NICODE",
+          "collection_aliases": [
+            "M2U x Nicode Collection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -80407,6 +80610,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "M2U / Arranger : M2U & NICODE",
+      "collection_aliases": [
+        "M2U x Nicode Collection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -82086,7 +82292,7 @@
         "Nyanya no Uta"
       ],
       "collections": [
-        "M2U x Nicode Collection Vol.2"
+        "M2U × Nicode collection Vol.2"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Nyanya_no_Uta"
@@ -82117,7 +82323,7 @@
             "Nyanya no Uta"
           ],
           "collections": [
-            "M2U x Nicode Collection Vol.2"
+            "M2U × Nicode collection Vol.2"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Nyanya_no_Uta"
@@ -82139,6 +82345,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "NICODE / Vocal: Narae",
+          "collection_aliases": [
+            "M2U x Nicode Collection Vol.2"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -82159,6 +82368,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "NICODE / Vocal: Narae",
+      "collection_aliases": [
+        "M2U x Nicode Collection Vol.2"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
@@ -83732,7 +83944,7 @@
         "Mellow"
       ],
       "collections": [
-        "Rabpit Colllection"
+        "Rabpit collection"
       ],
       "related_pages": [
         "https://deemo.fandom.com/wiki/Mellow"
@@ -83763,7 +83975,7 @@
             "Mellow"
           ],
           "collections": [
-            "Rabpit Colllection"
+            "Rabpit collection"
           ],
           "related_pages": [
             "https://deemo.fandom.com/wiki/Mellow"
@@ -83784,6 +83996,9 @@
           "wiki_original_size_matches": true,
           "wiki_original_sha1_matches": true,
           "composer": "Rabpit",
+          "collection_aliases": [
+            "Rabpit Colllection"
+          ],
           "family": "wikis",
           "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)"
         }
@@ -83803,6 +84018,9 @@
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
       "composer": "Rabpit",
+      "collection_aliases": [
+        "Rabpit Colllection"
+      ],
       "family": "wikis",
       "source_name": "DEEMO Wiki / Fandom (DEEMO 1 song categories)",
       "gallery": true,
