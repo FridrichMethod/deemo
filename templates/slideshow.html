@@ -249,6 +249,8 @@ https://github.com/FridrichMethod/deemo
             for (i = 0; i < slides.length; i++) {
                 slides[i].style.opacity = 0;
                 slides[i].classList.remove("is-current");
+                // A slide left before its artwork arrived gives up the download; lazyload() starts it again on return.
+                if (i !== slideIndex - 1 && !imgTargets[i].complete) imgTargets[i].removeAttribute("src");
             }
             // check load condition
             var displayedIndex = slideIndex - 1;

@@ -133,9 +133,10 @@ def mounted_url(relative, source=base):
 
 class Monitor:
     """Collects every sign of trouble on the pages it watches: uncaught exceptions, console errors, HTTP errors and
-    failed requests. Three kinds of failure are the smoke's own doing and are tolerated:
+    failed requests. Four kinds of failure are the smoke's own doing and are tolerated:
     - loads it makes fail on purpose: expect(url) first, and the failure must then really happen;
     - requests still pending when it leaves a page (leave() first lets the page's loads finish);
+    - the slideshow dropping an artwork whose slide is left before it has loaded (net::ERR_ABORTED);
     - Chrome's media loader dropping its own audio request after a successful response: with the file in its cache
       it pauses the download by cancelling it (net::ERR_ABORTED) and asks for the rest when it needs it."""
 
@@ -156,7 +157,9 @@ class Monitor:
             pending.discard(request)
             aborted = request.failure == "net::ERR_ABORTED"
             if aborted and (
-                request in self.released or (request.resource_type == "media" and request in self.answered)
+                request in self.released
+                or request.resource_type == "image"
+                or (request.resource_type == "media" and request in self.answered)
             ):
                 return
             if not self.deliberate(request.url):
