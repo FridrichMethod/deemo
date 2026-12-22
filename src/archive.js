@@ -253,7 +253,15 @@
   $("filters").addEventListener("submit", (event) => event.preventDefault());
   for (const field of fields) $(field).addEventListener(field === "query" ? "input" : "change", filter);
   $("reset-filters").addEventListener("click", () => { $("filters").reset(); filter(); });
-  $("more").addEventListener("click", more);
+  // The new cards come before the button, which is hidden after the last page: focus goes to the first of them. It is the
+  // card and not its button, so that a held Enter does not go on to open the viewer.
+  $("more").addEventListener("click", () => {
+    const first = shown;
+    more();
+    const card = $("grid").children[first];
+    card.tabIndex = -1;
+    card.focus({preventScroll: true});
+  });
   $("close").addEventListener("click", () => $("viewer").close());
   // The browser hands focus back to the card that opened the viewer; after Prev/Next that is the wrong card and may be
   // far away, so focus the card of the image last shown instead (rendering cards up to it) and bring it into view.

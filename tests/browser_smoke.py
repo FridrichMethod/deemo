@@ -279,6 +279,7 @@ def check_archive(page):
     if total > 60:
         page.locator("#more").click()
         assert page.locator(".card").count() == min(120, total)
+        assert page.evaluate("[...document.querySelectorAll('.card')].indexOf(document.activeElement)") == 60
     checks.extend(["search", "empty state", "reset", "pagination"])
     # Each filter and sort is checked against the catalog: the count it reports and the cards it draws.
     artists = "(a) => a.provenance.some((p) => p.family === 'artists')"
