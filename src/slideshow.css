@@ -444,6 +444,8 @@ img:not([src]) {
     color: var(--ink);
     font-size: 0;
     opacity: .6;
+    /* The paper is an image and stays light in a dark contrast theme, so the chevrons stay dark. */
+    forced-color-adjust: none;
     transition: background-color .3s ease, color .3s ease, opacity .3s ease;
     -webkit-appearance: none;
     appearance: none;
@@ -620,6 +622,8 @@ canvas {
     height: 50px;
     padding: 10px;
     background-color: #333;
+    /* The icons are white images, which a light contrast theme would leave on a white disc. */
+    forced-color-adjust: none;
     cursor: pointer;
     transform: translate(50%, -50%);
     border-radius: 50%;
