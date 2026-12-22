@@ -468,8 +468,8 @@ def check_explicit_language_persists(browser):
 
 
 def check_search_folding(browser):
-    """Full-width, half-width katakana and full-width colon queries find what their plain forms find, and case
-    folding ignores the browser locale (Turkish lowercases I to a dotless i). A colon stays in its term, so a colon
+    """Full-width, half-width katakana, full-width colon and curly quote queries find what their plain forms find, and
+    case folding ignores the browser locale (Turkish lowercases I to a dotless i). A colon stays in its term, so a colon
     prefix finds fewer images than the bare word, while the words after it stay separate terms."""
     counts = {}
     folded = [
@@ -478,6 +478,7 @@ def check_search_folding(browser):
         ("まとめ", "ﾏﾄﾒ"),
         ("Re: the Full moon", "Re：the Full moon"),
         ("AD:PIANO", "AD：PIANO"),
+        ("Rainbow's End", "\u201cRainbow\u2019s End\u201d"),
     ]
     cased = ["ice collection", "ICE COLLECTION", "In a cradle"]
     colon = ["Re", "Re:", "L", "L:", "Re: the", "Re:the", "Re : the", "Re: Full moon", "L: The Lower", "L: Lower"]
@@ -506,7 +507,7 @@ def check_search_folding(browser):
         count["Re: Full moon"] >= count["Re: the Full moon"] > 0 and count["L: Lower"] >= count["L: The Lower"] > 0
     ), count
     assert count["Re:the"] == count["Re : the"] == count["Re: the"] > 0, count
-    checks.append("search folds full-width, kana and colon forms in any locale; colon terms")
+    checks.append("search folds full-width, kana, colon and curly quote forms in any locale; colon terms")
 
 
 def check_viewer_scroll_and_focus(browser):

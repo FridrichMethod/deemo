@@ -64,13 +64,14 @@
   // hiragana, and every colon becomes ": " (one space after it, none before): "Re: the", "Re:the", "Re : the" and
   // "Re：the" all read "re: the". The query is then split on whitespace, so a term keeps its colon ("L:" still matches
   // only titles that have it) while the words after it stay separate terms ("L: Lower" finds "L: The Lower collection").
-  const fold = (text) => text.normalize("NFKC").toLowerCase()
+  // Curly apostrophes, which an iPhone types by default, become straight ones, and double quotes are ignored.
+  const fold = (text) => text.normalize("NFKC").toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/["\u201c\u201d]/g, "")
     .replace(/[\u30a1-\u30f6]/g, (kana) => String.fromCharCode(kana.charCodeAt(0) - 0x60)).replace(/\s*:\s*/g, ": ");
   // Search covers the verbatim source name and its localized display name, so the index is built per language.
   function searchable(asset) {
     return fold([asset.title, asset.artist, asset.internal_key, ...asset.provenance.flatMap((p) =>
       [p.title, p.artist, p.composer, p.collection, p.collections, p.collection_aliases, p.song_titles, p.source_name, sourceName(p), p.page_url, p.internal_key])]
-      .map(textValue).join(" "));
+      .flat().map(textValue).join(" "));
   }
   const searchIndexes = new Map();
   function searchText() {
