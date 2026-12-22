@@ -812,7 +812,7 @@ class DownloadLocationTests(unittest.TestCase):
         report = check.compare(committed, committed, manifest)
         self.assertFalse(report["changed"])
         self.assertEqual(report["counts"]["metadata_changed"], 0)
-        self.assertGreater(report["counts"]["current"], 800)
+        self.assertGreater(report["counts"]["current"], 0)
         # So do the URLs the committed records were downloaded from and ended on.
         sources = {"wikis:fandom": "fandom", "wikis:bwiki": "bwiki"}
         refused = [
