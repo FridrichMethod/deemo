@@ -1519,7 +1519,7 @@ https://github.com/FridrichMethod/deemo
         <button type="button" class="lang-toggle bt" data-lang-toggle title="Switch to Simplified Chinese"><span lang="zh-CN">中文</span></button>
     </main>
 
-    <audio loop="loop" id="player">
+    <audio loop="loop" id="player" preload="none">
       <source src="assets/site/audio/Riin%20-%20Alice%20good%20night.mp3" type="audio/mpeg">
     </audio>
 
@@ -2032,7 +2032,8 @@ https://github.com/FridrichMethod/deemo
             speaker.setAttribute("aria-pressed", String(hasClass(speaker, "speakerplay")));
         });
 
-        document.getElementById("player").addEventListener("ended", function() {
+        // A source that fails to load leaves play() pending; the control goes off, and the next click loads it again.
+        getaudio.querySelector("source").addEventListener("error", function() {
             removeClass(speaker, 'speakerplay');
             speaker.setAttribute("aria-pressed", "false");
             audiostatus = 'off';
