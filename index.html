@@ -1875,6 +1875,8 @@ https://github.com/FridrichMethod/deemo
                 img.style.setProperty("--box-height", box[3]);
                 img.style.setProperty("--shift-x", .5 - box[0] - box[2] / 2);
                 img.style.setProperty("--shift-y", .5 - box[1] - box[3] / 2);
+                // WebKit never asks again for a failed image whose src stays the same.
+                if (img.complete && !img.naturalWidth) img.removeAttribute("src");
                 img.setAttribute("src", img.getAttribute("data-src"));
             } catch (err) {
                 console.log("error = " + n);
