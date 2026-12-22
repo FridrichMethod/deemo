@@ -232,6 +232,8 @@
   function open(index) {
     current = (index + filtered.length) % filtered.length;
     const asset = filtered[current];
+    // Without this the previous picture stays under the new title until the new file starts to arrive.
+    $("full-image").removeAttribute("src");
     $("full-image").src = asset.url;
     $("full-image").alt = asset.title;
     $("image-error").hidden = true;
