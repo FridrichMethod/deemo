@@ -969,11 +969,12 @@ def download(candidate, existing):
         image_format = image.format
         width, height = image.size
         image.verify()
+    # Before anything decodes it: Pillow hands an EPS to Ghostscript.
+    if image_format not in {"JPEG", "PNG", "WEBP", "GIF"}:
+        raise ValueError(f"Unsupported actual image format: {image_format}")
     # verify() reads little beyond the header of a JPEG or GIF; decoding the whole image refuses a truncated one.
     with Image.open(BytesIO(payload)) as image:
         image.load()
-    if image_format not in {"JPEG", "PNG", "WEBP", "GIF"}:
-        raise ValueError(f"Unsupported actual image format: {image_format}")
     if (width, height) != (info["width"], info["height"]):
         raise ValueError(f"Unexpected dimensions: {(width, height)} != {(info['width'], info['height'])}")
     digest = hashlib.sha256(payload).hexdigest()

@@ -1263,6 +1263,14 @@ class DownloadIntegrityTests(FetcherRun):
                     fetch.download(candidate, {})
                 self.assertEqual(self.files(), [])
 
+    def test_an_eps_is_refused_before_ghostscript_sees_it(self):
+        buffer = io.BytesIO()
+        Image.new("RGB", (4, 4)).save(buffer, "EPS")
+        candidate = self.offer("Art.png", buffer.getvalue())
+        with patch("PIL.EpsImagePlugin.Ghostscript") as ghostscript, self.assertRaisesRegex(ValueError, "EPS"):
+            fetch.download(candidate, {})
+        ghostscript.assert_not_called()
+
 
 class DownloadGuardTests(FetcherRun):
     """An image download goes only over https to the wiki's own image path (DOWNLOAD_LOCATIONS in

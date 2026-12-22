@@ -543,12 +543,13 @@ def save_asset(job, data, fetched_at, hashes, copies=None):
     with Image.open(BytesIO(data)) as img:
         width, height, fmt, mode = img.width, img.height, img.format, img.mode
         img.verify()
-    with Image.open(BytesIO(data)) as img:
-        img.load()
-    digest = sha256(data).hexdigest()
+    # Before anything decodes it: Pillow hands an EPS to Ghostscript.
     extension = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp", "GIF": ".gif"}.get(fmt)
     if extension is None:
         raise ValueError(f"Unexpected image format: {fmt}")
+    with Image.open(BytesIO(data)) as img:
+        img.load()
+    digest = sha256(data).hexdigest()
     relative = f"assets/public/artists/{job['directory']}/{job['stem']}{extension}"
     duplicate_of = None
     if digest in hashes:

@@ -193,12 +193,13 @@ def download(sid, key, title, page, url, kind, hosts, **extra):
             with Image.open(io.BytesIO(blob)) as im:
                 width, height, fmt = im.width, im.height, im.format
                 im.verify()
-            # verify() reads little beyond the header of a JPEG or GIF; decoding the whole image rejects a truncated one.
-            with Image.open(io.BytesIO(blob)) as im:
-                im.load()
+            # Before anything decodes it: Pillow hands an EPS to Ghostscript.
             ext = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "GIF": ".gif"}.get(fmt)
             if not ext:
                 raise ValueError(f"Unsupported original format: {fmt}")
+            # verify() reads little beyond the header of a JPEG or GIF; decoding the whole image rejects a truncated one.
+            with Image.open(io.BytesIO(blob)) as im:
+                im.load()
         digest = hashlib.sha256(blob).hexdigest()
         filename = re.sub(r"[^a-zA-Z0-9_-]", "-", str(key)).strip("-") + ext
         base = Path("assets/public/archives") / sid / filename

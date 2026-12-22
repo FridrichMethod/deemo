@@ -1575,6 +1575,21 @@ class ArchivesTests(TempRoot):
                     archives.verify()
                 (self.root / record["path"]).unlink()
 
+    def test_an_eps_is_refused_before_ghostscript_sees_it(self):
+        buffer = io.BytesIO()
+        Image.new("RGB", (4, 4)).save(buffer, "EPS")
+        eps, url = buffer.getvalue(), "https://deemo.com/img/index_pic.png"
+        with (
+            patch("PIL.EpsImagePlugin.Ghostscript") as ghostscript,
+            patch.object(archives, "session", return_value=FakeWeb({url: eps})),
+        ):
+            archives.reset()
+            archives.download("official-deemo", "x", "T", "https://deemo.com/", url, "illustration", ("deemo.com",))
+            with self.assertRaisesRegex(ValueError, "EPS"):
+                artists.save_asset({"id": "artists:x", "directory": "x", "stem": "x"}, eps, "", {})
+        self.assertIn("EPS", archives.MANIFEST["failures"][0]["error"])
+        ghostscript.assert_not_called()
+
     def test_cover_filter_checks_hostnames(self):
         html = "".join(
             f'<img src="{src}">'
