@@ -8,12 +8,12 @@
 | --- | ---: | --- |
 | [ころころさん / 鳩紫ぽっぽ](https://kolokolsan.jimdofree.com/仕事の制作物/) | 5 | 3 张 3030×3030；Matricaria 3030×2200；in a cradle 2048×1662 |
 | [SnowEgg / 雪歌草](https://www.pixiv.net/en/users/1755315/illustrations/Deemo) | 39 | 32 张曲绘约 1236×1240–1241；7 张 928×928 曲包封面 |
-| [Ryori](https://www.pixiv.net/en/users/1400721/illustrations/Deemo) | 20 | 10 张曲绘约 1324–1332px 宽；2 张曲包封面；8 张设计/过程参考 |
+| [Ryori](https://www.pixiv.net/en/users/1400721/illustrations/Deemo) | 20 | 10 张曲绘约 1324–1332px 宽；3 张曲包封面；7 张设计/过程参考 |
 | [K@I](https://www.pixiv.net/en/users/93444/illustrations/Deemo) | 8 | 5 张 1500px 宽曲绘展示；3 张长拼图，最大 1417×6288 |
 | [Blaze Wu](https://wublaze.tumblr.com/tagged/deemo) | 8 | 5 张曲绘和 1 张曲包封面为 1280×960；2 张 512×1920 长拼图 |
 | [Siyouko / 硝子](https://www.pixiv.net/en/artworks/47910628) | 6 | 公开 DEEMO 插画合集，359–886px；并非高清曲绘包，未声称全部属于游戏委托曲绘 |
 
-按用途分类：57 张单曲曲绘、10 张曲包封面、5 张长拼图、8 张设计/过程参考、6 张其他 DEEMO 插画。分类依据原帖上下文及视觉检查；原帖附带的装饰边框、版权字样、草稿和水印全部保留。
+按用途分类：57 张单曲曲绘、11 张曲包封面、5 张长拼图、7 张设计/过程参考、6 张其他 DEEMO 插画。分类依据原帖上下文及视觉检查；原帖附带的装饰边框、版权字样、草稿和水印全部保留。
 
 ## 原始上传与平台预览
 

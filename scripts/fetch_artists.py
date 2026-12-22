@@ -247,7 +247,7 @@ def collect_pixiv(manifest, jobs):
                     elif directory == "ryori":
                         if index < 5:
                             kind = "song_art"
-                        elif post_id == "71679906" and index in (5, 6):
+                        elif (post_id, index) in (("71679906", 5), ("71679906", 6), ("67258437", 8)):
                             kind = "collection_cover"
                         else:
                             kind = "reference"

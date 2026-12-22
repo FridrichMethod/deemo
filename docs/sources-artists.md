@@ -8,12 +8,12 @@ This batch holds 86 images from 18 public artwork pages posted by the artists, a
 | --- | ---: | --- |
 | [ころころさん / 鳩紫ぽっぽ](https://kolokolsan.jimdofree.com/仕事の制作物/) | 5 | 3 at 3030×3030; Matricaria 3030×2200; in a cradle 2048×1662 |
 | [SnowEgg / 雪歌草](https://www.pixiv.net/en/users/1755315/illustrations/Deemo) | 39 | 32 song artworks at about 1236×1240–1241; 7 collection covers at 928×928 |
-| [Ryori](https://www.pixiv.net/en/users/1400721/illustrations/Deemo) | 20 | 10 song artworks about 1324–1332px wide; 2 collection covers; 8 design/process references |
+| [Ryori](https://www.pixiv.net/en/users/1400721/illustrations/Deemo) | 20 | 10 song artworks about 1324–1332px wide; 3 collection covers; 7 design/process references |
 | [K@I](https://www.pixiv.net/en/users/93444/illustrations/Deemo) | 8 | 5 song-artwork presentations 1500px wide; 3 long contact sheets, the largest 1417×6288 |
 | [Blaze Wu](https://wublaze.tumblr.com/tagged/deemo) | 8 | 5 song artworks and 1 collection cover at 1280×960; 2 long contact sheets at 512×1920 |
 | [Siyouko / 硝子](https://www.pixiv.net/en/artworks/47910628) | 6 | A public compilation of DEEMO illustrations, 359–886px; not a high-resolution song-artwork pack, and not claimed to be entirely commissioned in-game song artwork |
 
-By purpose: 57 song artworks, 10 collection covers, 5 long contact sheets, 8 design/process references and 6 other DEEMO illustrations. The classification is based on the context of the original posts and on visual inspection. Decorative frames, copyright text, drafts and watermarks that came with the original posts are all retained.
+By purpose: 57 song artworks, 11 collection covers, 5 long contact sheets, 7 design/process references and 6 other DEEMO illustrations. The classification is based on the context of the original posts and on visual inspection. Decorative frames, copyright text, drafts and watermarks that came with the original posts are all retained.
 
 ## Original uploads and platform previews
 
