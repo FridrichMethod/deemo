@@ -274,7 +274,7 @@ class FetcherRun(unittest.TestCase):
 
     def run_main(self, *args):
         with patch.object(sys, "argv", ["fetch_wikis.py", *args]), patch("builtins.print"):
-            fetch.main()
+            return fetch.main()
 
     def resume(self, *candidates, workers=1):
         dump(
@@ -422,6 +422,7 @@ class CarryForwardTests(FetcherRun):
         self.assertEqual(manifest["assets"], [{**first, "upstream_status": "fetch_failed"}])
         self.assertEqual([failure["title"] for failure in manifest["failures"]], ["文件:Art.png"])
         self.assertEqual({source["id"]: source["status"] for source in manifest["sources"]}["wikis:bwiki"], "partial")
+        self.assertEqual(self.run_main("--resume"), 1)
         # A later successful retry supersedes the old version instead of dropping it.
         self.web.routes.update(routes)
         records = {record["id"]: record for record in self.resume(new)["assets"]}
@@ -484,8 +485,8 @@ class CheckpointTests(FetcherRun):
 
     def test_an_early_interrupt_keeps_the_failures_of_the_candidates_it_did_not_reach(self):
         # Ctrl-C before the first periodic checkpoint still saves the manifest. A candidate the run has not reached
-        # keeps its record (fetch_failed) and its entry in failures, which explains the status and gives the next run
-        # its retry hints; a candidate the run reached has only this run's outcome.
+        # keeps its record (fetch_failed) and its entry in failures, which explains the status; a candidate the run
+        # reached has only this run's outcome.
         names = ("Kept", "Back", "Again", "Waiting", "Queued")
         first = {name: self.offer(f"{name}.png", png((index * 40, 0, 0))) for index, name in enumerate(names)}
         self.resume(*first.values())
@@ -1252,6 +1253,16 @@ class DownloadIntegrityTests(FetcherRun):
         self.assertIn("broken PNG file", manifest["failures"][0]["error"])
         self.assertEqual(self.files(), [])
 
+    def test_a_truncated_jpeg_or_gif_is_refused(self):
+        for image_format in ("JPEG", "GIF"):
+            with self.subTest(image_format):
+                buffer = io.BytesIO()
+                Image.effect_noise((64, 48), 80).save(buffer, image_format)
+                candidate = self.offer("Art.png", buffer.getvalue()[: len(buffer.getvalue()) // 2])
+                with self.assertRaises(OSError):
+                    fetch.download(candidate, {})
+                self.assertEqual(self.files(), [])
+
 
 class DownloadGuardTests(FetcherRun):
     """An image download goes only over https to the wiki's own image path (DOWNLOAD_LOCATIONS in
@@ -1438,10 +1449,9 @@ class DownloadGuardTests(FetcherRun):
         self.assertEqual(self.read(MANIFEST)["failures"], [])
         # Every URL a resume of the committed snapshot may request passes the same check.
         committed = json.loads((REPO / DISCOVERY).read_text(encoding="utf-8"))["candidates"]
-        hinted = [{**row, "try_canonical_first": True, "try_png_first": True} for row in committed]
         refused = [
             url
-            for row in committed + hinted
+            for row in committed
             for url in fetch.download_urls(row)
             if not fetch.download_allowed(row["source"], url)
         ]
@@ -1526,14 +1536,12 @@ class DownloadGuardTests(FetcherRun):
                 self.assertTrue(failure["error"].startswith("Refusing"), failure["error"])
 
     def test_rate_limiting_fails_the_candidate_without_trying_its_other_urls(self):
-        # Every URL of a candidate is on the host that limits the rate. A server error moves on to the next URL.
+        # Every URL of a candidate is on the host that limits the rate. A server error moves on to the next URL. The
+        # failure of the run before does not change their order.
         payload = png("blue")
         candidate, (first, second, _) = self.fandom(payload)
-        manifest = (self.root / MANIFEST).read_bytes()
         for status in (429, 567, 503):
             with self.subTest(status=status):
-                (self.root / MANIFEST).write_bytes(manifest)  # no earlier failure, so the URLs keep their order
-                shutil.rmtree(self.root / "assets", ignore_errors=True)
                 self.serve({first: (status, b"", {}), second: payload})
                 self.sleeps.clear()
                 if status == 503:

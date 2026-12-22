@@ -899,11 +899,11 @@ def download_urls(candidate):
         return [info["url"]]
     # Public Fandom CDN supports format=original, disabling implicit WebP negotiation.
     separator = "&" if "?" in info["url"] else "?"
-    urls = [info["url"].split("/revision/", 1)[0] + "?format=original", info["url"] + separator + "format=original"]
-    if candidate.get("try_canonical_first"):
-        urls.reverse()
-    png_url = info["url"] + separator + "format=png"
-    return [png_url, *urls] if candidate.get("try_png_first") else [*urls, png_url]
+    return [
+        info["url"].split("/revision/", 1)[0] + "?format=original",
+        info["url"] + separator + "format=original",
+        info["url"] + separator + "format=png",
+    ]
 
 
 def download(candidate, existing):
@@ -969,6 +969,9 @@ def download(candidate, existing):
         image_format = image.format
         width, height = image.size
         image.verify()
+    # verify() reads little beyond the header of a JPEG or GIF; decoding the whole image refuses a truncated one.
+    with Image.open(BytesIO(payload)) as image:
+        image.load()
     if image_format not in {"JPEG", "PNG", "WEBP", "GIF"}:
         raise ValueError(f"Unsupported actual image format: {image_format}")
     if (width, height) != (info["width"], info["height"]):
@@ -1094,8 +1097,8 @@ def download_all(candidates, existing, manifest, workers, previous_failures=()):
 
     def checkpoint():
         # A checkpoint holds every previous record too, so an interrupted run never shrinks the manifest, and the
-        # previous failures of the candidates it has not reached: a fetch_failed record keeps the entry explaining it,
-        # and the next run its retry hints. A finished run has reached every candidate, so it lists its own only.
+        # previous failures of the candidates it has not reached: a fetch_failed record keeps the entry explaining it.
+        # A finished run has reached every candidate, so it lists its own only.
         manifest["assets"] = merge_assets(existing, candidate_ids, results, failed_ids)
         manifest["failures"].sort(key=failure_key)  # completion order varies between runs
         pending = candidate_ids - results.keys() - failed_ids
@@ -1307,16 +1310,10 @@ def main():
     if args.metadata_only:
         if not manifest_path.exists():
             write_json("data/sources/wikis.json", manifest)
-        return
+        return 0
     if not args.resume:
         # The legacy song-key mapping is unrelated to the wiki candidates, so only a full run refreshes it.
         fetch_song_keys()
-    previous_failures = {failure.get("title"): failure for failure in previous.get("failures", [])}
-    for candidate in candidates:
-        if candidate["file_title"] in previous_failures:
-            candidate["try_canonical_first"] = True
-            if str(previous_failures[candidate["file_title"]].get("error", "")).startswith("[{"):
-                candidate["try_png_first"] = True
     candidate_ids, results, failed_ids = download_all(
         candidates, existing, manifest, args.workers, previous.get("failures", [])
     )
@@ -1346,7 +1343,8 @@ def main():
         ),
         flush=True,
     )
+    return 1 if manifest["failures"] else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
