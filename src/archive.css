@@ -81,6 +81,8 @@ dialog, .viewer-image, .viewer-info { overscroll-behavior: contain; }
   nav { margin-top: 15px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
   .search { flex-basis: 100%; }
+  /* iOS Safari zooms into a focused text field whose text is smaller than this. */
+  #query { font-size: 16px; }
   /* Two fields to a row, with the basis just under half so Reset still fits beside the last pair. A field is never
      narrower than its longest option or its label: one that cannot share a row takes a row of its own instead of
      clipping its text. */
