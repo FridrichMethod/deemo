@@ -405,6 +405,11 @@ class PinTests(unittest.TestCase):
         self.assertEqual(mypy["pass_filenames"], "false")
         self.assertEqual(mypy["args"], [])
 
+    def test_previews_were_encoded_with_the_pinned_pillow(self):
+        pinned = read_requirements("requirements.txt")["pillow"][1]
+        encoder = json.loads((ROOT / "data/thumbs.json").read_text(encoding="utf-8"))["encoder"]
+        self.assertEqual(encoder["pillow"], pinned, "run scripts/build_thumbnails.py --rebuild and commit its output")
+
     def test_npm_packages_are_exact_and_locked(self):
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
