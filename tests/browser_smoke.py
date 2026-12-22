@@ -969,6 +969,36 @@ def hit(page, selector):
     return page.locator(selector).first.evaluate(HITS)
 
 
+def check_home_page(browser):
+    """The slideshow as visitors open it, without ?asset=: a slide shows, autoplay turns it until the sand clock stops
+    it, and Previous on the first slide leads to the last."""
+    page = new_page(browser)
+    page.route(
+        re.compile(r"/assets/(public|legacy)/"),
+        lambda route: route.fulfill(status=200, content_type="image/png", body=PIXEL),
+    )
+    page.clock.install()
+    navigate(page, "index.html")
+    page.wait_for_function(SLIDE_SHOWN)
+
+    def shown_over_ten_beats():
+        shown = set()
+        for _ in range(10):
+            page.clock.run_for(6000)
+            page.wait_for_function(SLIDE_SHOWN)
+            shown.add(page.evaluate(SHOWN_ID))
+        return shown
+
+    assert len(shown_over_ten_beats()) > 1
+    page.locator(".random button").click()
+    assert len(shown_over_ten_beats()) == 1
+    page.evaluate("showSlides(slideIndex = 1)")
+    page.locator(".prev").click()
+    assert page.evaluate("slideIndex === imgTargets.length")
+    finish(page)
+    checks.append("home page: first slide, autoplay, sand clock, wrap-around")
+
+
 def check_slideshow_controls(browser):
     """Each control carries its translated accessible name in both languages. The arrow keys turn the slides, but
     not while a form field has focus; Tab runs along the bottom row as it is drawn; the sand clock reports whether
@@ -1353,6 +1383,7 @@ with sync_playwright() as p:
     check_without_javascript(browser)
     check_previews(browser)
     check_attribution(browser)
+    check_home_page(browser)
     check_slideshow_controls(browser)
     check_slideshow_source_link(browser)
     check_screenshot_overlay(browser)
