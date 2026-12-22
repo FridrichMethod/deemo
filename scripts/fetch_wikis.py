@@ -102,6 +102,15 @@ UI = re.compile(r"^(arrow|bbook|ac-icon|fc-icon|logo|wikilogo)(\.|$)|titletab|sc
 MIN_COVER_EDGE = 100
 # Characters MediaWiki forbids in page titles, so a link built from a name containing one cannot resolve.
 ILLEGAL_TITLE = re.compile(r"[#<>\[\]{}|]")
+COMPOSER_CATEGORY = "Category:Songs by "
+# Fandom's song pages link five collections under a misspelled or short name; its redirects give the pages' titles.
+COLLECTION_NAMES = {
+    "Eshen Chen Collection": "Eshen Chen collection Vol.1:Transmission",
+    "M2U x Nicode Collection": "M2U \u00d7 Nicode collection",
+    "M2U x Nicode Collection Vol.2": "M2U \u00d7 Nicode collection Vol.2",
+    "Rabpit Colllection": "Rabpit collection",
+    "Sakuzyo Colllection": "Sakuzyo collection",
+}
 # The manifest's entry for the Japanese wiki's illustrator directory, reference data kept next to the wiki sources.
 ILLUSTRATOR_SOURCE_ID = "wikis:wikiwiki-illustrators"
 # Optional record fields describing how a carried-forward record relates to the current upstream file.
@@ -557,7 +566,13 @@ def with_collection_aliases(candidates, songs):
     candidates use for names that differ only in case, spacing or punctuation, every record shows the first in
     code-point order, as unique_collections() picks within one record. The other spellings are the aliases, so a
     search for one of them still finds the record; the archive searches them, but does not show them. Aliases the
-    candidates already carry count as spellings too, so applying this to its own result changes nothing."""
+    candidates already carry count as spellings too, so applying this to its own result changes nothing. A name of
+    COLLECTION_NAMES is a spelling of the collection it stands for, but never the one shown."""
+
+    def folded(name):
+        name = COLLECTION_NAMES.get(name, name)
+        return normalized(name) or name
+
     spellings = defaultdict(set)
     for name in [
         *(name for song in songs for name in song["collections"]),
@@ -567,11 +582,11 @@ def with_collection_aliases(candidates, songs):
             for name in candidate["collections"] + candidate.get("collection_aliases", [])
         ),
     ]:
-        spellings[normalized(name) or name].add(name)
+        spellings[folded(name)] |= {name, COLLECTION_NAMES.get(name, name)}
     result = []
     for candidate in candidates:
-        keys = list(dict.fromkeys(normalized(name) or name for name in candidate["collections"]))
-        shown = [min(spellings[key]) for key in keys]
+        keys = list(dict.fromkeys(folded(name) for name in candidate["collections"]))
+        shown = [min(spellings[key] - COLLECTION_NAMES.keys()) for key in keys]
         aliases = sorted({alias for key in keys for alias in spellings[key]} - set(shown))
         rest = {key: value for key, value in candidate.items() if key != "collection_aliases"}
         result.append({**rest, "collections": shown, **({"collection_aliases": aliases} if aliases else {})})
@@ -589,21 +604,36 @@ def with_composers(candidates, songs):
     kept of a line break: "Jerry Barnes  Quiana") is split into those names, which HTML would otherwise run together
     into one. A composer taken from the other wiki also gets composer_source, that wiki's source id:
     otherwise the credit would read as the candidate's own wiki's. Collection covers get none: a cover is not one
-    song's artwork."""
-    by_title = defaultdict(list)
+    song's artwork.
+
+    When neither wiki's page has a composer, the names come from Fandom's categories "Songs by <composer>": most of its
+    song pages leave the credit to a Lua module, which only adds that category."""
+    by_title, by_category = defaultdict(list), defaultdict(list)
     for song in songs:
         if song.get("composer"):
             by_title[song["title"]].append(song)
+            continue
+        # One category name is mojibake on Fandom itself; its control characters give it away.
+        names = [
+            name.removeprefix(COMPOSER_CATEGORY)
+            for name in song.get("categories", [])
+            if name.startswith(COMPOSER_CATEGORY) and name.isprintable()
+        ]
+        if names:
+            by_category[song["title"]].append({**song, "composer": "  ".join(names)})
     result = []
     for candidate in candidates:
         rest = {key: value for key, value in candidate.items() if key not in ("composer", "composer_source")}
         credits, own = [], SOURCES[candidate["source"]]["id"]
         if candidate.get("kind") == "song_art":
-            matched = [song for title in candidate.get("song_titles", []) for song in by_title.get(title, ())]
+            titles = candidate.get("song_titles", [])
+            matched = [song for title in titles for song in by_title.get(title, ())] or [
+                song for title in titles for song in by_category.get(title, ())
+            ]
             credits = [song for song in matched if song["source_id"] == own] or matched
         composers = {}
         for song in credits:
-            for name in re.split(r"\s{2,}", song["composer"].strip()):
+            for name in re.split(r"\s{2,}| / ", song["composer"].strip()):
                 composers.setdefault(normalized(name) or name, name)
         other = " / ".join(dict.fromkeys(song["source_id"] for song in credits if song["source_id"] != own))
         credit = {"composer": " / ".join(composers.values())} if composers else {}
@@ -649,7 +679,13 @@ def song_metadata(source, page):
 
 def discover_fandom():
     song_pages = pages("fandom", [x["title"] for x in category("fandom", "Category:Songs")])
-    song_pages = [p for p in song_pages if not any("DEEMO II Songs" in c["title"] for c in p.get("categories", []))]
+    # DEEMO II's background music has no DEEMO II category; its pages name the game in the template's book.
+    song_pages = [
+        p
+        for p in song_pages
+        if not any("DEEMO II Songs" in c["title"] for c in p.get("categories", []))
+        and "DEEMO II" not in parameter(wikitext(p), "book")
+    ]
     songs = [song_metadata("fandom", page) for page in song_pages]
     candidates = {}
     # Merge in title order, so the lists and artist of an image shared by several pages do not depend on API order.
@@ -666,6 +702,8 @@ def discover_fandom():
             entry = candidates.setdefault(
                 image["title"], {"kind": kind, "song_titles": [], "related_pages": [], "collections": []}
             )
+            if kind == "collection_cover":
+                continue  # not a song's artwork: its collection page names it below
             if song["title"] not in entry["song_titles"]:
                 entry["song_titles"].append(song["title"])
             entry["related_pages"] = sorted(set(entry["related_pages"] + [song["page_url"]]))
@@ -676,17 +714,23 @@ def discover_fandom():
                 )
             if song.get("illustrator"):
                 entry["artist"] = song["illustrator"]
-    collection_names = [x["title"] for x in category("fandom", "Category:Collections")]
+    collection_names = [x["title"] for x in category("fandom", "Category:Books")]
     # Song Return templates also resolve older numbered collection aliases.
     for page in song_pages:
         collection_names.extend(re.findall(r"\{\{Return\|([^|}\n]+)", wikitext(page)))
     collection_pages = pages("fandom", sorted(set(collection_names)))
     covers = re.compile(
-        r"booksprites?|^(collection \d+|deemo1[ab]|ad-piano [23]?|nmst2|djmax|egoist|vocal|team grimoire)\.", re.I
+        r"booksprites?|^deemo reborn |"
+        r"^(collection \d+|deemo1[ab]|ad-piano [23]?|nmst2|djmax|egoist|vocal|team grimoire)\.",
+        re.I,
     )
+    # A cover takes the song pages' spelling of its collection, if any, so that it adds no other to the records.
+    spellings = {normalized(name): name for song in songs for name in song["collections"]}
     for page in collection_pages:
         if any("DEEMO II" in c["title"] for c in page.get("categories", [])):
             continue
+        # The navbox puts every cover on every collection page; the page's own cover is the file its wikitext links.
+        own = {normalized(name) for name in re.findall(r"\[\[(?:File|Image):([^|\]]+)", wikitext(page), re.I)}
         for image in page.get("images", []):
             filename = image["title"].split(":", 1)[1]
             if RASTER.search(filename) and not UI.search(filename) and covers.search(filename):
@@ -694,7 +738,10 @@ def discover_fandom():
                     image["title"],
                     {"kind": "collection_cover", "song_titles": [], "related_pages": [], "collections": []},
                 )
-                entry["related_pages"] = sorted(set(entry["related_pages"] + [page.get("fullurl", "")]))
+                if normalized(filename) in own:
+                    collection = spellings.get(normalized(page["title"]), page["title"])
+                    entry["related_pages"] = sorted({*entry["related_pages"], page["fullurl"]})
+                    entry["collections"] = unique_collections([*entry["collections"], collection])
     infos = imageinfo("fandom", sorted(candidates))
     selected = []
     excluded = []
@@ -852,11 +899,11 @@ def download_urls(candidate):
         return [info["url"]]
     # Public Fandom CDN supports format=original, disabling implicit WebP negotiation.
     separator = "&" if "?" in info["url"] else "?"
-    urls = [info["url"].split("/revision/", 1)[0] + "?format=original", info["url"] + separator + "format=original"]
-    if candidate.get("try_canonical_first"):
-        urls.reverse()
-    png_url = info["url"] + separator + "format=png"
-    return [png_url, *urls] if candidate.get("try_png_first") else [*urls, png_url]
+    return [
+        info["url"].split("/revision/", 1)[0] + "?format=original",
+        info["url"] + separator + "format=original",
+        info["url"] + separator + "format=png",
+    ]
 
 
 def download(candidate, existing):
@@ -922,8 +969,12 @@ def download(candidate, existing):
         image_format = image.format
         width, height = image.size
         image.verify()
+    # Before anything decodes it: Pillow hands an EPS to Ghostscript.
     if image_format not in {"JPEG", "PNG", "WEBP", "GIF"}:
         raise ValueError(f"Unsupported actual image format: {image_format}")
+    # verify() reads little beyond the header of a JPEG or GIF; decoding the whole image refuses a truncated one.
+    with Image.open(BytesIO(payload)) as image:
+        image.load()
     if (width, height) != (info["width"], info["height"]):
         raise ValueError(f"Unexpected dimensions: {(width, height)} != {(info['width'], info['height'])}")
     digest = hashlib.sha256(payload).hexdigest()
@@ -1047,8 +1098,8 @@ def download_all(candidates, existing, manifest, workers, previous_failures=()):
 
     def checkpoint():
         # A checkpoint holds every previous record too, so an interrupted run never shrinks the manifest, and the
-        # previous failures of the candidates it has not reached: a fetch_failed record keeps the entry explaining it,
-        # and the next run its retry hints. A finished run has reached every candidate, so it lists its own only.
+        # previous failures of the candidates it has not reached: a fetch_failed record keeps the entry explaining it.
+        # A finished run has reached every candidate, so it lists its own only.
         manifest["assets"] = merge_assets(existing, candidate_ids, results, failed_ids)
         manifest["failures"].sort(key=failure_key)  # completion order varies between runs
         pending = candidate_ids - results.keys() - failed_ids
@@ -1260,16 +1311,10 @@ def main():
     if args.metadata_only:
         if not manifest_path.exists():
             write_json("data/sources/wikis.json", manifest)
-        return
+        return 0
     if not args.resume:
         # The legacy song-key mapping is unrelated to the wiki candidates, so only a full run refreshes it.
         fetch_song_keys()
-    previous_failures = {failure.get("title"): failure for failure in previous.get("failures", [])}
-    for candidate in candidates:
-        if candidate["file_title"] in previous_failures:
-            candidate["try_canonical_first"] = True
-            if str(previous_failures[candidate["file_title"]].get("error", "")).startswith("[{"):
-                candidate["try_png_first"] = True
     candidate_ids, results, failed_ids = download_all(
         candidates, existing, manifest, args.workers, previous.get("failures", [])
     )
@@ -1299,7 +1344,8 @@ def main():
         ),
         flush=True,
     )
+    return 1 if manifest["failures"] else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -247,7 +247,7 @@ def collect_pixiv(manifest, jobs):
                     elif directory == "ryori":
                         if index < 5:
                             kind = "song_art"
-                        elif post_id == "71679906" and index in (5, 6):
+                        elif (post_id, index) in (("71679906", 5), ("71679906", 6), ("67258437", 8)):
                             kind = "collection_cover"
                         else:
                             kind = "reference"
@@ -279,9 +279,9 @@ def collect_pixiv(manifest, jobs):
                                 if kind == "reference"
                                 else "Artist's DEEMO illustration compilation; not asserted to be commissioned song artwork."
                                 if directory == "siyouko"
-                                else "Artist presentation includes decorative framing/copyright text; page order retained, exact song unmapped."
+                                else "Artist presentation includes decorative framing/copyright text; page order retained."
                                 if directory == "kai"
-                                else "Page order retained; no unverified song-title assignment. Source-post grouping may include covers for other collections."
+                                else "Page order retained. Source-post grouping may include covers for other collections."
                             ),
                         }
                     )
@@ -543,12 +543,13 @@ def save_asset(job, data, fetched_at, hashes, copies=None):
     with Image.open(BytesIO(data)) as img:
         width, height, fmt, mode = img.width, img.height, img.format, img.mode
         img.verify()
-    with Image.open(BytesIO(data)) as img:
-        img.load()
-    digest = sha256(data).hexdigest()
+    # Before anything decodes it: Pillow hands an EPS to Ghostscript.
     extension = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp", "GIF": ".gif"}.get(fmt)
     if extension is None:
         raise ValueError(f"Unexpected image format: {fmt}")
+    with Image.open(BytesIO(data)) as img:
+        img.load()
+    digest = sha256(data).hexdigest()
     relative = f"assets/public/artists/{job['directory']}/{job['stem']}{extension}"
     duplicate_of = None
     if digest in hashes:

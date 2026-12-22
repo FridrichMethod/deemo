@@ -43,7 +43,7 @@ repos:
         args: []
         pass_filenames: false
         additional_dependencies:
-          - Pillow==12.3.0
+          - Pillow==13.0.0
           - beautifulsoup4==4.15.0
           - requests==2.34.2
           - types-requests==2.33.0.20261006

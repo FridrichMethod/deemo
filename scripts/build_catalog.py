@@ -93,21 +93,6 @@ def fold(text: str) -> str:
     return "".join(char for char in text.casefold() if char.isalnum())
 
 
-def wiki_file_key_songs(records: list[dict]) -> dict[str, tuple[list[str], str]]:
-    """The songs wiki uploads of song artwork map their file keys to: folded file key ("Samsara105 fc" ->
-    "samsara105fc") -> (song titles, the first such upload's page), for keys whose uploads all agree on the songs."""
-    found: dict[str, tuple[list[str], str]] = {}
-    disputed = set()
-    for record in sorted(records, key=lambda record: record["id"]):
-        key = fold(str(record.get("title") or ""))
-        if record.get("kind") != "song_art" or not record.get("song_titles") or not key:
-            continue
-        if key in found and found[key][0] != list(record["song_titles"]):
-            disputed.add(key)
-        found.setdefault(key, (list(record["song_titles"]), record["page_url"]))
-    return {key: value for key, value in found.items() if key not in disputed}
-
-
 def legacy_pngs(directory: Path) -> list[Path]:
     """A legacy directory's PNGs in file-name order. The explicit key and the exact suffix test give the same list
     on every platform (WindowsPath sorts case-folded, and glob matches case-insensitively on Windows)."""
@@ -125,12 +110,8 @@ def mapped_song(songs: dict, key: str) -> tuple[dict, str]:
     return {}, "internal_key"
 
 
-def legacy_assets(root: Path, wiki_records: list[dict] | None = None) -> list[dict]:
-    """The inherited textures, each mapped to its song by its internal key in the song mapping (mapped_song()). A key
-    the mapping lacks takes the songs of the wiki uploads of song artwork whose file has the same key, ignoring case,
-    spacing and punctuation ("Samsara105 fc" for samsara105_fc), when they agree; it is marked mapped_wiki_file_key and
-    its mapping_source is that upload's page. Otherwise the same texture would be unmapped here and song artwork there."""
-    wiki_songs = wiki_file_key_songs(wiki_records or [])
+def legacy_assets(root: Path) -> list[dict]:
+    """The inherited textures, each mapped to its song by its internal key in the song mapping (mapped_song())."""
     assets = []
     mapping_path = required_input(root, "data/sources/song-mapping.json")
     mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
@@ -150,26 +131,20 @@ def legacy_assets(root: Path, wiki_records: list[dict] | None = None) -> list[di
             format_name = image.format
         key = path.stem
         song, title_status = mapped_song(songs, key)
-        titles, mapping_source = (
-            ([song["name"]] if song.get("name") else []),
-            (mapping.get("source_url") if song else None),
-        )
-        if not song and fold(key) in wiki_songs:
-            (titles, mapping_source), title_status = wiki_songs[fold(key)], "mapped_wiki_file_key"
         book_index = song.get("book")
         book = books[book_index].get("name") if isinstance(book_index, int) and 0 <= book_index < len(books) else None
         is_cover = bool(COVER_KEY.search(key))
         asset = {
             "id": f"legacy:{key}",
             "source_id": "legacy",
-            "title": song.get("name") or " / ".join(titles) or key,
+            "title": song.get("name") or key,
             "internal_key": key,
             "artist": None,
             "composer": song.get("artist"),
             "collection": book,
-            "song_titles": titles,
-            "mapping_source": mapping_source,
-            "kind": "song_art" if song or titles else "collection_cover" if is_cover else "illustration",
+            "song_titles": [song["name"]] if song.get("name") else [],
+            "mapping_source": mapping.get("source_url") if song else None,
+            "kind": "song_art" if song else "collection_cover" if is_cover else "illustration",
             "page_url": "https://github.com/mashirozx/deemo",
             "download_url": None,
             "path": path.relative_to(root).as_posix(),
@@ -204,6 +179,26 @@ def legacy_assets(root: Path, wiki_records: list[dict] | None = None) -> list[di
         asset["variants"] = [variant]
         assets.append(asset)
     return assets
+
+
+def add_artwork_songs(root: Path, assets: list[dict]) -> None:
+    """Give the records listed in data/sources/artwork-songs.json, whose source metadata names no song, the songs of the
+    wiki upload that shows the same artwork. The pairs are matched by eye, hence the status matched_wiki_artwork."""
+    matches = json.loads(required_input(root, "data/sources/artwork-songs.json").read_text(encoding="utf-8"))
+    records = {asset["id"]: asset for asset in assets}
+    for asset_id, wiki_id in matches.items():
+        asset, wiki = records.get(asset_id), records.get(wiki_id)
+        if asset is None or asset.get("song_titles"):
+            raise ValueError(f"artwork-songs.json: {asset_id} is unknown or already has songs")
+        if wiki is None or not wiki.get("song_titles"):
+            raise ValueError(f"artwork-songs.json: {wiki_id}, given for {asset_id}, is unknown or has no songs")
+        songs = {"song_titles": wiki["song_titles"], "mapping_source": wiki["page_url"], "kind": "song_art"}
+        if asset["family"] == "legacy":  # its title is only the raw file key
+            songs |= {"title": " / ".join(wiki["song_titles"]), "title_status": "matched_wiki_artwork"}
+        else:
+            songs["mapping_status"] = "matched_wiki_artwork"
+        for record in (asset, *asset.get("variants", [])):
+            record.update(songs)
 
 
 def collection_key(name: str) -> str:
@@ -311,10 +306,8 @@ def combine(root: Path, verify: bool = False) -> dict:
         sources.extend({**source, "family": family} for source in manifest["sources"])
         assets.extend({**asset, "family": family} for asset in manifest["assets"])
         failures.extend(manifest.get("failures", []))
-    assets.extend(
-        {**asset, "family": "legacy"}
-        for asset in legacy_assets(root, [asset for asset in assets if asset["family"] == "wikis"])
-    )
+    assets.extend({**asset, "family": "legacy"} for asset in legacy_assets(root))
+    add_artwork_songs(root, assets)
     assets = shared_collection_spellings(assets)
     priority = {"artists": 0, "wikis": 1, "legacy": 2, "archives": 3}
     assets.sort(key=lambda asset: priority[asset["family"]])
@@ -471,8 +464,8 @@ def art_layout(root: Path, asset: dict) -> dict:
 
 def slide_kind(asset: dict) -> str:
     """The kind the slide's eyebrow names. An unmapped legacy texture is "illustration" in the catalog only as the
-    archive's "Illustration / unmapped" catch-all, and most of them are song textures, so its slide says "unmapped",
-    a kind with no label: the eyebrow then names no kind rather than call it an illustration."""
+    archive's "Illustration / unmapped" catch-all, so its slide says "unmapped", a kind with no label: the eyebrow then
+    names no kind rather than call it an illustration."""
     if (
         asset.get("family") == "legacy"
         and asset.get("title_status") == "internal_key"

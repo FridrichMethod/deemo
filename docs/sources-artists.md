@@ -8,12 +8,12 @@ This batch holds 86 images from 18 public artwork pages posted by the artists, a
 | --- | ---: | --- |
 | [ころころさん / 鳩紫ぽっぽ](https://kolokolsan.jimdofree.com/仕事の制作物/) | 5 | 3 at 3030×3030; Matricaria 3030×2200; in a cradle 2048×1662 |
 | [SnowEgg / 雪歌草](https://www.pixiv.net/en/users/1755315/illustrations/Deemo) | 39 | 32 song artworks at about 1236×1240–1241; 7 collection covers at 928×928 |
-| [Ryori](https://www.pixiv.net/en/users/1400721/illustrations/Deemo) | 20 | 10 song artworks about 1324–1332px wide; 2 collection covers; 8 design/process references |
+| [Ryori](https://www.pixiv.net/en/users/1400721/illustrations/Deemo) | 20 | 10 song artworks about 1324–1332px wide; 3 collection covers; 7 design/process references |
 | [K@I](https://www.pixiv.net/en/users/93444/illustrations/Deemo) | 8 | 5 song-artwork presentations 1500px wide; 3 long contact sheets, the largest 1417×6288 |
 | [Blaze Wu](https://wublaze.tumblr.com/tagged/deemo) | 8 | 5 song artworks and 1 collection cover at 1280×960; 2 long contact sheets at 512×1920 |
 | [Siyouko / 硝子](https://www.pixiv.net/en/artworks/47910628) | 6 | A public compilation of DEEMO illustrations, 359–886px; not a high-resolution song-artwork pack, and not claimed to be entirely commissioned in-game song artwork |
 
-By purpose: 57 song artworks, 10 collection covers, 5 long contact sheets, 8 design/process references and 6 other DEEMO illustrations. The classification is based on the context of the original posts and on visual inspection. Decorative frames, copyright text, drafts and watermarks that came with the original posts are all retained.
+By purpose: 57 song artworks, 11 collection covers, 5 long contact sheets, 7 design/process references and 6 other DEEMO illustrations. The classification is based on the context of the original posts and on visual inspection. Decorative frames, copyright text, drafts and watermarks that came with the original posts are all retained.
 
 ## Original uploads and platform previews
 
@@ -29,11 +29,11 @@ Siyouko's [career page](https://princeofglass.blogspot.com/p/blog-page_1146.html
 
 Images are in `assets/public/artists/{artist}/`. Pixiv/Tumblr file names keep the post ID and the zero-based page index; Jimdo files use the song titles the author explicitly labeled. A Jimdo image added later is named by its title slug plus Jimdo's image ID (`jimdo-<image ID>` when the title has no Latin letters or digits), so names are never empty or shared; existing file names do not change.
 
-When a song title cannot be confirmed directly from the original post, `song_titles` stays an empty array and `mapping_status` is `unmapped`. `collection` is the original post's collection grouping; it does not mean that every attached image belongs to that collection. In particular, Ryori attaches several collection covers and process images to the same post. Each long contact sheet stays a single file, with no guessed crop boundaries.
+The manifest fills in `song_titles` only where the artist's page labels the image itself with its song (the Jimdo images); otherwise it stays an empty array and `mapping_status` is `unmapped`. The catalog gives the other 52 song artworks the song title of the wiki upload that shows the same artwork, matched by eye in `data/sources/artwork-songs.json`, and marks them `matched_wiki_artwork`. `collection` is the original post's collection grouping; it does not mean that every attached image belongs to that collection. In particular, Ryori attaches several collection covers and process images to the same post. Each long contact sheet stays a single file, with no guessed crop boundaries.
 
 ## Reproduction
 
-Requires Python 3.10 or newer, `requests`, `beautifulsoup4` and `Pillow`. Run from the repository root:
+Requires Python 3.11 or newer, `requests`, `beautifulsoup4` and `Pillow`. Run from the repository root:
 
 ```sh
 python -I scripts/fetch_artists.py --workers 4

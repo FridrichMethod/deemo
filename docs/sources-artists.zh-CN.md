@@ -8,12 +8,12 @@
 | --- | ---: | --- |
 | [ころころさん / 鳩紫ぽっぽ](https://kolokolsan.jimdofree.com/仕事の制作物/) | 5 | 3 张 3030×3030；Matricaria 3030×2200；in a cradle 2048×1662 |
 | [SnowEgg / 雪歌草](https://www.pixiv.net/en/users/1755315/illustrations/Deemo) | 39 | 32 张曲绘约 1236×1240–1241；7 张 928×928 曲包封面 |
-| [Ryori](https://www.pixiv.net/en/users/1400721/illustrations/Deemo) | 20 | 10 张曲绘约 1324–1332px 宽；2 张曲包封面；8 张设计/过程参考 |
+| [Ryori](https://www.pixiv.net/en/users/1400721/illustrations/Deemo) | 20 | 10 张曲绘约 1324–1332px 宽；3 张曲包封面；7 张设计/过程参考 |
 | [K@I](https://www.pixiv.net/en/users/93444/illustrations/Deemo) | 8 | 5 张 1500px 宽曲绘展示；3 张长拼图，最大 1417×6288 |
 | [Blaze Wu](https://wublaze.tumblr.com/tagged/deemo) | 8 | 5 张曲绘和 1 张曲包封面为 1280×960；2 张 512×1920 长拼图 |
 | [Siyouko / 硝子](https://www.pixiv.net/en/artworks/47910628) | 6 | 公开 DEEMO 插画合集，359–886px；并非高清曲绘包，未声称全部属于游戏委托曲绘 |
 
-按用途分类：57 张单曲曲绘、10 张曲包封面、5 张长拼图、8 张设计/过程参考、6 张其他 DEEMO 插画。分类依据原帖上下文及视觉检查；原帖附带的装饰边框、版权字样、草稿和水印全部保留。
+按用途分类：57 张单曲曲绘、11 张曲包封面、5 张长拼图、7 张设计/过程参考、6 张其他 DEEMO 插画。分类依据原帖上下文及视觉检查；原帖附带的装饰边框、版权字样、草稿和水印全部保留。
 
 ## 原始上传与平台预览
 
@@ -29,11 +29,11 @@ Siyouko 的[履历页面](https://princeofglass.blogspot.com/p/blog-page_1146.ht
 
 图片位于 `assets/public/artists/{artist}/`。Pixiv/Tumblr 文件名保留 post ID 与从零开始的页序号；Jimdo 使用作者明确标出的曲名。之后新增的 Jimdo 图片以曲名 slug 加 Jimdo 图片 ID 命名（曲名不含拉丁字母或数字时为 `jimdo-<图片 ID>`），因此文件名不会为空或重复；已有文件名不变。
 
-不能从原帖直接确认曲名时，`song_titles` 保持空数组且 `mapping_status` 为 `unmapped`。`collection` 表示原帖的曲包分组，不表示每张附图都属于该曲包；尤其 Ryori 在同一帖子中附带多张曲包封面与过程图。长拼图保持一张文件，没有推测裁切范围。
+清单只在画师页面为图片本身标明曲名时（Jimdo 图片）填写 `song_titles`；否则保持空数组且 `mapping_status` 为 `unmapped`。图库目录中，其余 52 张曲绘采用展示同一幅画的 Wiki 上传图片的曲名（人工看图比对，列在 `data/sources/artwork-songs.json` 中），并标记为 `matched_wiki_artwork`。`collection` 表示原帖的曲包分组，不表示每张附图都属于该曲包；尤其 Ryori 在同一帖子中附带多张曲包封面与过程图。长拼图保持一张文件，没有推测裁切范围。
 
 ## 重现
 
-环境需要 Python 3.10 或更高版本、`requests`、`beautifulsoup4` 和 `Pillow`。从仓库根目录运行：
+环境需要 Python 3.11 或更高版本、`requests`、`beautifulsoup4` 和 `Pillow`。从仓库根目录运行：
 
 ```sh
 python -I scripts/fetch_artists.py --workers 4

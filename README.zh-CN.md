@@ -36,7 +36,7 @@ python -I -m http.server 8765 --bind 127.0.0.1
 
 [检查工作流](.github/workflows/check-sources.yml) 每周一 03:00 UTC 自动运行，也可在 Actions 页手动触发，但只能从 `main` 运行（从其他分支运行会被拒绝）。它以 `--metadata-only` 重新枚举 Fandom 与 BWIKI 的曲绘候选，不下载任何图片，再用 `scripts/check_sources.py` 与 `main` 上的 `data/sources/wiki-discovery.json` 比较。候选集合没有变化时只在运行摘要里记录；若之前运行留下的快照 PR 仍处于打开状态，因其快照已过时，会附评论关闭。出现新增、重新上传（SHA-1 或尺寸变化）或移除的文件时，工作流把新的发现快照和歌曲索引推到 `auto/wiki-source-check` 分支，并创建或更新一个英文标题形如"Wiki source update: N added · M re-uploaded · K removed (YYYY-MM-DD)"的 PR。正文先是英文报告，列出每个文件的来源页、尺寸、曲名和本地是否已有下载；随后在可折叠的"简体中文"区块中附完整的中文报告。文件名、曲名和曲包名由 Wiki 编辑者填写，报告一律以行内代码显示，因此无法向 PR 或运行摘要加入链接、@提及、issue 引用、图片或 HTML。
 
-抓取 Wiki 和安装依赖在只读令牌、不保存凭据的任务中进行。另一个不运行任何第三方代码的任务只接收这两个快照文件，据此重新生成报告、提交并创建 PR；写权限令牌只用于这次推送和 PR 命令。它只更新或关闭本仓库中从 `auto/wiki-source-check` 发起的 PR，无论由机器人还是维护者创建（来自 fork、分支同名的 PR 会被忽略）；若有其他人向该分支提交过，工作流拒绝覆盖它：先合并或转移这些提交，再删除分支。PR 的标题和正文归机器人所有，每次更新都会重写。不合并而关闭 PR 并不能阻止下一次仍发现差异的运行创建新 PR；如需暂停检查，请停用该工作流。GitHub 不会为用 `GITHUB_TOKEN` 创建的 PR 运行工作流，因此测试工作流不会在快照 PR 上运行；该 PR 只改动构建不读取的两个发现文件；合并后测试工作流会在 `main` 上运行全部检查，下一个发布版部署前还会再运行一遍。
+抓取 Wiki 和安装依赖在只读令牌、不保存凭据的任务中进行。另一个不运行任何第三方代码的任务只接收这两个快照文件，据此重新生成报告、提交并创建 PR；写权限令牌只用于这次推送和 PR 命令。它只更新或关闭本仓库中从 `auto/wiki-source-check` 发起的 PR，无论由机器人还是维护者创建（来自 fork、分支同名的 PR 会被忽略）；若有其他人向该分支提交过，工作流拒绝覆盖它：先合并或转移这些提交，再删除分支。PR 的标题和正文归机器人所有，每次更新都会重写。不合并而关闭 PR 并不能阻止下一次仍发现差异的运行创建新 PR；如需暂停检查，请停用该工作流。用 `GITHUB_TOKEN` 创建或更新 PR 时，GitHub 会暂缓其测试工作流的运行，直到有写权限的人批准（PR 页面上的 "Approve workflows to run"），因此请先批准再合并。该 PR 只改动构建不读取的两个发现文件；合并后测试工作流会在 `main` 上运行全部检查，下一个发布版部署前还会再运行一遍。
 
 合并该 PR 只更新快照，不改变图库。随后在本地运行 `scripts/fetch_wikis.py --resume` 下载新增和重新上传的文件，用 `scripts/build_thumbnails.py --prune` 刷新网格预览图（见下文"网格预览图"），再用 `scripts/build_catalog.py --verify` 构建，运行全部 `tests/test_*.py`，检查 `failures`、`upstream_status` 与 checksum 字段，然后提交图片、预览图、清单与重新生成的目录（命令见 PR 正文和下文"目录与复现"）。`--resume` 不会删除任何文件：已移除和被取代的记录仍保留在清单中，以 `upstream_status` 标记。首次启用前需要在仓库 Settings → Actions → General → Workflow permissions 勾选 "Allow GitHub Actions to create and approve pull requests"，否则工作流能推分支但无法创建 PR。公开仓库 60 天没有提交时 GitHub 会暂停 `schedule` 触发，需在 Actions 页重新启用。
 
@@ -55,7 +55,7 @@ python -I -m http.server 8765 --bind 127.0.0.1
 
 所有下载均保留响应的原始 bytes，没有 AI 放大、裁切、去水印、去背景或格式转换。`original` 表示站点提供的原始下载规格，不自动等同于画师工作母档。Fandom 中部分下载的 checksum 与 Wiki 上传 metadata 不同，清单会明确记录。
 
-旧素材曲名使用公开映射的精确内部 key 补全；没有精确 key 时，使用唯一一个仅大小写不同的 key，并标记为 `mapped_case_insensitive_internal_key`。映射中完全没有的纹理，若有文件 key 相同（忽略大小写、空格和标点，如 `samsara105_fc` 与 Fandom 的 `Samsara105 fc.png`）的 Wiki 单曲图上传且其映射的歌曲一致，则采用这些歌曲，并标记为 `mapped_wiki_file_key`（6 张纹理）。画师帖子中无法直接确认的单图曲名保留原帖与页序，并标记 `unmapped`；原帖分组不自动当作附图的曲包归属。作曲家和画师使用不同字段。同一曲包在所有来源中只显示一种拼写：Wiki 记录共用的拼写（见 [docs/sources-wikis.zh-CN.md](docs/sources-wikis.zh-CN.md)）；没有 Wiki 记录提及的曲包，取其各拼写中按码位排序的第一个。拼写不同的记录（如歌曲映射中的 `Etude collection`）把自己的拼写保留在 `collection_aliases` 中，档案搜索会匹配它；原帖分组按原帖的写法引用。
+旧素材曲名使用公开映射的精确内部 key 补全；没有精确 key 时，使用唯一一个仅大小写不同的 key，并标记为 `mapped_case_insensitive_internal_key`。来源元数据没有写明曲名的曲绘（映射中没有的 60 张纹理、画师帖子中的 52 张图片和 4 张官网插画）采用展示同一幅画的 Wiki 上传图片的曲名，并标记为 `matched_wiki_artwork`；配对由人工看图比对，列在 `data/sources/artwork-songs.json` 中。画师帖子中其他无法确认曲名的图片保留原帖与页序，并标记 `unmapped`；原帖分组不自动当作附图的曲包归属。作曲家和画师使用不同字段。同一曲包在所有来源中只显示一种拼写：Wiki 记录共用的拼写（见 [docs/sources-wikis.zh-CN.md](docs/sources-wikis.zh-CN.md)）；没有 Wiki 记录提及的曲包，取其各拼写中按码位排序的第一个。拼写不同的记录（如歌曲映射中的 `Etude collection`）把自己的拼写保留在 `collection_aliases` 中，档案搜索会匹配它；原帖分组按原帖的写法引用。
 
 付费画集与游戏只记录购买来源，未下载。失效分享、访问失败、音频波形/谱图、视频和无法确认归属的混合 fanart 站点记录在来源清单中，不作为成功下载的曲绘。
 
@@ -82,7 +82,7 @@ archive.html / index.html          两个静态网页入口
 site.webmanifest / browserconfig.xml  浏览器配置入口
 ```
 
-需要 Python 3.10 或更高版本（锁定版本的 Pillow 与 requests 要求如此）。安装依赖并构建：
+需要 Python 3.11 或更高版本（锁定版本的 Pillow 要求如此）。安装依赖并构建：
 
 ```sh
 python -m venv .venv

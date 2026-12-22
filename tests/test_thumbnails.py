@@ -91,7 +91,7 @@ class Fixture(unittest.TestCase):
         self.base = Path(self.temporary.name)
         self.root = self.base / "checkout"
         (self.root / "data/sources").mkdir(parents=True)
-        # Every input scripts/build_catalog.py requires: the other source manifests, the song mapping and both
+        # Every input scripts/build_catalog.py requires: the other source manifests, the song tables and both
         # legacy directories, all empty, so combine() sees only the artist records below.
         for family in ("wikis", "archives"):
             (self.root / f"data/sources/{family}.json").write_text(
@@ -100,6 +100,7 @@ class Fixture(unittest.TestCase):
         (self.root / "data/sources/song-mapping.json").write_text(
             json.dumps({"data": {"songs": {}, "books": []}}), encoding="utf-8"
         )
+        (self.root / "data/sources/artwork-songs.json").write_text("{}", encoding="utf-8")
         for directory in ("assets/legacy/trans", "assets/legacy/tiny"):
             (self.root / directory).mkdir(parents=True)
         self.records = []

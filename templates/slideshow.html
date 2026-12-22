@@ -135,7 +135,7 @@ https://github.com/FridrichMethod/deemo
         <button type="button" class="lang-toggle bt" data-lang-toggle title="Switch to Simplified Chinese"><span lang="zh-CN">中文</span></button>
     </main>
 
-    <audio loop="loop" id="player">
+    <audio loop="loop" id="player" preload="none">
       <source src="assets/site/audio/Riin%20-%20Alice%20good%20night.mp3" type="audio/mpeg">
     </audio>
 
@@ -152,7 +152,8 @@ https://github.com/FridrichMethod/deemo
         "use strict";
 
         var slideIndex = 1;
-        var imgTargets = document.getElementsByClassName("deemo-draw");
+        // Static lists, here and in showSlides(): a live one is searched again after every class change.
+        var imgTargets = document.querySelectorAll(".deemo-draw");
         var requestedAsset = new URLSearchParams(location.search).get("asset");
         var requestedIndex = Array.from(imgTargets).findIndex(function(img) { return img.dataset.id === requestedAsset; });
         var linerText = document.querySelector("[data-slide-text]");
@@ -202,8 +203,12 @@ https://github.com/FridrichMethod/deemo
         // Each autoplay beat first hands Alice's dedication over to the current slide's notes, then moves on;
         // every fifth turn brings the dedication back over the new slide.
         function autoplayTick() {
-            // A beat before the page has loaded (and shown its first slide) would spend the opening dedication.
-            if (!slideShown) return;
+            // A beat before the page has loaded (and shown its first slide) would spend the opening dedication; one in a
+            // hidden tab or before the artwork has arrived would only pile up downloads nobody sees.
+            if (!slideShown || document.hidden || !imgTargets[slideIndex - 1].complete) return;
+            // A turn would swap a caption link under a visitor about to follow it (after a tap :hover sticks, so it only
+            // counts where a pointer can hover).
+            if (caption.querySelector(window.matchMedia("(hover: hover)").matches ? "a:hover, a:focus-visible" : "a:focus-visible")) return;
             if (dedicationShown) {
                 setDedication(false);
                 return;
@@ -225,7 +230,7 @@ https://github.com/FridrichMethod/deemo
 
         function showSlides() {
             var i;
-            var slides = document.getElementsByClassName("mySlides");
+            var slides = document.querySelectorAll(".mySlides");
             // control
             if (slideIndex == 0) {
                 slideIndex = imgTargets.length;
@@ -245,9 +250,14 @@ https://github.com/FridrichMethod/deemo
             for (i = 0; i < slides.length; i++) {
                 slides[i].style.opacity = 0;
                 slides[i].classList.remove("is-current");
+                // A slide left before its artwork arrived gives up the download; lazyload() starts it again on return.
+                if (i !== slideIndex - 1 && !imgTargets[i].complete) imgTargets[i].removeAttribute("src");
             }
             // check load condition
             var displayedIndex = slideIndex - 1;
+            // The slide has only now left display: none (see src/slideshow.css); compute its opacity 0 first, or a cached
+            // image would appear without the fade.
+            slides[displayedIndex].getBoundingClientRect();
             imgLoad(displayedIndex, function() {
                 // display
                 if (slideIndex - 1 === displayedIndex) {
@@ -481,6 +491,8 @@ https://github.com/FridrichMethod/deemo
                 img.style.setProperty("--box-height", box[3]);
                 img.style.setProperty("--shift-x", .5 - box[0] - box[2] / 2);
                 img.style.setProperty("--shift-y", .5 - box[1] - box[3] / 2);
+                // WebKit never asks again for a failed image whose src stays the same.
+                if (img.complete && !img.naturalWidth) img.removeAttribute("src");
                 img.setAttribute("src", img.getAttribute("data-src"));
             } catch (err) {
                 console.log("error = " + n);
@@ -577,9 +589,18 @@ https://github.com/FridrichMethod/deemo
             var sholdHide = new Array("photo", "iplayer", "random", "github", "archive-link", "lang-toggle", "asset-caption", "signature", "prev", "next");
             for (var i = 0; i < sholdHide.length; i++) document.getElementsByClassName(sholdHide[i])[0].style.visibility = 'hidden';
 
+            // On its own html2canvas draws one pixel per CSS pixel; this canvas has the screen's resolution.
+            var sheet = document.createElement("canvas");
+            sheet.width = Math.floor(innerWidth * devicePixelRatio);
+            sheet.height = Math.floor(innerHeight * devicePixelRatio);
+            sheet.style.width = innerWidth + "px";
+            sheet.style.height = innerHeight + "px";
+            sheet.getContext("2d").scale(devicePixelRatio, devicePixelRatio);
             let opt = {
                 async: true,
-                useCORS: true
+                useCORS: true,
+                canvas: sheet,
+                letterRendering: true  // keeps the labels' letter-spacing
             };
             html2canvas(document.body, opt).then(function(canvas) {
                 screenshotContent.replaceChildren(canvas);
@@ -648,7 +669,8 @@ https://github.com/FridrichMethod/deemo
             speaker.setAttribute("aria-pressed", String(hasClass(speaker, "speakerplay")));
         });
 
-        document.getElementById("player").addEventListener("ended", function() {
+        // A source that fails to load leaves play() pending; the control goes off, and the next click loads it again.
+        getaudio.querySelector("source").addEventListener("error", function() {
             removeClass(speaker, 'speakerplay');
             speaker.setAttribute("aria-pressed", "false");
             audiostatus = 'off';

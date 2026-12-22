@@ -1575,6 +1575,21 @@ class ArchivesTests(TempRoot):
                     archives.verify()
                 (self.root / record["path"]).unlink()
 
+    def test_an_eps_is_refused_before_ghostscript_sees_it(self):
+        buffer = io.BytesIO()
+        Image.new("RGB", (4, 4)).save(buffer, "EPS")
+        eps, url = buffer.getvalue(), "https://deemo.com/img/index_pic.png"
+        with (
+            patch("PIL.EpsImagePlugin.Ghostscript") as ghostscript,
+            patch.object(archives, "session", return_value=FakeWeb({url: eps})),
+        ):
+            archives.reset()
+            archives.download("official-deemo", "x", "T", "https://deemo.com/", url, "illustration", ("deemo.com",))
+            with self.assertRaisesRegex(ValueError, "EPS"):
+                artists.save_asset({"id": "artists:x", "directory": "x", "stem": "x"}, eps, "", {})
+        self.assertIn("EPS", archives.MANIFEST["failures"][0]["error"])
+        ghostscript.assert_not_called()
+
     def test_cover_filter_checks_hostnames(self):
         html = "".join(
             f'<img src="{src}">'
@@ -1887,6 +1902,18 @@ class ArchiveSiteTests(TempRoot):
             [(a["id"], a.get("upstream_status")) for a in manifest["assets"]], [(previous["id"], "fetch_failed")]
         )
         self.assertEqual({row["id"]: row["status"] for row in manifest["sources"]}, {f"archives:{sid}": "failed"})
+
+    def test_a_mirror_page_without_tag_links_is_a_failure(self):
+        # Tumblr redirects a blog hidden from logged-out visitors to its login page, which answers 200.
+        page, login = f"{MIRROR}/deemo", "https://www.tumblr.com/login_required/rayarkmusic"
+        web = self.web()
+        web.routes.update({page: (302, b"", {"Location": login}), login: "<title>Tumblr</title>"})
+        code, manifest = self.run_steps(web, "tumblr_mirror")
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            [(f["source_id"], f["url"]) for f in manifest["failures"]], [("archives:rayarkmusic-tumblr", page)]
+        )
+        self.assertEqual([row["status"] for row in manifest["sources"]], ["failed"])
 
 
 class ConnectionHostTests(unittest.TestCase):
@@ -2420,11 +2447,14 @@ class RetryStatusTests(unittest.TestCase):
 
     def setUp(self):
         self.hits = []
+        self.headers = {}
 
         class Handler(BaseHTTPRequestHandler):
             def do_GET(handler):
                 self.hits.append(handler.path)
                 handler.send_response(int(handler.path.strip("/")))
+                for header in self.headers.items():
+                    handler.send_header(*header)
                 handler.send_header("Content-Length", "0")
                 handler.end_headers()
 
@@ -2450,6 +2480,13 @@ class RetryStatusTests(unittest.TestCase):
         row = self.check(503)
         self.assertEqual((row["access_status"], row["http_status"]), ("http_error", 503))
         self.assertEqual(self.check(403)["access_status"], "blocked")
+
+    def test_a_retry_after_is_obeyed_up_to_30_seconds(self):
+        for asked, waited in ((10, 10), (3600, 30)):
+            self.headers = {"Retry-After": str(asked)}
+            with self.subTest(asked=asked), patch("time.sleep") as sleep:
+                self.check(429)
+                self.assertEqual([call.args for call in sleep.call_args_list], [(waited,)] * 2)
 
 
 class UnreadableLocationTests(unittest.TestCase):

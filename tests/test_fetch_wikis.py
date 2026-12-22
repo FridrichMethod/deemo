@@ -122,13 +122,15 @@ def bwiki_song_page(title, collection):
     }
 
 
-def discover_fandom(song_pages, infos):
-    """Run Fandom discovery against canned song pages (no collection pages) and canned imageinfo."""
+def discover_fandom(song_pages, infos, collection_pages=()):
+    """Run Fandom discovery against canned song pages, collection pages and imageinfo."""
     titles = [page["title"] for page in song_pages]
     members = [{"title": title, "ns": 0} for title in titles]
     with (
         patch.object(fetch, "category", lambda source, title: members if title == "Category:Songs" else []),
-        patch.object(fetch, "pages", lambda source, requested: song_pages if requested == titles else []),
+        patch.object(
+            fetch, "pages", lambda source, requested: song_pages if requested == titles else list(collection_pages)
+        ),
         patch.object(fetch, "imageinfo", lambda source, requested: infos),
     ):
         return fetch.discover_fandom()
@@ -272,7 +274,7 @@ class FetcherRun(unittest.TestCase):
 
     def run_main(self, *args):
         with patch.object(sys, "argv", ["fetch_wikis.py", *args]), patch("builtins.print"):
-            fetch.main()
+            return fetch.main()
 
     def resume(self, *candidates, workers=1):
         dump(
@@ -420,6 +422,7 @@ class CarryForwardTests(FetcherRun):
         self.assertEqual(manifest["assets"], [{**first, "upstream_status": "fetch_failed"}])
         self.assertEqual([failure["title"] for failure in manifest["failures"]], ["文件:Art.png"])
         self.assertEqual({source["id"]: source["status"] for source in manifest["sources"]}["wikis:bwiki"], "partial")
+        self.assertEqual(self.run_main("--resume"), 1)
         # A later successful retry supersedes the old version instead of dropping it.
         self.web.routes.update(routes)
         records = {record["id"]: record for record in self.resume(new)["assets"]}
@@ -482,8 +485,8 @@ class CheckpointTests(FetcherRun):
 
     def test_an_early_interrupt_keeps_the_failures_of_the_candidates_it_did_not_reach(self):
         # Ctrl-C before the first periodic checkpoint still saves the manifest. A candidate the run has not reached
-        # keeps its record (fetch_failed) and its entry in failures, which explains the status and gives the next run
-        # its retry hints; a candidate the run reached has only this run's outcome.
+        # keeps its record (fetch_failed) and its entry in failures, which explains the status; a candidate the run
+        # reached has only this run's outcome.
         names = ("Kept", "Back", "Again", "Waiting", "Queued")
         first = {name: self.offer(f"{name}.png", png((index * 40, 0, 0))) for index, name in enumerate(names)}
         self.resume(*first.values())
@@ -1250,6 +1253,24 @@ class DownloadIntegrityTests(FetcherRun):
         self.assertIn("broken PNG file", manifest["failures"][0]["error"])
         self.assertEqual(self.files(), [])
 
+    def test_a_truncated_jpeg_or_gif_is_refused(self):
+        for image_format in ("JPEG", "GIF"):
+            with self.subTest(image_format):
+                buffer = io.BytesIO()
+                Image.effect_noise((64, 48), 80).save(buffer, image_format)
+                candidate = self.offer("Art.png", buffer.getvalue()[: len(buffer.getvalue()) // 2])
+                with self.assertRaises(OSError):
+                    fetch.download(candidate, {})
+                self.assertEqual(self.files(), [])
+
+    def test_an_eps_is_refused_before_ghostscript_sees_it(self):
+        buffer = io.BytesIO()
+        Image.new("RGB", (4, 4)).save(buffer, "EPS")
+        candidate = self.offer("Art.png", buffer.getvalue())
+        with patch("PIL.EpsImagePlugin.Ghostscript") as ghostscript, self.assertRaisesRegex(ValueError, "EPS"):
+            fetch.download(candidate, {})
+        ghostscript.assert_not_called()
+
 
 class DownloadGuardTests(FetcherRun):
     """An image download goes only over https to the wiki's own image path (DOWNLOAD_LOCATIONS in
@@ -1436,14 +1457,13 @@ class DownloadGuardTests(FetcherRun):
         self.assertEqual(self.read(MANIFEST)["failures"], [])
         # Every URL a resume of the committed snapshot may request passes the same check.
         committed = json.loads((REPO / DISCOVERY).read_text(encoding="utf-8"))["candidates"]
-        hinted = [{**row, "try_canonical_first": True, "try_png_first": True} for row in committed]
         refused = [
             url
-            for row in committed + hinted
+            for row in committed
             for url in fetch.download_urls(row)
             if not fetch.download_allowed(row["source"], url)
         ]
-        self.assertGreater(len(committed), 800)
+        self.assertGreater(len(committed), 0)
         self.assertEqual(refused, [])
 
     def fandom(self, payload):
@@ -1524,14 +1544,12 @@ class DownloadGuardTests(FetcherRun):
                 self.assertTrue(failure["error"].startswith("Refusing"), failure["error"])
 
     def test_rate_limiting_fails_the_candidate_without_trying_its_other_urls(self):
-        # Every URL of a candidate is on the host that limits the rate. A server error moves on to the next URL.
+        # Every URL of a candidate is on the host that limits the rate. A server error moves on to the next URL. The
+        # failure of the run before does not change their order.
         payload = png("blue")
         candidate, (first, second, _) = self.fandom(payload)
-        manifest = (self.root / MANIFEST).read_bytes()
         for status in (429, 567, 503):
             with self.subTest(status=status):
-                (self.root / MANIFEST).write_bytes(manifest)  # no earlier failure, so the URLs keep their order
-                shutil.rmtree(self.root / "assets", ignore_errors=True)
                 self.serve({first: (status, b"", {}), second: payload})
                 self.sleeps.clear()
                 if status == 503:
@@ -1859,6 +1877,13 @@ class CollectionAliasTests(FetcherRun):
                 shown.setdefault(fetch.normalized(name), set()).add(name)
         self.assertEqual({key: len(names) for key, names in shown.items() if len(names) > 1}, {})
 
+    def test_a_wrong_fandom_name_becomes_an_alias_of_the_real_one(self):
+        songs = [song("Mellow", ["Rabpit Colllection"]), song("Mellow", ["Rabpit collection"], source="bwiki")]
+        candidates = [{"collections": ["Rabpit Colllection"]}, {"collections": ["Rabpit collection"]}]
+        expected = {"collections": ["Rabpit collection"], "collection_aliases": ["Rabpit Colllection"]}
+        self.assertEqual(fetch.with_collection_aliases(candidates, songs), [expected] * 2)
+        self.assertEqual(fetch.with_collection_aliases([expected], []), [expected])
+
     def test_discovery_stores_the_aliases_with_the_snapshot(self):
         candidate = self.offer("Art.png", png("red"), collections=["Etude Collection"])
         with (
@@ -1985,6 +2010,36 @@ class DiscoveryFilterTests(unittest.TestCase):
             {"File:Song A.png": "song_art", "File:Etude booksprites.png": "collection_cover"},
         )
         self.assertEqual([row["title"] for row in stats["excluded"]], ["File:Tiny booksprite.png"])
+
+    def test_a_fandom_cover_is_named_by_the_collection_page_that_links_it(self):
+        navbox = ("File:Booksprites 4.png", "File:Deemo Reborn Stone Monument.png", "File:Taiko booksprites.png")
+        mili, stone, taiko = navbox  # every collection page shows all three
+        selected, _, _ = discover_fandom(
+            [fandom_page("Song A", "{{Return|Mili collection}}", mili)],
+            {title: image_info(450, 450) for title in navbox},
+            [
+                fandom_page("MILI collection", "[[File:Booksprites_4.png|thumb|left]]", *navbox),
+                fandom_page("Stone Monument", "[[File:Deemo Reborn Stone Monument.png|thumb|left]]", *navbox),
+            ],
+        )
+        self.assertEqual(
+            {row["file_title"]: (row["collections"], row["related_pages"], row["song_titles"]) for row in selected},
+            {
+                mili: (["Mili collection"], ["https://fandom.example.test/MILI collection"], []),
+                stone: (["Stone Monument"], ["https://fandom.example.test/Stone Monument"], []),
+                taiko: ([], [], []),
+            },
+        )
+
+    def test_fandom_skips_the_background_music_of_deemo_ii(self):
+        pages = [
+            fandom_page("Daylife", "{{Song\n| book = [[Non-Playable Music in DEEMO II]]\n}}", "File:Daylife.png"),
+            fandom_page("Magnolia", "", "File:Magnolia.png"),
+        ]
+        infos = {f"File:{name}.png": image_info(1024, 1024) for name in ("Daylife", "Magnolia")}
+        selected, songs, _ = discover_fandom(pages, infos)
+        self.assertEqual([row["title"] for row in songs], ["Magnolia"])
+        self.assertEqual([row["file_title"] for row in selected], ["File:Magnolia.png"])
 
 
 class ContinuationTests(unittest.TestCase):

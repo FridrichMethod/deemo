@@ -59,6 +59,14 @@ def reset():
     MANIFEST.update(fetched_at=STAMP, sources=[], assets=[], failures=[])
 
 
+class CappedRetry(Retry):
+    """Waits at most 30 s for a Retry-After. urllib3 alone waits up to 6 hours; its retry_after_max needs 2.6.3."""
+
+    def get_retry_after(self, response):
+        seconds = super().get_retry_after(response)
+        return None if seconds is None else min(seconds, 30)
+
+
 def session():
     if not hasattr(LOCAL, "session"):
         s = requests.Session()
@@ -68,7 +76,7 @@ def session():
         s.mount(
             "https://",
             HTTPAdapter(
-                max_retries=Retry(
+                max_retries=CappedRetry(
                     total=2, backoff_factor=0.7, status_forcelist=[429, 500, 502, 503, 504], raise_on_status=False
                 )
             ),
@@ -185,12 +193,13 @@ def download(sid, key, title, page, url, kind, hosts, **extra):
             with Image.open(io.BytesIO(blob)) as im:
                 width, height, fmt = im.width, im.height, im.format
                 im.verify()
-            # verify() reads little beyond the header of a JPEG or GIF; decoding the whole image rejects a truncated one.
-            with Image.open(io.BytesIO(blob)) as im:
-                im.load()
+            # Before anything decodes it: Pillow hands an EPS to Ghostscript.
             ext = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "GIF": ".gif"}.get(fmt)
             if not ext:
                 raise ValueError(f"Unsupported original format: {fmt}")
+            # verify() reads little beyond the header of a JPEG or GIF; decoding the whole image rejects a truncated one.
+            with Image.open(io.BytesIO(blob)) as im:
+                im.load()
         digest = hashlib.sha256(blob).hexdigest()
         filename = re.sub(r"[^a-zA-Z0-9_-]", "-", str(key)).strip("-") + ext
         base = Path("assets/public/archives") / sid / filename
@@ -328,6 +337,10 @@ def tumblr_mirror():
         for a in doc.find_all("a", href=True)
         if "/tagged/" in a["href"] and "Miscellaneous" not in a["href"]
     ]
+    # Tumblr's login page also answers 200; read as an empty blog, it would mark every archived repost "removed".
+    if not tags:
+        failure(sid, page, "No /tagged/ links on the page")
+        return
 
     def collect(tag):
         try:

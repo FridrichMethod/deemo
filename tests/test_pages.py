@@ -1,7 +1,6 @@
 """Ensure only a release is deployed, and only tracked, allowlisted website files reach the GitHub Pages payload.
 
-tests/test_pages_guards.py runs the guard steps whose names and order these tests pin, tests/test_pages_docs.py checks
-that the READMEs and the header comment of pages.yml state the rules these tests pin, and the jobs' conditions are read
+tests/test_pages_guards.py runs the guard steps whose names and order these tests pin, and the jobs' conditions are read
 with the expression evaluator of tests/test_pages_expressions.py.
 """
 
@@ -314,6 +313,11 @@ GUARD_STEPS = (
 )
 # The guard job's last step, which gives the commit that every guard step passed as the job's output.
 APPROVE = "Approve the release commit"
+DEPLOYMENT_SECTIONS = {"README.md": "## Website deployment", "README.zh-CN.md": "## 网站部署"}
+# "[vX.Y.Z](<its release page>) (YYYY-MM-DD)"; the Chinese README has full-width parentheses around the date.
+CURRENT_RELEASE = re.compile(
+    r"\[(v[\d.]+)\]\(https://github\.com/FridrichMethod/deemo/releases/tag/(v[\d.]+)\)\W*(\d{4}-\d{2}-\d{2})"
+)
 
 
 class WorkflowTests(unittest.TestCase):
@@ -462,6 +466,21 @@ class WorkflowTests(unittest.TestCase):
             {key: value for key, (value, _) in concurrency.items()},
             {"group": "github-pages", "cancel-in-progress": "false"},
         )
+
+    def test_both_readmes_name_the_current_release_the_cap_and_the_jobs(self):
+        jobs = [workflows.yaml_scalar(self.jobs[job]["keys"]["name"][0], "name") for job in ("guard", RERUN_CHECK)]
+        current = set()
+        for readme, heading in DEPLOYMENT_SECTIONS.items():
+            with self.subTest(document=readme):
+                text = (ROOT / readme).read_text(encoding="utf-8")
+                section = text[text.index(heading) :].split("\n## ", 1)[0]
+                ((release, linked, date),) = CURRENT_RELEASE.findall(section)
+                self.assertEqual(release, linked)
+                current.add((release, date))
+                self.assertIn(f"{pages.MAX_SITE_BYTES // 1_000_000} MB", section)
+                for job in jobs:
+                    self.assertIn(job, section)
+        self.assertEqual(len(current), 1, "both READMEs name the same release and date")
 
 
 class PagesTests(unittest.TestCase):

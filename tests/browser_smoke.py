@@ -133,9 +133,10 @@ def mounted_url(relative, source=base):
 
 class Monitor:
     """Collects every sign of trouble on the pages it watches: uncaught exceptions, console errors, HTTP errors and
-    failed requests. Three kinds of failure are the smoke's own doing and are tolerated:
+    failed requests. Four kinds of failure are the smoke's own doing and are tolerated:
     - loads it makes fail on purpose: expect(url) first, and the failure must then really happen;
     - requests still pending when it leaves a page (leave() first lets the page's loads finish);
+    - the slideshow dropping an artwork whose slide is left before it has loaded (net::ERR_ABORTED);
     - Chrome's media loader dropping its own audio request after a successful response: with the file in its cache
       it pauses the download by cancelling it (net::ERR_ABORTED) and asks for the rest when it needs it."""
 
@@ -156,7 +157,9 @@ class Monitor:
             pending.discard(request)
             aborted = request.failure == "net::ERR_ABORTED"
             if aborted and (
-                request in self.released or (request.resource_type == "media" and request in self.answered)
+                request in self.released
+                or request.resource_type == "image"
+                or (request.resource_type == "media" and request in self.answered)
             ):
                 return
             if not self.deliberate(request.url):
@@ -279,6 +282,7 @@ def check_archive(page):
     if total > 60:
         page.locator("#more").click()
         assert page.locator(".card").count() == min(120, total)
+        assert page.evaluate("[...document.querySelectorAll('.card')].indexOf(document.activeElement)") == 60
     checks.extend(["search", "empty state", "reset", "pagination"])
     # Each filter and sort is checked against the catalog: the count it reports and the cards it draws.
     artists = "(a) => a.provenance.some((p) => p.family === 'artists')"
@@ -468,8 +472,8 @@ def check_explicit_language_persists(browser):
 
 
 def check_search_folding(browser):
-    """Full-width, half-width katakana and full-width colon queries find what their plain forms find, and case
-    folding ignores the browser locale (Turkish lowercases I to a dotless i). A colon stays in its term, so a colon
+    """Full-width, half-width katakana, full-width colon and curly quote queries find what their plain forms find, and
+    case folding ignores the browser locale (Turkish lowercases I to a dotless i). A colon stays in its term, so a colon
     prefix finds fewer images than the bare word, while the words after it stay separate terms."""
     counts = {}
     folded = [
@@ -478,6 +482,7 @@ def check_search_folding(browser):
         ("まとめ", "ﾏﾄﾒ"),
         ("Re: the Full moon", "Re：the Full moon"),
         ("AD:PIANO", "AD：PIANO"),
+        ("Rainbow's End", "\u201cRainbow\u2019s End\u201d"),
     ]
     cased = ["ice collection", "ICE COLLECTION", "In a cradle"]
     colon = ["Re", "Re:", "L", "L:", "Re: the", "Re:the", "Re : the", "Re: Full moon", "L: The Lower", "L: Lower"]
@@ -506,7 +511,7 @@ def check_search_folding(browser):
         count["Re: Full moon"] >= count["Re: the Full moon"] > 0 and count["L: Lower"] >= count["L: The Lower"] > 0
     ), count
     assert count["Re:the"] == count["Re : the"] == count["Re: the"] > 0, count
-    checks.append("search folds full-width, kana and colon forms in any locale; colon terms")
+    checks.append("search folds full-width, kana, colon and curly quote forms in any locale; colon terms")
 
 
 def check_viewer_scroll_and_focus(browser):
@@ -944,8 +949,8 @@ def check_removed_files(page):
     checks.append("no removed fonts requested or served; no title-tab sprites")
 
 
-def open_slideshow(browser, query, width=1440, height=1000):
-    page = new_page(browser, width, height)
+def open_slideshow(browser, query, width=1440, height=1000, **options):
+    page = new_page(browser, width, height, **options)
     navigate(page, "index.html?" + query)
     page.wait_for_function("document.querySelector('.deemo-view').style.opacity === '1'")
     page.wait_for_function(SLIDE_SHOWN)
@@ -962,6 +967,36 @@ OBSTACLE = """((node) => { const box = node.getBoundingClientRect(), at = docume
 def hit(page, selector):
     """Whether a tap at the centre of the first element matching the selector reaches it."""
     return page.locator(selector).first.evaluate(HITS)
+
+
+def check_home_page(browser):
+    """The slideshow as visitors open it, without ?asset=: a slide shows, autoplay turns it until the sand clock stops
+    it, and Previous on the first slide leads to the last."""
+    page = new_page(browser)
+    page.route(
+        re.compile(r"/assets/(public|legacy)/"),
+        lambda route: route.fulfill(status=200, content_type="image/png", body=PIXEL),
+    )
+    page.clock.install()
+    navigate(page, "index.html")
+    page.wait_for_function(SLIDE_SHOWN)
+
+    def shown_over_ten_beats():
+        shown = set()
+        for _ in range(10):
+            page.clock.run_for(6000)
+            page.wait_for_function(SLIDE_SHOWN)
+            shown.add(page.evaluate(SHOWN_ID))
+        return shown
+
+    assert len(shown_over_ten_beats()) > 1
+    page.locator(".random button").click()
+    assert len(shown_over_ten_beats()) == 1
+    page.evaluate("showSlides(slideIndex = 1)")
+    page.locator(".prev").click()
+    assert page.evaluate("slideIndex === imgTargets.length")
+    finish(page)
+    checks.append("home page: first slide, autoplay, sand clock, wrap-around")
 
 
 def check_slideshow_controls(browser):
@@ -1018,6 +1053,17 @@ def check_slideshow_controls(browser):
     assert [clock.get_attribute("aria-pressed"), page.evaluate("randomFlag")] == ["true", 0]
     clock.click()
     assert [clock.get_attribute("aria-pressed"), page.evaluate("randomFlag")] == ["false", 1]
+    finish(page)
+    # An autoplay beat waits for an artwork that is still loading.
+    page = new_page(browser)
+    held = []
+    page.route("**/assets/legacy/**", lambda route: held.append(route))
+    navigate(page, "index.html?asset=legacy%3Amagnolia")
+    page.wait_for_function("slideShown")
+    start = page.evaluate("slideIndex")
+    assert page.evaluate("(autoplayTick(), slideIndex)") == start
+    for route in held:
+        route.continue_()
     finish(page)
     checks.extend(
         ["slideshow control names in both languages", "arrow keys", "bottom-row focus order", "sand clock state"]
@@ -1079,7 +1125,7 @@ def check_slideshow_source_link(browser):
 def check_screenshot_overlay(browser):
     """A shared or reloaded #screenshot URL opens nothing. The camera opens the overlay with the focus inside and the
     arrow keys idle; Escape closes and empties it and hands the focus back, with no history entry or URL change."""
-    page = open_slideshow(browser, "asset=legacy%3Amagnolia#screenshot")
+    page = open_slideshow(browser, "asset=legacy%3Amagnolia#screenshot", device_scale_factor=2)
     overlay_open = "document.getElementById('screenshot').classList.contains('is-open')"
     assert not page.evaluate(overlay_open)
     assert page.evaluate("getComputedStyle(document.getElementById('screenshot')).visibility") == "hidden"
@@ -1089,6 +1135,7 @@ def check_screenshot_overlay(browser):
     page.locator(".photo button").click()
     page.wait_for_function(overlay_open, timeout=20_000)
     assert page.evaluate("Boolean(document.activeElement.closest('#screenshot'))")
+    assert page.evaluate("document.querySelector('#scerrn-content canvas').width === 2 * innerWidth"), "Screen pixels"
     start = page.evaluate("slideIndex")
     page.keyboard.press("ArrowRight")
     assert page.evaluate("slideIndex") == start, "The arrow keys wait while the overlay is open"
@@ -1336,6 +1383,7 @@ with sync_playwright() as p:
     check_without_javascript(browser)
     check_previews(browser)
     check_attribution(browser)
+    check_home_page(browser)
     check_slideshow_controls(browser)
     check_slideshow_source_link(browser)
     check_screenshot_overlay(browser)

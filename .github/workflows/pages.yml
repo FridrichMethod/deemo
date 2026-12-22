@@ -140,7 +140,7 @@ jobs:
             fail "A run on $tag is refused. $reason Only a tag that has a published Release that is not a prerelease is deployed."
           echo "$tag has a published GitHub Release that is not a prerelease."
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # Every branch and tag with their commits, to find the release commit on main; the files of the root and
@@ -278,7 +278,7 @@ jobs:
             fail "A run on $tag is refused. $reason Only a tag that has a published Release that is not a prerelease is deployed."
           echo "$tag has a published GitHub Release that is not a prerelease."
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # Every branch and tag with their commits, to find the release commit on main, and the release's files.
@@ -300,9 +300,11 @@ jobs:
       - name: Stage allowlisted public website files
         run: python3 -I scripts/prepare_pages.py --output "$RUNNER_TEMP/deemo-site"
       - name: Upload website artifact only
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/deemo-site
+          # The action leaves dotfiles such as .nojekyll out by default.
+          include-hidden-files: true
           retention-days: 1
 
   deploy:
@@ -331,7 +333,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Configure Pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
