@@ -211,7 +211,9 @@
     if (p.wiki_original_sha1_matches === false) block.append(element("p", t("provenance.checksum_mismatch")));
     if (p.upstream_status) block.append(...upstreamNotes(p));
     if (p.mapping_status === "unmapped" || p.title_status === "unmapped" || p.title_status === "internal_key") block.append(element("p", t("provenance.unmapped")));
-    if (p.download_url) block.append(sourceLink(t("provenance.remote"), p.download_url));
+    // Pixiv's image host answers 403 to a visit from any other site, so its URL is text; the source link above works.
+    if (p.download_url?.startsWith("https://i.pximg.net/")) block.append(element("p", p.download_url));
+    else if (p.download_url) block.append(sourceLink(t("provenance.remote"), p.download_url));
     for (const variant of p.variants || []) {
       const link = element("a", t("provenance.tiny", {width: variant.width, height: variant.height, size: size(variant.bytes)}), "legacy-variant-link");
       link.href = variant.url;
