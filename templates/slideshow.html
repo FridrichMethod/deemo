@@ -583,9 +583,18 @@ https://github.com/FridrichMethod/deemo
             var sholdHide = new Array("photo", "iplayer", "random", "github", "archive-link", "lang-toggle", "asset-caption", "signature", "prev", "next");
             for (var i = 0; i < sholdHide.length; i++) document.getElementsByClassName(sholdHide[i])[0].style.visibility = 'hidden';
 
+            // On its own html2canvas draws one pixel per CSS pixel; this canvas has the screen's resolution.
+            var sheet = document.createElement("canvas");
+            sheet.width = Math.floor(innerWidth * devicePixelRatio);
+            sheet.height = Math.floor(innerHeight * devicePixelRatio);
+            sheet.style.width = innerWidth + "px";
+            sheet.style.height = innerHeight + "px";
+            sheet.getContext("2d").scale(devicePixelRatio, devicePixelRatio);
             let opt = {
                 async: true,
-                useCORS: true
+                useCORS: true,
+                canvas: sheet,
+                letterRendering: true  // keeps the labels' letter-spacing
             };
             html2canvas(document.body, opt).then(function(canvas) {
                 screenshotContent.replaceChildren(canvas);

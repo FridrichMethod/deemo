@@ -949,8 +949,8 @@ def check_removed_files(page):
     checks.append("no removed fonts requested or served; no title-tab sprites")
 
 
-def open_slideshow(browser, query, width=1440, height=1000):
-    page = new_page(browser, width, height)
+def open_slideshow(browser, query, width=1440, height=1000, **options):
+    page = new_page(browser, width, height, **options)
     navigate(page, "index.html?" + query)
     page.wait_for_function("document.querySelector('.deemo-view').style.opacity === '1'")
     page.wait_for_function(SLIDE_SHOWN)
@@ -1095,7 +1095,7 @@ def check_slideshow_source_link(browser):
 def check_screenshot_overlay(browser):
     """A shared or reloaded #screenshot URL opens nothing. The camera opens the overlay with the focus inside and the
     arrow keys idle; Escape closes and empties it and hands the focus back, with no history entry or URL change."""
-    page = open_slideshow(browser, "asset=legacy%3Amagnolia#screenshot")
+    page = open_slideshow(browser, "asset=legacy%3Amagnolia#screenshot", device_scale_factor=2)
     overlay_open = "document.getElementById('screenshot').classList.contains('is-open')"
     assert not page.evaluate(overlay_open)
     assert page.evaluate("getComputedStyle(document.getElementById('screenshot')).visibility") == "hidden"
@@ -1105,6 +1105,7 @@ def check_screenshot_overlay(browser):
     page.locator(".photo button").click()
     page.wait_for_function(overlay_open, timeout=20_000)
     assert page.evaluate("Boolean(document.activeElement.closest('#screenshot'))")
+    assert page.evaluate("document.querySelector('#scerrn-content canvas').width === 2 * innerWidth"), "Screen pixels"
     start = page.evaluate("slideIndex")
     page.keyboard.press("ArrowRight")
     assert page.evaluate("slideIndex") == start, "The arrow keys wait while the overlay is open"
