@@ -279,9 +279,9 @@ def collect_pixiv(manifest, jobs):
                                 if kind == "reference"
                                 else "Artist's DEEMO illustration compilation; not asserted to be commissioned song artwork."
                                 if directory == "siyouko"
-                                else "Artist presentation includes decorative framing/copyright text; page order retained, exact song unmapped."
+                                else "Artist presentation includes decorative framing/copyright text; page order retained."
                                 if directory == "kai"
-                                else "Page order retained; no unverified song-title assignment. Source-post grouping may include covers for other collections."
+                                else "Page order retained. Source-post grouping may include covers for other collections."
                             ),
                         }
                     )

@@ -10,7 +10,7 @@
 |---|---:|---|
 | [Cover Art Archive](https://musicbrainz.org/release/fb7dec3c-01cd-4659-a398-e4494b824db4/cover-art) | 19 | 原始上传的 OST 包装/内页扫描。封面 2000²，内页主要约 2180×1100；保留双页、裁切和扫描痕迹，归类为 reference。不是独立曲绘母图。 |
 | [Tunes of Rayark](https://rayarkmusic.tumblr.com/deemo) | 189 | 32 曲包及 Alice/Celia 标签全部翻页到终点，共 189 个曲目帖。164 张 500²，其余更小；属于 community_repost。原贴可能含字体、游戏背景或二次修图，不能当作高清替换优先源。collection 30、31 当前为 0 帖。 |
-| [DEEMO 官网](https://deemo.com/) | 4 | 官网人物/场景 key art，约 798–985px 宽、901–1431px 高，归类为 illustration。官网没有全曲绘下载库。 |
+| [DEEMO 官网](https://deemo.com/) | 4 | 官网 key art，即四首歌曲的曲绘（Wings of piano、Dream、Light pollution、Reflection (Mirror Night)），约 798–985px 宽、901–1431px 高；此处归类为 illustration，图库目录中归类为曲绘。官网没有全曲绘下载库。 |
 | [展览英文导览](https://rayark.promo/deemo_exhibition_en.pdf) | 1 | 官方 PDF，reference，不混入曲绘轮播。 |
 | [Rayark Game Brand Assets](https://rayark.promo/rayark_site/RAYARK_GameBrandAssets.pdf) | 1 | 官方品牌资料 PDF，reference。 |
 

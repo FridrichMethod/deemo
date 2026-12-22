@@ -29,7 +29,7 @@ Siyouko 的[履历页面](https://princeofglass.blogspot.com/p/blog-page_1146.ht
 
 图片位于 `assets/public/artists/{artist}/`。Pixiv/Tumblr 文件名保留 post ID 与从零开始的页序号；Jimdo 使用作者明确标出的曲名。之后新增的 Jimdo 图片以曲名 slug 加 Jimdo 图片 ID 命名（曲名不含拉丁字母或数字时为 `jimdo-<图片 ID>`），因此文件名不会为空或重复；已有文件名不变。
 
-不能从原帖直接确认曲名时，`song_titles` 保持空数组且 `mapping_status` 为 `unmapped`。`collection` 表示原帖的曲包分组，不表示每张附图都属于该曲包；尤其 Ryori 在同一帖子中附带多张曲包封面与过程图。长拼图保持一张文件，没有推测裁切范围。
+清单只在画师页面为图片本身标明曲名时（Jimdo 图片）填写 `song_titles`；否则保持空数组且 `mapping_status` 为 `unmapped`。图库目录中，其余 52 张曲绘采用展示同一幅画的 Wiki 上传图片的曲名（人工看图比对，列在 `data/sources/artwork-songs.json` 中），并标记为 `matched_wiki_artwork`。`collection` 表示原帖的曲包分组，不表示每张附图都属于该曲包；尤其 Ryori 在同一帖子中附带多张曲包封面与过程图。长拼图保持一张文件，没有推测裁切范围。
 
 ## 重现
 

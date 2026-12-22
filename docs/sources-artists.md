@@ -29,7 +29,7 @@ Siyouko's [career page](https://princeofglass.blogspot.com/p/blog-page_1146.html
 
 Images are in `assets/public/artists/{artist}/`. Pixiv/Tumblr file names keep the post ID and the zero-based page index; Jimdo files use the song titles the author explicitly labeled. A Jimdo image added later is named by its title slug plus Jimdo's image ID (`jimdo-<image ID>` when the title has no Latin letters or digits), so names are never empty or shared; existing file names do not change.
 
-When a song title cannot be confirmed directly from the original post, `song_titles` stays an empty array and `mapping_status` is `unmapped`. `collection` is the original post's collection grouping; it does not mean that every attached image belongs to that collection. In particular, Ryori attaches several collection covers and process images to the same post. Each long contact sheet stays a single file, with no guessed crop boundaries.
+The manifest fills in `song_titles` only where the artist's page labels the image itself with its song (the Jimdo images); otherwise it stays an empty array and `mapping_status` is `unmapped`. The catalog gives the other 52 song artworks the song title of the wiki upload that shows the same artwork, matched by eye in `data/sources/artwork-songs.json`, and marks them `matched_wiki_artwork`. `collection` is the original post's collection grouping; it does not mean that every attached image belongs to that collection. In particular, Ryori attaches several collection covers and process images to the same post. Each long contact sheet stays a single file, with no guessed crop boundaries.
 
 ## Reproduction
 
