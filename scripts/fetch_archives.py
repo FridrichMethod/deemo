@@ -59,6 +59,14 @@ def reset():
     MANIFEST.update(fetched_at=STAMP, sources=[], assets=[], failures=[])
 
 
+class CappedRetry(Retry):
+    """Waits at most 30 s for a Retry-After. urllib3 alone waits up to 6 hours; its retry_after_max needs 2.6.3."""
+
+    def get_retry_after(self, response):
+        seconds = super().get_retry_after(response)
+        return None if seconds is None else min(seconds, 30)
+
+
 def session():
     if not hasattr(LOCAL, "session"):
         s = requests.Session()
@@ -68,7 +76,7 @@ def session():
         s.mount(
             "https://",
             HTTPAdapter(
-                max_retries=Retry(
+                max_retries=CappedRetry(
                     total=2, backoff_factor=0.7, status_forcelist=[429, 500, 502, 503, 504], raise_on_status=False
                 )
             ),

@@ -2420,11 +2420,14 @@ class RetryStatusTests(unittest.TestCase):
 
     def setUp(self):
         self.hits = []
+        self.headers = {}
 
         class Handler(BaseHTTPRequestHandler):
             def do_GET(handler):
                 self.hits.append(handler.path)
                 handler.send_response(int(handler.path.strip("/")))
+                for header in self.headers.items():
+                    handler.send_header(*header)
                 handler.send_header("Content-Length", "0")
                 handler.end_headers()
 
@@ -2450,6 +2453,13 @@ class RetryStatusTests(unittest.TestCase):
         row = self.check(503)
         self.assertEqual((row["access_status"], row["http_status"]), ("http_error", 503))
         self.assertEqual(self.check(403)["access_status"], "blocked")
+
+    def test_a_retry_after_is_obeyed_up_to_30_seconds(self):
+        for asked, waited in ((10, 10), (3600, 30)):
+            self.headers = {"Retry-After": str(asked)}
+            with self.subTest(asked=asked), patch("time.sleep") as sleep:
+                self.check(429)
+                self.assertEqual([call.args for call in sleep.call_args_list], [(waited,)] * 2)
 
 
 class UnreadableLocationTests(unittest.TestCase):
