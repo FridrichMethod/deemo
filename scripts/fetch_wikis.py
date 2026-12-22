@@ -102,6 +102,7 @@ UI = re.compile(r"^(arrow|bbook|ac-icon|fc-icon|logo|wikilogo)(\.|$)|titletab|sc
 MIN_COVER_EDGE = 100
 # Characters MediaWiki forbids in page titles, so a link built from a name containing one cannot resolve.
 ILLEGAL_TITLE = re.compile(r"[#<>\[\]{}|]")
+COMPOSER_CATEGORY = "Category:Songs by "
 # The manifest's entry for the Japanese wiki's illustrator directory, reference data kept next to the wiki sources.
 ILLUSTRATOR_SOURCE_ID = "wikis:wikiwiki-illustrators"
 # Optional record fields describing how a carried-forward record relates to the current upstream file.
@@ -589,21 +590,36 @@ def with_composers(candidates, songs):
     kept of a line break: "Jerry Barnes  Quiana") is split into those names, which HTML would otherwise run together
     into one. A composer taken from the other wiki also gets composer_source, that wiki's source id:
     otherwise the credit would read as the candidate's own wiki's. Collection covers get none: a cover is not one
-    song's artwork."""
-    by_title = defaultdict(list)
+    song's artwork.
+
+    When neither wiki's page has a composer, the names come from Fandom's categories "Songs by <composer>": most of its
+    song pages leave the credit to a Lua module, which only adds that category."""
+    by_title, by_category = defaultdict(list), defaultdict(list)
     for song in songs:
         if song.get("composer"):
             by_title[song["title"]].append(song)
+            continue
+        # One category name is mojibake on Fandom itself; its control characters give it away.
+        names = [
+            name.removeprefix(COMPOSER_CATEGORY)
+            for name in song.get("categories", [])
+            if name.startswith(COMPOSER_CATEGORY) and name.isprintable()
+        ]
+        if names:
+            by_category[song["title"]].append({**song, "composer": "  ".join(names)})
     result = []
     for candidate in candidates:
         rest = {key: value for key, value in candidate.items() if key not in ("composer", "composer_source")}
         credits, own = [], SOURCES[candidate["source"]]["id"]
         if candidate.get("kind") == "song_art":
-            matched = [song for title in candidate.get("song_titles", []) for song in by_title.get(title, ())]
+            titles = candidate.get("song_titles", [])
+            matched = [song for title in titles for song in by_title.get(title, ())] or [
+                song for title in titles for song in by_category.get(title, ())
+            ]
             credits = [song for song in matched if song["source_id"] == own] or matched
         composers = {}
         for song in credits:
-            for name in re.split(r"\s{2,}", song["composer"].strip()):
+            for name in re.split(r"\s{2,}| / ", song["composer"].strip()):
                 composers.setdefault(normalized(name) or name, name)
         other = " / ".join(dict.fromkeys(song["source_id"] for song in credits if song["source_id"] != own))
         credit = {"composer": " / ".join(composers.values())} if composers else {}

@@ -161,6 +161,22 @@ class ComposerJoinTests(unittest.TestCase):
         )
         self.assertEqual(list(rows[2])[-2:], ["composer", "composer_source"])
 
+    def test_fandom_categories_answer_when_no_page_names_a_composer(self):
+        def categorized(title, *names):
+            return {**song(title), "categories": ["Category:Songs", *(f"Category:Songs by {name}" for name in names)]}
+
+        songs = [
+            categorized("ALiUS", "Feryquitous"),
+            categorized("Loadstar", "M2U", "M2U / Arranger : M2U & NICODE"),
+            categorized("Past the Stargazing Season", "H\u00e2\u0088\u0086G Remixed by Mili"),  # mojibake on Fandom
+            categorized("Altale", "Sakuzyo (category)"),
+            song("Altale", "Sakuzyo", "bwiki"),
+        ]
+        self.assertEqual(
+            self.composers([candidate([row["title"]], "fandom") for row in songs[:4]], songs),
+            ["Feryquitous", "M2U / Arranger : M2U & NICODE", None, "Sakuzyo"],
+        )
+
     def test_the_join_is_on_the_exact_song_title(self):
         songs = [song("Witch Hunting", "Lime", "bwiki"), song("Re: the Full moon World.", "M2U", "bwiki")]
         self.assertEqual(

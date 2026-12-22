@@ -566,7 +566,8 @@
       ],
       "collections": [
         "Kobayashi Collection"
-      ]
+      ],
+      "composer": "Kobayashi Project"
     },
     {
       "source": "fandom",
@@ -828,7 +829,8 @@
       ],
       "collections": [
         "Feryquitous collection 2"
-      ]
+      ],
+      "composer": "Feryquitous"
     },
     {
       "source": "fandom",
@@ -864,7 +866,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 3"
-      ]
+      ],
+      "composer": "Juggernaut."
     },
     {
       "source": "fandom",
@@ -1354,7 +1357,8 @@
       ],
       "collections": [
         "Team Grimoire Collection"
-      ]
+      ],
+      "composer": "Team Grimoire"
     },
     {
       "source": "fandom",
@@ -1543,7 +1547,8 @@
       ],
       "collections": [
         "Eshen Chen Collection"
-      ]
+      ],
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -1658,7 +1663,8 @@
       ],
       "collections": [
         "Yamajet Collection"
-      ]
+      ],
+      "composer": "Yamajet feat. Amane (COOL&CREATE) & Godspeed"
     },
     {
       "source": "fandom",
@@ -1734,7 +1740,8 @@
       ],
       "collection_aliases": [
         "Samsara collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -1770,7 +1777,8 @@
       ],
       "collections": [
         "RAC Collection #6"
-      ]
+      ],
+      "composer": "Suu"
     },
     {
       "source": "fandom",
@@ -1806,7 +1814,8 @@
       ],
       "collections": [
         "Sakuzyo Colllection"
-      ]
+      ],
+      "composer": "Sakuzyo"
     },
     {
       "source": "fandom",
@@ -1883,7 +1892,8 @@
       ],
       "collections": [
         "Cranky Collection"
-      ]
+      ],
+      "composer": "VILA"
     },
     {
       "source": "fandom",
@@ -1998,7 +2008,8 @@
       ],
       "collections": [
         "Funkot Collection"
-      ]
+      ],
+      "composer": "Yamajet"
     },
     {
       "source": "fandom",
@@ -2113,7 +2124,8 @@
       ],
       "collections": [
         "Kobayashi Collection"
-      ]
+      ],
+      "composer": "Kobayashi Project feat. Ayano"
     },
     {
       "source": "fandom",
@@ -2149,7 +2161,8 @@
       ],
       "collections": [
         "V.K collection"
-      ]
+      ],
+      "composer": "V.K"
     },
     {
       "source": "fandom",
@@ -2563,7 +2576,8 @@
       ],
       "collection_aliases": [
         "Mili Collection Vol.3"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -2636,7 +2650,8 @@
       ],
       "collections": [
         "Feryquitous collection 2"
-      ]
+      ],
+      "composer": "Feryquitous"
     },
     {
       "source": "fandom",
@@ -2672,7 +2687,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection 2"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -2749,7 +2765,8 @@
       ],
       "collections": [
         "Cytus II collection Vol.1"
-      ]
+      ],
+      "composer": "Shi Kuang Lee & Pico & A-Tz"
     },
     {
       "source": "fandom",
@@ -2823,7 +2840,8 @@
       ],
       "collections": [
         "Sdorica Collection"
-      ]
+      ],
+      "composer": "Chamber Chu"
     },
     {
       "source": "fandom",
@@ -5197,7 +5215,8 @@
       ],
       "collections": [
         "Team Grimoire Collection"
-      ]
+      ],
+      "composer": "Team Grimoire feat. Sennzai"
     },
     {
       "source": "fandom",
@@ -5346,7 +5365,8 @@
       ],
       "collections": [
         "DS:PIANO Collection"
-      ]
+      ],
+      "composer": "xi"
     },
     {
       "source": "fandom",
@@ -5382,7 +5402,8 @@
       ],
       "collections": [
         "RAC Collection #6"
-      ]
+      ],
+      "composer": "himmel"
     },
     {
       "source": "fandom",
@@ -5419,7 +5440,8 @@
       "collections": [
         "Book of Celia"
       ],
-      "variant_note": "Additional raster image referenced by the song page; may be alternate artwork or a composite."
+      "variant_note": "Additional raster image referenced by the song page; may be alternate artwork or a composite.",
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -5456,7 +5478,8 @@
       "collections": [
         "Book of Celia"
       ],
-      "variant_note": "Additional raster image referenced by the song page; may be alternate artwork or a composite."
+      "variant_note": "Additional raster image referenced by the song page; may be alternate artwork or a composite.",
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -5493,7 +5516,8 @@
       "collections": [
         "Book of Celia"
       ],
-      "variant_note": "Additional raster image referenced by the song page; may be alternate artwork or a composite."
+      "variant_note": "Additional raster image referenced by the song page; may be alternate artwork or a composite.",
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -5716,7 +5740,8 @@
       ],
       "collections": [
         "Feryquitous collection 2"
-      ]
+      ],
+      "composer": "Feryquitous"
     },
     {
       "source": "fandom",
@@ -5752,7 +5777,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection 2"
-      ]
+      ],
+      "composer": "N.M.S.T."
     },
     {
       "source": "fandom",
@@ -5788,7 +5814,8 @@
       ],
       "collections": [
         "Cytus II collection Vol.1"
-      ]
+      ],
+      "composer": "Alice Schach and the Magic Orchestra"
     },
     {
       "source": "fandom",
@@ -5824,7 +5851,8 @@
       ],
       "collections": [
         "Shattered Memories 2"
-      ]
+      ],
+      "composer": "Ruibass"
     },
     {
       "source": "fandom",
@@ -6949,7 +6977,8 @@
       ],
       "collections": [
         "Cranky Collection"
-      ]
+      ],
+      "composer": "siromaru + cranky"
     },
     {
       "source": "fandom",
@@ -6985,7 +7014,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection 2"
-      ]
+      ],
+      "composer": "3R2"
     },
     {
       "source": "fandom",
@@ -7021,7 +7051,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection Vol.2"
-      ]
+      ],
+      "composer": "M2U"
     },
     {
       "source": "fandom",
@@ -7060,7 +7091,8 @@
       ],
       "collection_aliases": [
         "Aioi collection"
-      ]
+      ],
+      "composer": "aioi feat. KAMATA JUNKO"
     },
     {
       "source": "fandom",
@@ -7783,7 +7815,8 @@
       ],
       "collection_aliases": [
         "Mili Collection Vol.3"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -7819,7 +7852,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 1"
-      ]
+      ],
+      "composer": "ani"
     },
     {
       "source": "fandom",
@@ -8042,7 +8076,8 @@
       ],
       "collections": [
         "Book of Alice"
-      ]
+      ],
+      "composer": "Tatsh"
     },
     {
       "source": "fandom",
@@ -8078,7 +8113,8 @@
       ],
       "collections": [
         "AD:PIANO Collection"
-      ]
+      ],
+      "composer": "void"
     },
     {
       "source": "fandom",
@@ -8603,7 +8639,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection Vol.2"
-      ]
+      ],
+      "composer": "NICODE"
     },
     {
       "source": "fandom",
@@ -8639,7 +8676,8 @@
       ],
       "collections": [
         "Rabpit Colllection"
-      ]
+      ],
+      "composer": "Rabpit"
     },
     {
       "source": "fandom",
@@ -8712,7 +8750,8 @@
       ],
       "collections": [
         "RAC Collection #6"
-      ]
+      ],
+      "composer": "NIKITA"
     },
     {
       "source": "fandom",
@@ -8788,7 +8827,8 @@
       ],
       "collection_aliases": [
         "Ice collection"
-      ]
+      ],
+      "composer": "Rayark Sound Team \"Ice\""
     },
     {
       "source": "fandom",
@@ -8824,7 +8864,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 2"
-      ]
+      ],
+      "composer": "BlackY"
     },
     {
       "source": "fandom",
@@ -8900,7 +8941,8 @@
       ],
       "collections": [
         "Kobayashi Collection"
-      ]
+      ],
+      "composer": "Kobayashi Project feat. Ayano"
     },
     {
       "source": "fandom",
@@ -8936,7 +8978,8 @@
       ],
       "collections": [
         "Brian Crain Collection"
-      ]
+      ],
+      "composer": "Brian Crain"
     },
     {
       "source": "fandom",
@@ -9014,7 +9057,8 @@
       ],
       "collections": [
         "Funkot Collection"
-      ]
+      ],
+      "composer": "xi"
     },
     {
       "source": "fandom",
@@ -9050,7 +9094,8 @@
       ],
       "collections": [
         "Team Grimoire Collection"
-      ]
+      ],
+      "composer": "Team Grimoire"
     },
     {
       "source": "fandom",
@@ -9199,7 +9244,8 @@
       ],
       "collections": [
         "Book of Celia"
-      ]
+      ],
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -9276,7 +9322,8 @@
       ],
       "collections": [
         "DS:PIANO Collection"
-      ]
+      ],
+      "composer": "Feryquitous"
     },
     {
       "source": "fandom",
@@ -9312,7 +9359,8 @@
       ],
       "collections": [
         "Kobayashi Collection"
-      ]
+      ],
+      "composer": "Kobayashi Project"
     },
     {
       "source": "fandom",
@@ -9498,7 +9546,8 @@
       ],
       "collections": [
         "Funkot Collection"
-      ]
+      ],
+      "composer": "sakuzyo"
     },
     {
       "source": "fandom",
@@ -9534,7 +9583,8 @@
       ],
       "collections": [
         "Rabpit Colllection"
-      ]
+      ],
+      "composer": "Rabpit"
     },
     {
       "source": "fandom",
@@ -9653,7 +9703,8 @@
       ],
       "collection_aliases": [
         "Mili collection"
-      ]
+      ],
+      "composer": "Mili"
     },
     {
       "source": "fandom",
@@ -9843,7 +9894,8 @@
       ],
       "collections": [
         "Cranky Collection"
-      ]
+      ],
+      "composer": "Cranky"
     },
     {
       "source": "fandom",
@@ -10104,7 +10156,8 @@
       ],
       "collections": [
         "Aioi Collection Vol.2"
-      ]
+      ],
+      "composer": "aioi feat. Mochizuki Yoshie"
     },
     {
       "source": "fandom",
@@ -10219,7 +10272,8 @@
       ],
       "collections": [
         "Rabpit Colllection"
-      ]
+      ],
+      "composer": "Rabpit"
     },
     {
       "source": "fandom",
@@ -10255,7 +10309,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 3"
-      ]
+      ],
+      "composer": "Alice Schach and the Magic Orchestra"
     },
     {
       "source": "fandom",
@@ -10295,7 +10350,8 @@
       ],
       "collection_aliases": [
         "Mili collection"
-      ]
+      ],
+      "composer": "Mili"
     },
     {
       "source": "fandom",
@@ -10368,7 +10424,8 @@
       ],
       "collections": [
         "Spring Selection"
-      ]
+      ],
+      "composer": "Triodust ft.Joy Music"
     },
     {
       "source": "fandom",
@@ -10404,7 +10461,8 @@
       ],
       "collections": [
         "Eshen Chen Collection"
-      ]
+      ],
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -10440,7 +10498,8 @@
       ],
       "collections": [
         "DJMAX Collection"
-      ]
+      ],
+      "composer": "Nauts (Piano: Ayatsugu Otowa)"
     },
     {
       "source": "fandom",
@@ -10514,7 +10573,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection"
-      ]
+      ],
+      "composer": "3R2"
     },
     {
       "source": "fandom",
@@ -10776,7 +10836,8 @@
       ],
       "collections": [
         "Sdorica Collection"
-      ]
+      ],
+      "composer": "Chamber Chu"
     },
     {
       "source": "fandom",
@@ -10849,7 +10910,8 @@
       ],
       "collections": [
         "Brian Crain Collection"
-      ]
+      ],
+      "composer": "Brian Crain"
     },
     {
       "source": "fandom",
@@ -10925,7 +10987,8 @@
       ],
       "collections": [
         "Eshen Chen Collection"
-      ]
+      ],
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -10961,7 +11024,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection"
-      ]
+      ],
+      "composer": "N.M.S.T."
     },
     {
       "source": "fandom",
@@ -10997,7 +11061,8 @@
       ],
       "collections": [
         "Book of Celia"
-      ]
+      ],
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -11109,7 +11174,8 @@
       ],
       "collections": [
         "Book of Alice"
-      ]
+      ],
+      "composer": "Tatsh"
     },
     {
       "source": "fandom",
@@ -11145,7 +11211,8 @@
       ],
       "collections": [
         "RAC Collection #6"
-      ]
+      ],
+      "composer": "XEN"
     },
     {
       "source": "fandom",
@@ -11331,7 +11398,8 @@
       ],
       "collections": [
         "Funkot Collection"
-      ]
+      ],
+      "composer": "3R2"
     },
     {
       "source": "fandom",
@@ -11404,7 +11472,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection 2"
-      ]
+      ],
+      "composer": "N.M.S.T."
     },
     {
       "source": "fandom",
@@ -11478,7 +11547,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 2"
-      ]
+      ],
+      "composer": "Killerblood"
     },
     {
       "source": "fandom",
@@ -11517,7 +11587,8 @@
       ],
       "collection_aliases": [
         "Mili Collection Vol.3"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -11667,7 +11738,8 @@
       ],
       "collections": [
         "Emotional Addict Collection"
-      ]
+      ],
+      "composer": "Quadxross"
     },
     {
       "source": "fandom",
@@ -11703,7 +11775,8 @@
       ],
       "collections": [
         "DJMAX Collection"
-      ]
+      ],
+      "composer": "BEXTER X Mycin.T (Piano: Iris)"
     },
     {
       "source": "fandom",
@@ -11818,7 +11891,8 @@
       ],
       "collections": [
         "Team Grimoire Collection"
-      ]
+      ],
+      "composer": "Team Grimoire"
     },
     {
       "source": "fandom",
@@ -11971,7 +12045,8 @@
       ],
       "collections": [
         "Emotional Addict Collection"
-      ]
+      ],
+      "composer": "Shurin x Sound-Box feat.nayuta"
     },
     {
       "source": "fandom",
@@ -12044,7 +12119,8 @@
       ],
       "collections": [
         "DS:PIANO Collection"
-      ]
+      ],
+      "composer": "b"
     },
     {
       "source": "fandom",
@@ -12080,7 +12156,8 @@
       ],
       "collections": [
         "DJMAX Collection"
-      ]
+      ],
+      "composer": "ReX (Piano: Ayatsugu Otowa)"
     },
     {
       "source": "fandom",
@@ -12153,7 +12230,8 @@
       ],
       "collections": [
         "Aioi Collection Vol.2"
-      ]
+      ],
+      "composer": "aioi feat. Kamata Junko"
     },
     {
       "source": "fandom",
@@ -12271,7 +12349,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 2"
-      ]
+      ],
+      "composer": "Eyemedia"
     },
     {
       "source": "fandom",
@@ -12498,7 +12577,8 @@
       ],
       "collection_aliases": [
         "Aioi collection"
-      ]
+      ],
+      "composer": "aioi feat. KAMATA JUNKO"
     },
     {
       "source": "fandom",
@@ -12654,7 +12734,8 @@
       ],
       "collections": [
         "Funkot Collection"
-      ]
+      ],
+      "composer": "jioyi attacked by mirror"
     },
     {
       "source": "fandom",
@@ -12923,7 +13004,8 @@
       ],
       "collection_aliases": [
         "Mili Collection Vol.3"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -12962,7 +13044,8 @@
       ],
       "collection_aliases": [
         "Aioi collection"
-      ]
+      ],
+      "composer": "aioi feat. KAMATA JUNKO"
     },
     {
       "source": "fandom",
@@ -12998,7 +13081,8 @@
       ],
       "collections": [
         "Brian Crain Collection"
-      ]
+      ],
+      "composer": "Brian Crain"
     },
     {
       "source": "fandom",
@@ -13034,7 +13118,8 @@
       ],
       "collections": [
         "Sakuzyo Colllection"
-      ]
+      ],
+      "composer": "Sakuzyo"
     },
     {
       "source": "fandom",
@@ -13144,7 +13229,8 @@
       ],
       "collections": [
         "Feryquitous collection 2"
-      ]
+      ],
+      "composer": "Feryquitous"
     },
     {
       "source": "fandom",
@@ -13295,7 +13381,8 @@
       ],
       "collections": [
         "Cytus II collection Vol.1"
-      ]
+      ],
+      "composer": "good-cool"
     },
     {
       "source": "fandom",
@@ -13373,7 +13460,8 @@
       ],
       "collections": [
         "Knight Iris Collection"
-      ]
+      ],
+      "composer": "Hoskey"
     },
     {
       "source": "fandom",
@@ -13483,7 +13571,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 3"
-      ]
+      ],
+      "composer": "BlackY"
     },
     {
       "source": "fandom",
@@ -13601,7 +13690,8 @@
       ],
       "collection_aliases": [
         "Aioi collection"
-      ]
+      ],
+      "composer": "aioi feat. KAMATA JUNKO"
     },
     {
       "source": "fandom",
@@ -13637,7 +13727,8 @@
       ],
       "collections": [
         "Knight Iris Collection"
-      ]
+      ],
+      "composer": "Eye XY feat. Yoneko"
     },
     {
       "source": "fandom",
@@ -13827,7 +13918,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -13863,7 +13955,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 2"
-      ]
+      ],
+      "composer": "Yuni Minami"
     },
     {
       "source": "fandom",
@@ -14099,7 +14192,8 @@
       ],
       "collections": [
         "Aioi Collection Vol.2"
-      ]
+      ],
+      "composer": "aioi feat. Kamata Junko"
     },
     {
       "source": "fandom",
@@ -14408,7 +14502,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 1"
-      ]
+      ],
+      "composer": "Cranky"
     },
     {
       "source": "fandom",
@@ -14444,7 +14539,8 @@
       ],
       "collections": [
         "Team Grimoire Collection"
-      ]
+      ],
+      "composer": "Team Grimoire"
     },
     {
       "source": "fandom",
@@ -14522,7 +14618,8 @@
       ],
       "collections": [
         "Cytus II collection Vol.1"
-      ]
+      ],
+      "composer": "Masanori Akita"
     },
     {
       "source": "fandom",
@@ -14789,7 +14886,8 @@
       ],
       "collections": [
         "L: The Lower Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -14825,7 +14923,8 @@
       ],
       "collections": [
         "L: The Lower Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -14861,7 +14960,8 @@
       ],
       "collections": [
         "L: The Lower Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -14897,7 +14997,8 @@
       ],
       "collections": [
         "L: The Lower Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -14933,7 +15034,8 @@
       ],
       "collections": [
         "L: The Lower Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -14969,7 +15071,8 @@
       ],
       "collections": [
         "L: The Upper Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -15005,7 +15108,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection"
-      ]
+      ],
+      "composer": "M2U / Arranger : M2U & NICODE"
     },
     {
       "source": "fandom",
@@ -15119,7 +15223,8 @@
       ],
       "collections": [
         "AD:PIANO Collection"
-      ]
+      ],
+      "composer": "Chroma"
     },
     {
       "source": "fandom",
@@ -15155,7 +15260,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 2"
-      ]
+      ],
+      "composer": "xi"
     },
     {
       "source": "fandom",
@@ -15194,7 +15300,8 @@
       ],
       "collection_aliases": [
         "Knight Rosabell collection"
-      ]
+      ],
+      "composer": "Eye DT feat. Searlait"
     },
     {
       "source": "fandom",
@@ -15267,7 +15374,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection"
-      ]
+      ],
+      "composer": "M2U / Arranger : M2U & NICODE"
     },
     {
       "source": "fandom",
@@ -15303,7 +15411,8 @@
       ],
       "collections": [
         "L: The Upper Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -15339,7 +15448,8 @@
       ],
       "collections": [
         "L: The Upper Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -15375,7 +15485,8 @@
       ],
       "collections": [
         "L: The Upper Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -15411,7 +15522,8 @@
       ],
       "collections": [
         "L: The Upper Collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -15673,7 +15785,8 @@
       ],
       "collections": [
         "Sakuzyo Colllection"
-      ]
+      ],
+      "composer": "Sakuzyo"
     },
     {
       "source": "fandom",
@@ -15943,7 +16056,8 @@
       ],
       "collections": [
         "Rabpit Colllection"
-      ]
+      ],
+      "composer": "Rabpit"
     },
     {
       "source": "fandom",
@@ -15979,7 +16093,8 @@
       ],
       "collections": [
         "V.K collection"
-      ]
+      ],
+      "composer": "V.K"
     },
     {
       "source": "fandom",
@@ -16056,7 +16171,8 @@
       ],
       "collections": [
         "Yamajet Collection"
-      ]
+      ],
+      "composer": "Yamajet"
     },
     {
       "source": "fandom",
@@ -16133,7 +16249,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection 2"
-      ]
+      ],
+      "composer": "N.M.S.T."
     },
     {
       "source": "fandom",
@@ -16172,7 +16289,8 @@
       ],
       "collection_aliases": [
         "Mili collection Vol. 2"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -16211,7 +16329,8 @@
       ],
       "collection_aliases": [
         "Mili collection Vol. 2"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -16250,7 +16369,8 @@
       ],
       "collection_aliases": [
         "Mili collection Vol. 2"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -16289,7 +16409,8 @@
       ],
       "collection_aliases": [
         "Mili collection Vol. 2"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -16328,7 +16449,8 @@
       ],
       "collection_aliases": [
         "Mili collection Vol. 2"
-      ]
+      ],
+      "composer": "MILI"
     },
     {
       "source": "fandom",
@@ -16479,7 +16601,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 2"
-      ]
+      ],
+      "composer": "Hamu Vo.F9"
     },
     {
       "source": "fandom",
@@ -16515,7 +16638,8 @@
       ],
       "collections": [
         "Sdorica Collection"
-      ]
+      ],
+      "composer": "Chamber Chu"
     },
     {
       "source": "fandom",
@@ -16818,7 +16942,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 2"
-      ]
+      ],
+      "composer": "Feryquitous feat. F9"
     },
     {
       "source": "fandom",
@@ -16854,7 +16979,8 @@
       ],
       "collections": [
         "Yamajet Collection"
-      ]
+      ],
+      "composer": "Yamajet feat. TEA & Godspeed"
     },
     {
       "source": "fandom",
@@ -16890,7 +17016,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection"
-      ]
+      ],
+      "composer": "M2U"
     },
     {
       "source": "fandom",
@@ -17045,7 +17172,8 @@
       ],
       "collection_aliases": [
         "Knight Rosabell collection"
-      ]
+      ],
+      "composer": "Mai Aoyagi"
     },
     {
       "source": "fandom",
@@ -17312,7 +17440,8 @@
       ],
       "collections": [
         "Book of Alice"
-      ]
+      ],
+      "composer": "Tatsh"
     },
     {
       "source": "fandom",
@@ -17348,7 +17477,8 @@
       ],
       "collections": [
         "Emotional Addict Collection"
-      ]
+      ],
+      "composer": "Capchii"
     },
     {
       "source": "fandom",
@@ -17387,7 +17517,8 @@
       ],
       "collection_aliases": [
         "Aioi collection"
-      ]
+      ],
+      "composer": "aioi feat. KAMATA JUNKO"
     },
     {
       "source": "fandom",
@@ -17497,7 +17628,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 2"
-      ]
+      ],
+      "composer": "xi"
     },
     {
       "source": "fandom",
@@ -17608,7 +17740,8 @@
       ],
       "collections": [
         "DJMAX Collection"
-      ]
+      ],
+      "composer": "M2U (Piano: Iris)"
     },
     {
       "source": "fandom",
@@ -17874,7 +18007,8 @@
       ],
       "collections": [
         "DS:PIANO Collection"
-      ]
+      ],
+      "composer": "Powerless"
     },
     {
       "source": "fandom",
@@ -17910,7 +18044,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection Vol.2"
-      ]
+      ],
+      "composer": "NICODE / Vocal: Narae"
     },
     {
       "source": "fandom",
@@ -17946,7 +18081,8 @@
       ],
       "collections": [
         "DJMAX Collection"
-      ]
+      ],
+      "composer": "ESTi (Piano: Ayatsugu Otowa)"
     },
     {
       "source": "fandom",
@@ -17982,7 +18118,8 @@
       ],
       "collections": [
         "AD:PIANO Collection"
-      ]
+      ],
+      "composer": "cosMo@bousou-P"
     },
     {
       "source": "fandom",
@@ -18018,7 +18155,8 @@
       ],
       "collections": [
         "Cytus II collection Vol.1"
-      ]
+      ],
+      "composer": "Tsukasa"
     },
     {
       "source": "fandom",
@@ -18054,7 +18192,8 @@
       ],
       "collections": [
         "Yamajet Collection"
-      ]
+      ],
+      "composer": "Yamajet"
     },
     {
       "source": "fandom",
@@ -18240,7 +18379,8 @@
       ],
       "collections": [
         "Rabpit Colllection"
-      ]
+      ],
+      "composer": "Rabpit"
     },
     {
       "source": "fandom",
@@ -18320,7 +18460,8 @@
       ],
       "collection_aliases": [
         "Ice collection"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -18356,7 +18497,8 @@
       ],
       "collections": [
         "V.K collection"
-      ]
+      ],
+      "composer": "V.K"
     },
     {
       "source": "fandom",
@@ -18470,7 +18612,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 2"
-      ]
+      ],
+      "composer": "xi"
     },
     {
       "source": "fandom",
@@ -18892,7 +19035,8 @@
       ],
       "collections": [
         "Aioi Collection Vol.2"
-      ]
+      ],
+      "composer": "aioi feat. Kamata Junko"
     },
     {
       "source": "fandom",
@@ -18928,7 +19072,8 @@
       ],
       "collections": [
         "Sakuzyo Colllection"
-      ]
+      ],
+      "composer": "Sakuzyo"
     },
     {
       "source": "fandom",
@@ -19002,7 +19147,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 1"
-      ]
+      ],
+      "composer": "Ice"
     },
     {
       "source": "fandom",
@@ -19041,7 +19187,8 @@
       ],
       "collection_aliases": [
         "Knight Rosabell collection"
-      ]
+      ],
+      "composer": "NICODE & M2U"
     },
     {
       "source": "fandom",
@@ -19192,7 +19339,8 @@
       ],
       "collections": [
         "V.K collection"
-      ]
+      ],
+      "composer": "V.K"
     },
     {
       "source": "fandom",
@@ -19302,7 +19450,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 3"
-      ]
+      ],
+      "composer": "Yooh"
     },
     {
       "source": "fandom",
@@ -19793,7 +19942,8 @@
       ],
       "collection_aliases": [
         "Ice collection"
-      ]
+      ],
+      "composer": "Ice vs. Morimori Atsushi"
     },
     {
       "source": "fandom",
@@ -19992,7 +20142,8 @@
       ],
       "collection_aliases": [
         "RAC collection -1"
-      ]
+      ],
+      "composer": "Ayatsugu Otowa"
     },
     {
       "source": "fandom",
@@ -20110,7 +20261,8 @@
       ],
       "collections": [
         "Cranky Collection"
-      ]
+      ],
+      "composer": "VILA"
     },
     {
       "source": "fandom",
@@ -20419,7 +20571,8 @@
       ],
       "collections": [
         "Book of Alice"
-      ]
+      ],
+      "composer": "Tatsh"
     },
     {
       "source": "fandom",
@@ -20455,7 +20608,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 2"
-      ]
+      ],
+      "composer": "Yamajet"
     },
     {
       "source": "fandom",
@@ -20566,7 +20720,8 @@
       ],
       "collections": [
         "Brian Crain Collection"
-      ]
+      ],
+      "composer": "Brian Crain"
     },
     {
       "source": "fandom",
@@ -20802,7 +20957,8 @@
       ],
       "collections": [
         "Book of Alice"
-      ]
+      ],
+      "composer": "Tatsh"
     },
     {
       "source": "fandom",
@@ -20838,7 +20994,8 @@
       ],
       "collections": [
         "Sakuzyo Colllection"
-      ]
+      ],
+      "composer": "Sakuzyo"
     },
     {
       "source": "fandom",
@@ -20877,7 +21034,8 @@
       ],
       "collection_aliases": [
         "Mili collection"
-      ]
+      ],
+      "composer": "Mili"
     },
     {
       "source": "fandom",
@@ -20951,7 +21109,8 @@
       ],
       "collections": [
         "Eshen Chen Collection"
-      ]
+      ],
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -21066,7 +21225,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 1"
-      ]
+      ],
+      "composer": "Rabpit"
     },
     {
       "source": "fandom",
@@ -21139,7 +21299,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection Vol.2"
-      ]
+      ],
+      "composer": "M2U / Vocal: Soraru"
     },
     {
       "source": "fandom",
@@ -21450,7 +21611,8 @@
       ],
       "collections": [
         "DS:PIANO Collection"
-      ]
+      ],
+      "composer": "b"
     },
     {
       "source": "fandom",
@@ -21963,7 +22125,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection Vol.2"
-      ]
+      ],
+      "composer": "M2U"
     },
     {
       "source": "fandom",
@@ -21999,7 +22162,8 @@
       ],
       "collections": [
         "Book of Celia"
-      ]
+      ],
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -22035,7 +22199,8 @@
       ],
       "collections": [
         "RAC Collection #6"
-      ]
+      ],
+      "composer": "farhan"
     },
     {
       "source": "fandom",
@@ -22074,7 +22239,8 @@
       ],
       "collection_aliases": [
         "Ice collection"
-      ]
+      ],
+      "composer": "xi vs Ice"
     },
     {
       "source": "fandom",
@@ -22260,7 +22426,8 @@
       ],
       "collections": [
         "Eshen Chen Collection"
-      ]
+      ],
+      "composer": "Eshen"
     },
     {
       "source": "fandom",
@@ -22748,7 +22915,8 @@
       ],
       "collections": [
         "Sdorica Collection"
-      ]
+      ],
+      "composer": "Chamber Chu"
     },
     {
       "source": "fandom",
@@ -22821,7 +22989,8 @@
       ],
       "collections": [
         "Yamajet Collection"
-      ]
+      ],
+      "composer": "Yamajet"
     },
     {
       "source": "fandom",
@@ -22857,7 +23026,8 @@
       ],
       "collections": [
         "Emotional Addict Collection"
-      ]
+      ],
+      "composer": "Yu-dachi"
     },
     {
       "source": "fandom",
@@ -22893,7 +23063,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection"
-      ]
+      ],
+      "composer": "N.M.S.T."
     },
     {
       "source": "fandom",
@@ -22929,7 +23100,8 @@
       ],
       "collections": [
         "AD:PIANO Collection"
-      ]
+      ],
+      "composer": "Yuta Murase"
     },
     {
       "source": "fandom",
@@ -22965,7 +23137,8 @@
       ],
       "collections": [
         "AD:PIANO Collection 3"
-      ]
+      ],
+      "composer": "Jerico"
     },
     {
       "source": "fandom",
@@ -23041,7 +23214,8 @@
       ],
       "collections": [
         "Feryquitous collection 2"
-      ]
+      ],
+      "composer": "Feryquitous"
     },
     {
       "source": "fandom",
@@ -23077,7 +23251,8 @@
       ],
       "collections": [
         "Spring Selection"
-      ]
+      ],
+      "composer": "Air Carrier"
     },
     {
       "source": "fandom",
@@ -23498,7 +23673,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection"
-      ]
+      ],
+      "composer": "M2U / Arranger : M2U & NICODE"
     },
     {
       "source": "fandom",
@@ -23534,7 +23710,8 @@
       ],
       "collections": [
         "Shattered Memories 2"
-      ]
+      ],
+      "composer": "Hundotte"
     },
     {
       "source": "fandom",
@@ -24148,7 +24325,8 @@
       ],
       "collections": [
         "Cranky Collection"
-      ]
+      ],
+      "composer": "VILA"
     },
     {
       "source": "fandom",
@@ -24184,7 +24362,8 @@
       ],
       "collections": [
         "Cytus Selection Vol. 1"
-      ]
+      ],
+      "composer": "KillerBlood"
     },
     {
       "source": "fandom",
@@ -24257,7 +24436,8 @@
       ],
       "collections": [
         "Spring Selection"
-      ]
+      ],
+      "composer": "3R2"
     },
     {
       "source": "fandom",
@@ -24296,7 +24476,8 @@
       ],
       "collection_aliases": [
         "Knight Rosabell collection"
-      ]
+      ],
+      "composer": "Hoskey"
     },
     {
       "source": "fandom",
@@ -24369,7 +24550,8 @@
       ],
       "collections": [
         "Emotional Addict Collection"
-      ]
+      ],
+      "composer": "Jun Kuroda"
     },
     {
       "source": "fandom",
@@ -24446,7 +24628,8 @@
       ],
       "collections": [
         "Knight Iris Collection"
-      ]
+      ],
+      "composer": "Eye RH"
     },
     {
       "source": "fandom",
@@ -24482,7 +24665,8 @@
       ],
       "collections": [
         "Knight Iris Collection"
-      ]
+      ],
+      "composer": "Eye AC"
     },
     {
       "source": "fandom",
@@ -24600,7 +24784,8 @@
       ],
       "collections": [
         "Knight Iris Collection"
-      ]
+      ],
+      "composer": "NICODE"
     },
     {
       "source": "fandom",
@@ -24636,7 +24821,8 @@
       ],
       "collections": [
         "Kobayashi Collection"
-      ]
+      ],
+      "composer": "Kobayashi Project"
     },
     {
       "source": "fandom",
@@ -24749,7 +24935,8 @@
       ],
       "collections": [
         "Sdorica Collection"
-      ]
+      ],
+      "composer": "Chamber Chu"
     },
     {
       "source": "fandom",
@@ -24825,7 +25012,8 @@
       ],
       "collections": [
         "Brian Crain Collection"
-      ]
+      ],
+      "composer": "Brian Crain"
     },
     {
       "source": "fandom",
@@ -25164,7 +25352,8 @@
       ],
       "collections": [
         "Aioi Collection Vol.2"
-      ]
+      ],
+      "composer": "aioi feat. Kamata Junko"
     },
     {
       "source": "fandom",
@@ -25645,7 +25834,8 @@
       ],
       "collections": [
         "Spring Selection"
-      ]
+      ],
+      "composer": "Sherwin"
     },
     {
       "source": "fandom",
@@ -25996,7 +26186,8 @@
       ],
       "collection_aliases": [
         "Knight Rosabell collection"
-      ]
+      ],
+      "composer": "NICODE"
     },
     {
       "source": "fandom",
@@ -26070,7 +26261,8 @@
       ],
       "collections": [
         "AD:PIANO Collection"
-      ]
+      ],
+      "composer": "tigerlily"
     },
     {
       "source": "fandom",
@@ -26106,7 +26298,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection"
-      ]
+      ],
+      "composer": "M2U"
     },
     {
       "source": "fandom",
@@ -26225,7 +26418,8 @@
       ],
       "collections": [
         "N.M.S.T. Collection"
-      ]
+      ],
+      "composer": "3R2"
     },
     {
       "source": "fandom",
@@ -26301,7 +26495,8 @@
       ],
       "collections": [
         "Spring Selection"
-      ]
+      ],
+      "composer": "Freeleaves"
     },
     {
       "source": "fandom",
@@ -26377,7 +26572,8 @@
       ],
       "collection_aliases": [
         "Mili collection"
-      ]
+      ],
+      "composer": "Mili"
     },
     {
       "source": "fandom",
@@ -26637,7 +26833,8 @@
       ],
       "collections": [
         "V.K collection"
-      ]
+      ],
+      "composer": "V.K"
     },
     {
       "source": "fandom",
@@ -26752,7 +26949,8 @@
       ],
       "collections": [
         "M2U x Nicode Collection Vol.2"
-      ]
+      ],
+      "composer": "M2U / Vocal: Dazbee"
     },
     {
       "source": "fandom",

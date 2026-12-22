@@ -9909,7 +9909,8 @@
       },
       "download_sha1": "a9682f511d7113ab37a131c51026b319a12ea415",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Suu"
     },
     {
       "id": "wikis:fandom:024f70979f7426fa",
@@ -10002,7 +10003,8 @@
       },
       "download_sha1": "e32f8205bf3c80af0a44ea22aa9a2505e3aed7b4",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eyemedia"
     },
     {
       "id": "wikis:fandom:02f34d8b91606920",
@@ -10196,7 +10198,8 @@
       },
       "download_sha1": "dd75f84c12e5b2acc7d6fbb816cd25d553bca8fc",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Hoskey"
     },
     {
       "id": "wikis:fandom:04682fe4deb3ea95",
@@ -10341,7 +10344,8 @@
       },
       "download_sha1": "50be3d87561dfb2250af29773fa856a09ae1cbfa",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Sakuzyo"
     },
     {
       "id": "wikis:fandom:05b83db78f91dce0",
@@ -10387,7 +10391,8 @@
       },
       "download_sha1": "482028ecda5f2155f355294b7ec7312d7f4017e9",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:062990c2be743de7",
@@ -10485,7 +10490,8 @@
           "value": "Deerstalker",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "NICODE"
     },
     {
       "id": "wikis:fandom:06e62400b6ac4b5a",
@@ -10705,7 +10711,8 @@
       },
       "download_sha1": "57e8757f964fadb78bbde1b605a6b175e1b2c9ab",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "NIKITA"
     },
     {
       "id": "wikis:fandom:07a098acfa802dd9",
@@ -10802,7 +10809,8 @@
       },
       "download_sha1": "580e84fad874a25ad4996a7eeb32d3b0d405e224",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:0813480151e3f1b9",
@@ -11068,7 +11076,8 @@
           "value": "The Daydreaming Girl",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "3R2"
     },
     {
       "id": "wikis:fandom:093befc130adecc7",
@@ -11163,7 +11172,8 @@
       },
       "download_sha1": "d222b296a43e9821868613f8445c5adf800161e1",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:0ba1a252e16942f6",
@@ -11332,7 +11342,8 @@
       },
       "download_sha1": "f3db340aad280c5038535180e476c3f486164632",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "tigerlily"
     },
     {
       "id": "wikis:fandom:0bb216971488a910",
@@ -11379,6 +11390,7 @@
       "download_sha1": "174eb4ac7774b300996e11ebc4162f4a0e44a051",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. KAMATA JUNKO",
       "collection_aliases": [
         "Aioi collection"
       ]
@@ -11917,7 +11929,8 @@
       },
       "download_sha1": "b994b84a095360826e2cfd8e50fe15cc49166e49",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "good-cool"
     },
     {
       "id": "wikis:fandom:10c1061db818ad60",
@@ -11963,7 +11976,8 @@
           "value": "Inperfects",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "Feryquitous"
     },
     {
       "id": "wikis:fandom:12382cf74a6fbc70",
@@ -12249,7 +12263,8 @@
       },
       "download_sha1": "073ac4b2c3c4cc7d7fd8d1849d3ad1c2f2e47ece",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "xi"
     },
     {
       "id": "wikis:fandom:1396745c14e7ee22",
@@ -12513,7 +12528,8 @@
       },
       "download_sha1": "96e90a0698540dacc527024b2ace2aa8e3bc084e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Sherwin"
     },
     {
       "id": "wikis:fandom:14059f136f9d7c7e",
@@ -12559,7 +12575,8 @@
       },
       "download_sha1": "92ac2840836c6bcc7f927a94afa11fd81d84ef38",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "N.M.S.T."
     },
     {
       "id": "wikis:fandom:14805c02b0032bb2",
@@ -12707,7 +12724,8 @@
       },
       "download_sha1": "7eb534090017cc74a05a218ea526481665047d22",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Killerblood"
     },
     {
       "id": "wikis:fandom:15bda925257d47f4",
@@ -12801,7 +12819,8 @@
       },
       "download_sha1": "dcb14dd6283bc88017c77c89278ca5fa9b7703d6",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Brian Crain"
     },
     {
       "id": "wikis:fandom:169a83ac71d973cb",
@@ -12847,7 +12866,8 @@
       },
       "download_sha1": "1d9e1daf6d12e4b2d1c3e401280582bc33eb7aa8",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "ESTi (Piano: Ayatsugu Otowa)"
     },
     {
       "id": "wikis:fandom:16f7e5a8f7e43d51",
@@ -13354,7 +13374,8 @@
       },
       "download_sha1": "f2bfcf515eddadd73d3f01a4c6d80f0b1256dcad",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eye RH"
     },
     {
       "id": "wikis:fandom:1a7bfa9fc56e9591",
@@ -13400,7 +13421,8 @@
       },
       "download_sha1": "cbb5626327dac405e6f3f14dd78ee28faba076be",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. Kamata Junko"
     },
     {
       "id": "wikis:fandom:1ab871a71afb5d64",
@@ -13446,7 +13468,8 @@
       },
       "download_sha1": "7a691bd98d33f6c32755818f107a62559db0eb6d",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Air Carrier"
     },
     {
       "id": "wikis:fandom:1ace323125387e5d",
@@ -13643,7 +13666,8 @@
       },
       "download_sha1": "5d32e154030e2b62f201990e90ea8df60d301abc",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Hamu Vo.F9"
     },
     {
       "id": "wikis:fandom:1e94ba55450bc137",
@@ -13830,7 +13854,8 @@
       },
       "download_sha1": "4a5483df7e662e35729d490e16ab35342b7eda64",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Rabpit"
     },
     {
       "id": "wikis:fandom:20bec63a94e64297",
@@ -13923,7 +13948,8 @@
       },
       "download_sha1": "b13784dd12de46de825646b75999082294266bf2",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Shurin x Sound-Box feat.nayuta"
     },
     {
       "id": "wikis:fandom:2246664ee732dfe0",
@@ -14070,6 +14096,7 @@
       "download_sha1": "a830c69ef7800cdad9fdb9c0371368950b48c1a9",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Mili",
       "collection_aliases": [
         "Mili collection"
       ]
@@ -14289,7 +14316,8 @@
       },
       "download_sha1": "15d2f1830e9f21a0fcafcc6b12532609281da6e4",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Sakuzyo"
     },
     {
       "id": "wikis:fandom:252ea1089c938cab",
@@ -14977,7 +15005,8 @@
       },
       "download_sha1": "b806b668a6687276ec74122931d7958bc2b4f31c",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Rabpit"
     },
     {
       "id": "wikis:fandom:28d6b81db19a6a0c",
@@ -15479,7 +15508,8 @@
       },
       "download_sha1": "2e0ed0a28cf936d7fb60f8eb128d3c0baa496f01",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Triodust ft.Joy Music"
     },
     {
       "id": "wikis:fandom:29e093fe9a5966e7",
@@ -15526,6 +15556,7 @@
       "download_sha1": "17733963a4182508ad5a2d952e10d26c96300612",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. KAMATA JUNKO",
       "collection_aliases": [
         "Aioi collection"
       ]
@@ -15574,7 +15605,8 @@
       },
       "download_sha1": "ac0224bc23bb715873697d4021ccb51b0c1feede",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:2aa12a99ac4d9dfc",
@@ -15767,7 +15799,8 @@
       },
       "download_sha1": "c7648fe9dafa8ce1c426f31e43d56493679a7b45",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Team Grimoire"
     },
     {
       "id": "wikis:fandom:2be8c27d94a5f1e5",
@@ -15865,7 +15898,8 @@
       },
       "download_sha1": "199807bc0eb4764155d115772606f5fba8755591",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Kobayashi Project"
     },
     {
       "id": "wikis:fandom:2c9e18a365d0c02a",
@@ -16005,7 +16039,8 @@
       },
       "download_sha1": "f449e4fe19c3ac371ab7b57f401db353866c218d",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U / Vocal: Dazbee"
     },
     {
       "id": "wikis:fandom:2ce9c2cec660389d",
@@ -16052,7 +16087,8 @@
       },
       "download_sha1": "4787184024ef8f9af5b07b5010d06adfbb913017",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:2d7529a34847bbc7",
@@ -16150,7 +16186,8 @@
       },
       "download_sha1": "c346ddb8c890da6780907de9348d061c63a77186",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yuta Murase"
     },
     {
       "id": "wikis:fandom:2dd74393d383b33c",
@@ -16419,7 +16456,8 @@
       },
       "download_sha1": "c3da68f2ccde5be41937bbf4a57d28ef76a56fb2",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. Mochizuki Yoshie"
     },
     {
       "id": "wikis:fandom:2fbe40de51e6a3b8",
@@ -16512,7 +16550,8 @@
       },
       "download_sha1": "ea79a08ee5747a911483d618285dd7cc232dbb94",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Kobayashi Project"
     },
     {
       "id": "wikis:fandom:3101d57efa9438ef",
@@ -16558,7 +16597,8 @@
       },
       "download_sha1": "35dfd3e0dfa2fba69abcd663e3140a0e40ab109a",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Capchii"
     },
     {
       "id": "wikis:fandom:312b2aba52fe7295",
@@ -16775,7 +16815,8 @@
       },
       "download_sha1": "1a205b37ace73f5efb29b1996fd6b01bb20a2b8a",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "himmel"
     },
     {
       "id": "wikis:fandom:31fe9fec67fb718a",
@@ -16821,7 +16862,8 @@
       },
       "download_sha1": "efa38bd8267d2861166745f3fd6daf55d21a52dc",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "VILA"
     },
     {
       "id": "wikis:fandom:321eb174784f5f29",
@@ -17187,7 +17229,8 @@
       },
       "download_sha1": "06606b607370b90aa336f3767611dab5c767c0fb",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "BEXTER X Mycin.T (Piano: Iris)"
     },
     {
       "id": "wikis:fandom:34127a5e4bd277f4",
@@ -17280,7 +17323,8 @@
       },
       "download_sha1": "1e91f8380e895c09f4b49bc71275733433115230",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "ani"
     },
     {
       "id": "wikis:fandom:349d0a103afc4827",
@@ -17420,7 +17464,8 @@
       },
       "download_sha1": "6d1037393432f84a51996701ac4c59abfe718505",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yuni Minami"
     },
     {
       "id": "wikis:fandom:35a13b3cb4ecacd7",
@@ -17466,7 +17511,8 @@
       },
       "download_sha1": "b4c7c7f8fe2ba5644601803ba2d1a675610fde15",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Tatsh"
     },
     {
       "id": "wikis:fandom:35f0ab1235012943",
@@ -17560,7 +17606,8 @@
       },
       "download_sha1": "ead62954e67554994db6443bb44041d073938b24",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Team Grimoire feat. Sennzai"
     },
     {
       "id": "wikis:fandom:36e0a6e8d145b610",
@@ -17606,7 +17653,8 @@
       },
       "download_sha1": "69da72b589d4b11cec1d908752d5e077a1ec9cba",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Sakuzyo"
     },
     {
       "id": "wikis:fandom:377ce25ddc8b6c60",
@@ -17701,6 +17749,7 @@
       "download_sha1": "4a984500fb94866679c45967b453b13e56ad28be",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili collection Vol. 2"
       ]
@@ -17749,7 +17798,8 @@
       },
       "download_sha1": "a95c4b11dec328d1f06a5707aa7f0d7eda5e29f4",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "3R2"
     },
     {
       "id": "wikis:fandom:3abb59a4bb725be8",
@@ -17795,7 +17845,8 @@
       },
       "download_sha1": "8a131258bead08d32968450f9b714751f389eb2c",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "BlackY"
     },
     {
       "id": "wikis:fandom:3b1ff0602f964dea",
@@ -17841,7 +17892,8 @@
       },
       "download_sha1": "c9ddad41dc740c0feec5e5efd5f8f30034bcdea4",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Sakuzyo"
     },
     {
       "id": "wikis:fandom:3b4e82ebc67f9116",
@@ -18078,7 +18130,8 @@
       },
       "download_sha1": "b1feefd4c73ba12624e8c00a780c13ef1531c820",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "xi"
     },
     {
       "id": "wikis:fandom:3e62bf8985004f57",
@@ -18268,7 +18321,8 @@
       },
       "download_sha1": "1a8ffb7bada1fa262b6ef3299174aaa3accd5df2",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Chamber Chu"
     },
     {
       "id": "wikis:fandom:3fdc23f58284f6cc",
@@ -18658,7 +18712,8 @@
       },
       "download_sha1": "dd018a0bff5ce6ce268e52b76455d7f925f74ef1",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ruibass"
     },
     {
       "id": "wikis:fandom:43f3a6074afd5ee2",
@@ -18752,7 +18807,8 @@
       },
       "download_sha1": "1efd854d31aad446362065ad1dc90668fb55126b",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "b"
     },
     {
       "id": "wikis:fandom:460c17b71d2767ea",
@@ -19305,7 +19361,8 @@
       },
       "download_sha1": "416039bc678f3ae6cf84ede527078f29ee0fa82f",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:48af376afc47bcdb",
@@ -19694,7 +19751,8 @@
       },
       "download_sha1": "8326e1471e17d38774dbb87c19cc57e157094f2c",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U / Arranger : M2U & NICODE"
     },
     {
       "id": "wikis:fandom:49a42cf1e1f04bd9",
@@ -19839,6 +19897,7 @@
           "source": "mediawiki-metadata"
         }
       },
+      "composer": "xi",
       "delivery_note": "Retrieved through the public full-size CDN PNG fallback (format=png); SHA-1 and size match the wiki original upload. Downloaded bytes preserved unchanged."
     },
     {
@@ -20063,6 +20122,7 @@
       "download_sha1": "78c110cb7d0fd38c3b7276f216e2ef639827643f",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili Collection Vol.3"
       ]
@@ -20379,7 +20439,8 @@
       },
       "download_sha1": "ccde46323d13c52db8a2dfe7cc124c9ccfafb90a",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Jun Kuroda"
     },
     {
       "id": "wikis:fandom:5059be5a4db5cf76",
@@ -20823,7 +20884,8 @@
       },
       "download_sha1": "07cff69f60cb045a0d19534fd355e99a347f6e76",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yamajet"
     },
     {
       "id": "wikis:fandom:53521300c4c4d7d6",
@@ -20869,7 +20931,8 @@
       },
       "download_sha1": "04e207df3c885d19ac02e4fb8067bd05f76f9418",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Feryquitous"
     },
     {
       "id": "wikis:fandom:53990417e60407f6",
@@ -20915,7 +20978,8 @@
       },
       "download_sha1": "7cf0dc6daef847244a6fc77ea190e1485b7c5b6e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "N.M.S.T."
     },
     {
       "id": "wikis:fandom:55399d7ad6924c0b",
@@ -20961,7 +21025,8 @@
       },
       "download_sha1": "69b5e7a38cb93606939016912c70059cde921549",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "sakuzyo"
     },
     {
       "id": "wikis:fandom:555f5c9dd336c6e8",
@@ -21055,7 +21120,8 @@
       },
       "download_sha1": "2f8573b3726a788f431d3687270fa63d5ab5a254",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Nauts (Piano: Ayatsugu Otowa)"
     },
     {
       "id": "wikis:fandom:556c2172d8d8a572",
@@ -21101,7 +21167,8 @@
           "value": "Funky Quest",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "3R2"
     },
     {
       "id": "wikis:fandom:55dcdf3c0704e70e",
@@ -21248,7 +21315,8 @@
       },
       "download_sha1": "c40840fce627dc9021c6f3311d3cd3049f9960a8",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "3R2"
     },
     {
       "id": "wikis:fandom:5793cbdd38501b9b",
@@ -21294,7 +21362,8 @@
       },
       "download_sha1": "c442b766be5ed48ca8ba09ffae23bbf32ae85634",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Quadxross"
     },
     {
       "id": "wikis:fandom:57b26b8ab9752a9a",
@@ -21340,7 +21409,8 @@
       },
       "download_sha1": "93fa8da861a6ec4016a0322eb53164bd136478cf",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. Kamata Junko"
     },
     {
       "id": "wikis:fandom:57cd436d0de1312a",
@@ -21577,6 +21647,7 @@
       "download_sha1": "73beebff60c4fce779e9f91f2342f7712cdb4b47",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili collection Vol. 2"
       ]
@@ -21627,6 +21698,7 @@
       "download_sha1": "9b459ddde87c53f229c6405e92b73472b79d7a4d",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Mili",
       "collection_aliases": [
         "Mili collection"
       ]
@@ -21824,7 +21896,8 @@
       },
       "download_sha1": "f6f609d77e87c360e21f5965af3206f08c1ffec7",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "farhan"
     },
     {
       "id": "wikis:fandom:5d226cbde7bf4953",
@@ -21871,6 +21944,7 @@
       "download_sha1": "82c9db1e2172a09d47d7066a803aa4b0f6510264",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. KAMATA JUNKO",
       "collection_aliases": [
         "Aioi collection"
       ]
@@ -21919,7 +21993,8 @@
       },
       "download_sha1": "a44af76ab97e2502cea7e34e3073a47ed089e9e7",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Chroma"
     },
     {
       "id": "wikis:fandom:5f3f3006477beeae",
@@ -21965,7 +22040,8 @@
       },
       "download_sha1": "78e9d77919ed78cc11165aeccfb40f30abef2d70",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Feryquitous"
     },
     {
       "id": "wikis:fandom:5f8f85efe2cad94c",
@@ -22204,7 +22280,8 @@
       },
       "download_sha1": "a1a880336dac4be41a18010a6494e2a75c0a1b88",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Powerless"
     },
     {
       "id": "wikis:fandom:61330e7ca1199e21",
@@ -22589,7 +22666,8 @@
       },
       "download_sha1": "ada1722fa88acd5df9ae7fcb569e690130462995",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Brian Crain"
     },
     {
       "id": "wikis:fandom:64de61c325665065",
@@ -22637,6 +22715,7 @@
       "download_sha1": "ca1f77a5b18fbb9b2d74bd062efb088dea15559c",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili collection Vol. 2"
       ]
@@ -22856,6 +22935,7 @@
       "download_sha1": "a93476dec4da278803f4fa742a59fb01e98bc351",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "NICODE",
       "collection_aliases": [
         "Knight Rosabell collection"
       ]
@@ -23106,7 +23186,8 @@
       },
       "download_sha1": "6a0ee040258ca144ddb7ca41e8b78e7e81bd2d07",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "V.K"
     },
     {
       "id": "wikis:fandom:682873bc6d401f2f",
@@ -23275,7 +23356,8 @@
       },
       "download_sha1": "80838d4fa9907630ae17242fe03eddb7095e6dc7",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "XEN"
     },
     {
       "id": "wikis:fandom:69dd34b2af90c43b",
@@ -23369,6 +23451,7 @@
           "source": "mediawiki-metadata"
         }
       },
+      "composer": "Freeleaves",
       "delivery_note": "Retrieved through the public full-size CDN PNG fallback (format=png); SHA-1 and size match the wiki original upload. Downloaded bytes preserved unchanged."
     },
     {
@@ -23557,7 +23640,8 @@
           "value": "Fighting Spirit",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "Chamber Chu"
     },
     {
       "id": "wikis:fandom:6c498457b7e91a92",
@@ -23651,7 +23735,8 @@
       },
       "download_sha1": "9747021549595e685e041da623ec4213710a7c1e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:6ced829ff671c2c7",
@@ -23697,7 +23782,8 @@
       },
       "download_sha1": "25c51f3d08620374c0dcb2bf3eb9ad3386de4de1",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Cranky"
     },
     {
       "id": "wikis:fandom:6d8641670a7fb7cf",
@@ -23743,7 +23829,8 @@
       },
       "download_sha1": "c5dbe87a62a65df8eb60d822706ddd07160de287",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "void"
     },
     {
       "id": "wikis:fandom:6d96cf4e5537f9da",
@@ -24227,7 +24314,8 @@
       },
       "download_sha1": "9075e603309700cc0550e7660d9a2e1772004f5e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "V.K"
     },
     {
       "id": "wikis:fandom:70aef84d2ffbb848",
@@ -24273,7 +24361,8 @@
       },
       "download_sha1": "4d9fcb194d5c100a007a6fce78b01699389e24f3",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:70cab30e2c317d74",
@@ -24320,6 +24409,7 @@
       "download_sha1": "7ccf73b99ddad46bc15ae93da42dce5c13996f0b",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Ice",
       "collection_aliases": [
         "Samsara collection"
       ]
@@ -24415,7 +24505,8 @@
       },
       "download_sha1": "619f66a32d7200300187a9962e3db719fddb0dc1",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Tsukasa"
     },
     {
       "id": "wikis:fandom:71cd1bf578959fae",
@@ -24461,7 +24552,8 @@
       },
       "download_sha1": "a5f1dd2c29727d031d8b16433304cec610f2c83f",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Brian Crain"
     },
     {
       "id": "wikis:fandom:7222f0654a153dc8",
@@ -24653,7 +24745,8 @@
       },
       "download_sha1": "d5e2180f93728fd52a3b00c9742fb7a19653058d",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Shi Kuang Lee & Pico & A-Tz"
     },
     {
       "id": "wikis:fandom:7570facee31fd998",
@@ -25337,6 +25430,7 @@
       "download_sha1": "6dec4cf45f66f34ee43651b52ff1f5a0a3f1ce31",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Hoskey",
       "collection_aliases": [
         "Knight Rosabell collection"
       ]
@@ -25479,7 +25573,8 @@
       },
       "download_sha1": "99033a876a52a7fc12b288e7fd59332b4287b744",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Tatsh"
     },
     {
       "id": "wikis:fandom:7ae715c07c2bbdac",
@@ -25526,6 +25621,7 @@
       "download_sha1": "7bd7427a71b0f2ee53aaaa4f800364015dfd6b57",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Mili",
       "collection_aliases": [
         "Mili collection"
       ]
@@ -25574,7 +25670,8 @@
           "value": "Are You Ready",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "Yamajet"
     },
     {
       "id": "wikis:fandom:7b23e0e6d88638ef",
@@ -25620,7 +25717,8 @@
       },
       "download_sha1": "d82e7a716349e0f14132b3541855c00b11be4860",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:7b2916ad4e6c339a",
@@ -25666,7 +25764,8 @@
           "value": "Rise Up",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "Tatsh"
     },
     {
       "id": "wikis:fandom:7ba9de58c8327b36",
@@ -26060,7 +26159,8 @@
       },
       "download_sha1": "8a1f3a8708225256f7fe3c198dc4735558be20dc",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eye XY feat. Yoneko"
     },
     {
       "id": "wikis:fandom:7eb22fe2f25afdf2",
@@ -26508,6 +26608,7 @@
       "download_sha1": "aefd28189c3d2eaab9716e44766d13df9fcceb12",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili Collection Vol.3"
       ]
@@ -26556,7 +26657,8 @@
       },
       "download_sha1": "d1543820196c680d52cebcf0e83593b570085421",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "xi"
     },
     {
       "id": "wikis:fandom:816f73da33314f98",
@@ -26996,6 +27098,7 @@
       "download_sha1": "7a7a5a41d6fd36d9ec5df340f65a57ed69818833",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "xi vs Ice",
       "collection_aliases": [
         "Ice collection"
       ]
@@ -27341,7 +27444,8 @@
       },
       "download_sha1": "937dcd1a98676a59b82e3075f8983c973300dfba",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "VILA"
     },
     {
       "id": "wikis:fandom:85036c69336a435f",
@@ -27439,7 +27543,8 @@
       },
       "download_sha1": "58b54bee3d7de1df91637a8daa2e6392dd9a1b31",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Rabpit"
     },
     {
       "id": "wikis:fandom:85a886337c5a4fb3",
@@ -27532,7 +27637,8 @@
       },
       "download_sha1": "9b52208a73530db9af9a7ee7ad9c6f69bb5d82a0",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "N.M.S.T."
     },
     {
       "id": "wikis:fandom:85f7217a85505229",
@@ -27753,7 +27859,8 @@
       },
       "download_sha1": "35f815caeb4003862d7e61f10e45021e3816f675",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:8707e786fefa8f3c",
@@ -27799,7 +27906,8 @@
       },
       "download_sha1": "d0b96d51bf62b9deb201e6cc21b05846bf6cfef2",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Chamber Chu"
     },
     {
       "id": "wikis:fandom:876657c190d8152e",
@@ -28343,7 +28451,8 @@
       },
       "download_sha1": "0791d8f524ef20d33ab2e8968cd7333003361274",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yamajet feat. TEA & Godspeed"
     },
     {
       "id": "wikis:fandom:895128a921365c5b",
@@ -28537,7 +28646,8 @@
       },
       "download_sha1": "1caa1f02f1d3fdd60ee2efa8e1c5c652169d939d",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Team Grimoire"
     },
     {
       "id": "wikis:fandom:8aa238eb3c59e804",
@@ -28583,7 +28693,8 @@
       },
       "download_sha1": "411b511d40fc0ffdc22fdfbd8b6ae3bd3e1ae6c7",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "N.M.S.T."
     },
     {
       "id": "wikis:fandom:8ac6e49620a81d6a",
@@ -28630,7 +28741,8 @@
       },
       "download_sha1": "53154ad2def5152647fe5d89d89f6d1b8efebff6",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:8b2d7a817605682a",
@@ -28677,6 +28789,7 @@
       "download_sha1": "2f7c2cdd6bd33ff3ab891628b3452d0f59729bdd",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili Collection Vol.3"
       ]
@@ -28725,7 +28838,8 @@
       },
       "download_sha1": "154a4f40105bc37aef50c66eb4abbdae98250084",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Chamber Chu"
     },
     {
       "id": "wikis:fandom:8caf217505e03a2f",
@@ -28772,7 +28886,8 @@
           "value": "For Sis",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:8d07074619ba7d6d",
@@ -28818,7 +28933,8 @@
       },
       "download_sha1": "bf3e7642ea53bcea92790de21509a53b74727e65",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U / Vocal: Soraru"
     },
     {
       "id": "wikis:fandom:8d0ac5a3aa1b1d51",
@@ -28987,7 +29103,8 @@
       },
       "download_sha1": "4898737b6dd44c6d149a09e3850d38a2e72fcc4a",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Team Grimoire"
     },
     {
       "id": "wikis:fandom:8da9c8c1afac06dd",
@@ -29081,6 +29198,7 @@
       "download_sha1": "a1350ff2868d03a534ea5c575008c4031ae5c56c",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Mili",
       "collection_aliases": [
         "Mili collection"
       ]
@@ -29181,7 +29299,8 @@
       },
       "download_sha1": "9e4928afa3eae18f3830939849acfa0ae53b05f2",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Sakuzyo"
     },
     {
       "id": "wikis:fandom:90761e13b053c6e8",
@@ -29228,6 +29347,7 @@
       "download_sha1": "11e505d3cbbd0cbfa17714ca4e9bb05b2bc0cc7b",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. KAMATA JUNKO",
       "collection_aliases": [
         "Aioi collection"
       ]
@@ -29476,7 +29596,8 @@
       },
       "download_sha1": "d7b212d6e48d60ae04cba7ae6e31f343a5bf326e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "N.M.S.T."
     },
     {
       "id": "wikis:fandom:9471301569b53689",
@@ -29626,7 +29747,8 @@
       },
       "download_sha1": "392c246695c43481a3d1bb6d65033f3584b39099",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:954708802a39c667",
@@ -29673,7 +29795,8 @@
       },
       "download_sha1": "f145154b7f456de19311fcbe8fabbb647ae9aeed",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Brian Crain"
     },
     {
       "id": "wikis:fandom:956b65263d86c1c8",
@@ -29720,6 +29843,7 @@
           "source": "mediawiki-metadata"
         }
       },
+      "composer": "Ayatsugu Otowa",
       "collection_aliases": [
         "RAC collection -1"
       ]
@@ -29770,6 +29894,7 @@
       "download_sha1": "71959e5d50be18d6347fb580f29f60fac560942c",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili collection Vol. 2"
       ]
@@ -29818,7 +29943,8 @@
       },
       "download_sha1": "02b91547950f96e2be19577c76acfaa7bde81e95",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. Kamata Junko"
     },
     {
       "id": "wikis:fandom:970a88d84ee43a7e",
@@ -29864,7 +29990,8 @@
       },
       "download_sha1": "26f346a532e8c845ef5e103714142a84ea03087f",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Rabpit"
     },
     {
       "id": "wikis:fandom:97142e71df1724de",
@@ -30131,7 +30258,8 @@
       },
       "download_sha1": "c1865182d0ca673737f214aebc6dc2693a70fb24",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Tatsh"
     },
     {
       "id": "wikis:fandom:991f48faa5f4b3af",
@@ -30276,7 +30404,8 @@
       },
       "download_sha1": "44a13408fb2ae1dd3022f500d7845433f624ba61",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Alice Schach and the Magic Orchestra"
     },
     {
       "id": "wikis:fandom:9a5c9384818ce2ae",
@@ -30323,7 +30452,8 @@
       },
       "download_sha1": "13cb216d3863739a931b3c84ba65e6272ce71dcb",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U"
     },
     {
       "id": "wikis:fandom:9aaa5e902f9bed28",
@@ -30735,7 +30865,8 @@
       },
       "download_sha1": "9303bc1999cbb66a0b5740b324c2c802a883fbff",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "jioyi attacked by mirror"
     },
     {
       "id": "wikis:fandom:9d657a7beb07714d",
@@ -30832,7 +30963,8 @@
       },
       "download_sha1": "a14da212d7818cacf7d975d3c88a3011ff63a51f",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U"
     },
     {
       "id": "wikis:fandom:9d8f648ac1bb4d9c",
@@ -30880,7 +31012,8 @@
       },
       "download_sha1": "b7855cc530999372fe268685f839da46cccda1dc",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:9dc55667cd7fdcc2",
@@ -31020,7 +31153,8 @@
       },
       "download_sha1": "efb35e75ff3948bb4100e95f0ba050fb7edbab41",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Juggernaut."
     },
     {
       "id": "wikis:fandom:9eb27d23921f3320",
@@ -31068,7 +31202,8 @@
       },
       "download_sha1": "0a56ad6456c446b84492b8045df02c8e6120afb6",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:9f0368b2887129b9",
@@ -31114,7 +31249,8 @@
       },
       "download_sha1": "cf2d84918f46d594af8d0cd377875382cf4dda22",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "cosMo@bousou-P"
     },
     {
       "id": "wikis:fandom:9f338cf5659aa04b",
@@ -31211,7 +31347,8 @@
       },
       "download_sha1": "996db06c4008c6d5d024610c60ab06e053f26575",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:a15d5998030f57e8",
@@ -31898,7 +32035,8 @@
           "value": "Eltina",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "Feryquitous"
     },
     {
       "id": "wikis:fandom:a82005434fc5d917",
@@ -32507,7 +32645,8 @@
       },
       "download_sha1": "1f762995e46d35a80aef58e4142a83f3e9468079",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Jerico"
     },
     {
       "id": "wikis:fandom:ab831c27bad2fc3e",
@@ -32553,7 +32692,8 @@
       },
       "download_sha1": "223437ffc90851ea8a368678051d9c31a59402dd",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "BlackY"
     },
     {
       "id": "wikis:fandom:ac239ff0ae5f0322",
@@ -32599,7 +32739,8 @@
       },
       "download_sha1": "0b190fd510fa997d345e2c6d7f4ee7d4da891b83",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U / Arranger : M2U & NICODE"
     },
     {
       "id": "wikis:fandom:ac3490cac2af7335",
@@ -32820,7 +32961,8 @@
       },
       "download_sha1": "c8126ee2ef02d6d78dd6459854f8649c587d011b",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:ad32e7110f2a1be0",
@@ -32866,7 +33008,8 @@
       },
       "download_sha1": "f46ef3b3dd48a3ce7f2a3c29df71ffb44ea59782",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Team Grimoire"
     },
     {
       "id": "wikis:fandom:ad7b7a822ad6ec14",
@@ -32959,7 +33102,8 @@
       },
       "download_sha1": "f9851af0f1a9320476457815b1e188df780dd1d5",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Kobayashi Project"
     },
     {
       "id": "wikis:fandom:ae4eb4233f12614a",
@@ -33052,7 +33196,8 @@
       },
       "download_sha1": "d4f804de9787395ebe8880c3a7cdeb91f152ca1e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U"
     },
     {
       "id": "wikis:fandom:af28032a0d4aa809",
@@ -33098,7 +33243,8 @@
       },
       "download_sha1": "387a3e5f85e3ad5d97772f254d6943725db576cf",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "ReX (Piano: Ayatsugu Otowa)"
     },
     {
       "id": "wikis:fandom:af38ec26d7090d8c",
@@ -33666,6 +33812,7 @@
       "download_sha1": "6f12025173fe998e5d7287957b6f911f84d03f39",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "aioi feat. KAMATA JUNKO",
       "collection_aliases": [
         "Aioi collection"
       ]
@@ -33761,7 +33908,8 @@
       },
       "download_sha1": "9855ee515f4ca3c4d0c971c7bf2f68424465a1a7",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:b4cfa3de78a49701",
@@ -33807,7 +33955,8 @@
           "value": "Platonic Electro",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "aioi feat. Kamata Junko"
     },
     {
       "id": "wikis:fandom:b4deb4dc91a8039e",
@@ -34241,7 +34390,8 @@
       },
       "download_sha1": "b772601e4adab40f1a792de59b0fcd18c5152d21",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Alice Schach and the Magic Orchestra"
     },
     {
       "id": "wikis:fandom:b73e18867bd9ada3",
@@ -34430,7 +34580,8 @@
       },
       "download_sha1": "8fe2ff90d5f883755b3814dc2475e8e1f8767640",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:b92ae6e0fb7ccb2f",
@@ -34743,7 +34894,8 @@
       },
       "download_sha1": "67075bd452a7be3cad12f304eff55c3759fb6374",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yamajet"
     },
     {
       "id": "wikis:fandom:bbd3869dcd3ed35e",
@@ -34912,7 +35064,8 @@
       },
       "download_sha1": "c0599870c80edea05b5966f137be2b338ce843e2",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Kobayashi Project feat. Ayano"
     },
     {
       "id": "wikis:fandom:bc0d8a7aeaa835e4",
@@ -34958,7 +35111,8 @@
       },
       "download_sha1": "bc31b0e71eb69d012fc4e8eec097c9bd695110c0",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "xi"
     },
     {
       "id": "wikis:fandom:bca4504e0fa2cf72",
@@ -35051,7 +35205,8 @@
       },
       "download_sha1": "74d7ae04cbeab38129d32ca5f2e72aad4fd8cb0f",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U"
     },
     {
       "id": "wikis:fandom:bde4221385fb7def",
@@ -35733,6 +35888,7 @@
       "download_sha1": "009d0675e4ebe476e00dbe27aa6fe31876df32ab",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Eye DT feat. Searlait",
       "collection_aliases": [
         "Knight Rosabell collection"
       ]
@@ -35879,7 +36035,8 @@
       },
       "download_sha1": "36d1cd31e365f075ca0f2f57a6a96d3da52d0221",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:c27d8b3f4c28efae",
@@ -35977,7 +36134,8 @@
       },
       "download_sha1": "f0c2a90ebdbb80af2937c94cc6c7078fe36167c1",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Feryquitous"
     },
     {
       "id": "wikis:fandom:c4429acb0222e25d",
@@ -36070,7 +36228,8 @@
       },
       "download_sha1": "5b5999cb4709a6d023a30f4cd587a54e364dd93a",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "V.K"
     },
     {
       "id": "wikis:fandom:c5ce84cc64b08ee1",
@@ -36460,7 +36619,8 @@
       },
       "download_sha1": "c3776ff07ded1f848c797fbee28a93d9cc55895e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "VILA"
     },
     {
       "id": "wikis:fandom:c852dfc26f667551",
@@ -36666,6 +36826,7 @@
       "download_sha1": "9bdc61f1a5b0ed5906a05e993a44eb9853d5f188",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Mai Aoyagi",
       "collection_aliases": [
         "Knight Rosabell collection"
       ]
@@ -36714,7 +36875,8 @@
       },
       "download_sha1": "27fd055a8cf62ed2ad7c4c2088ed4276a64805b6",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yamajet"
     },
     {
       "id": "wikis:fandom:c9ee4bd060b0a107",
@@ -36760,7 +36922,8 @@
       },
       "download_sha1": "ffddb107150a9fa41affc6557b920532e049d84a",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Masanori Akita"
     },
     {
       "id": "wikis:fandom:c9f03a010eae24d8",
@@ -36900,7 +37063,8 @@
       },
       "download_sha1": "f1b35dbc18d1e9bcce12ab563f33d424d3604604",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:cbe9222a2d6bf9da",
@@ -36946,7 +37110,8 @@
           "value": "Beyond that Notes",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "Feryquitous"
     },
     {
       "id": "wikis:fandom:cbfb58565ae4b26c",
@@ -36992,7 +37157,8 @@
       },
       "download_sha1": "15c3384f64e4cbc4e9c0e8aad596533a87bb4d7c",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yooh"
     },
     {
       "id": "wikis:fandom:cc2b495277a35b0e",
@@ -37038,7 +37204,8 @@
       },
       "download_sha1": "ce8456bf2d8a9a6d4da8a0da8b2df4003a64d787",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yamajet feat. Amane (COOL&CREATE) & Godspeed"
     },
     {
       "id": "wikis:fandom:cc62febdf485f5e1",
@@ -37085,6 +37252,7 @@
       "download_sha1": "80d0b3344ee70df21fb12aa0bd6b5405e2075799",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "NICODE & M2U",
       "collection_aliases": [
         "Knight Rosabell collection"
       ]
@@ -37181,7 +37349,8 @@
       },
       "download_sha1": "7dd6bb63a354e06f20b38ee8556296a5381f828c",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Hundotte"
     },
     {
       "id": "wikis:fandom:cd5e7c2886a01fd2",
@@ -37227,7 +37396,8 @@
       },
       "download_sha1": "400af0dbe90bccd61ad3479191c13a2a73078943",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U (Piano: Iris)"
     },
     {
       "id": "wikis:fandom:cd7c10954e3a8712",
@@ -37323,7 +37493,8 @@
       },
       "download_sha1": "5633e084eb44c34e02f52cd1bba846fde3d2320e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "NICODE"
     },
     {
       "id": "wikis:fandom:cecf4222f7d065b4",
@@ -37417,6 +37588,7 @@
       "download_sha1": "9136707ddcceaef2c142fd3b36a72144cab33f7a",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Ice",
       "collection_aliases": [
         "Ice collection"
       ]
@@ -37516,7 +37688,8 @@
       },
       "download_sha1": "e9e728b22b496093f77b73e71968145469b6a612",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Brian Crain"
     },
     {
       "id": "wikis:fandom:cff513ad6f35c805",
@@ -37859,7 +38032,8 @@
       },
       "download_sha1": "3e07beb11faca6d2a6c9598145e0bdc7da8fdf0f",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Rabpit"
     },
     {
       "id": "wikis:fandom:d3bd6cadeb6b065b",
@@ -38373,7 +38547,8 @@
       },
       "download_sha1": "097734b1629ce52f4d1d6f55fcda7cdc77707a46",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yamajet"
     },
     {
       "id": "wikis:fandom:d7dfd5c8a0f07503",
@@ -38570,7 +38745,8 @@
       },
       "download_sha1": "d197669f2ea41b0f4c89e577a934268719d475ed",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eye AC"
     },
     {
       "id": "wikis:fandom:d9a8fee445e96e43",
@@ -38790,7 +38966,8 @@
       },
       "download_sha1": "30229890a1db26c9e50ccea19df855eee7495120",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "M2U / Arranger : M2U & NICODE"
     },
     {
       "id": "wikis:fandom:dbdee15d1f12e536",
@@ -38836,7 +39013,8 @@
       },
       "download_sha1": "b89b0dfd7406ff47d0bbf5ff1fdc78288176a0a5",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "KillerBlood"
     },
     {
       "id": "wikis:fandom:dbe0f4891ca64260",
@@ -39104,7 +39282,8 @@
       },
       "download_sha1": "ef92558a5c7c88a4b439d74b42b05fa36f992d52",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "3R2"
     },
     {
       "id": "wikis:fandom:dd23a2acd99df7c3",
@@ -39325,7 +39504,8 @@
           "value": "Luplost",
           "source": "mediawiki-metadata"
         }
-      }
+      },
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:de13b8d60e65d820",
@@ -39541,7 +39721,8 @@
       },
       "download_sha1": "7c824cc7d6d433b0d6b813e3921e8b1087c066a1",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Cranky"
     },
     {
       "id": "wikis:fandom:e013486358b6cfad",
@@ -39835,7 +40016,8 @@
       },
       "download_sha1": "07034ca07ba30163d378461ca769e1db7ccc8627",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "siromaru + cranky"
     },
     {
       "id": "wikis:fandom:e3827e196ae392a3",
@@ -39882,7 +40064,8 @@
       },
       "download_sha1": "16a00f1e3f30a67ff4f69a974a7f89787469935d",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "NICODE / Vocal: Narae"
     },
     {
       "id": "wikis:fandom:e3e35f91c052d39d",
@@ -39928,7 +40111,8 @@
       },
       "download_sha1": "cd9104bc9d1525b2cc88eb76f21b79804a5d0d73",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "V.K"
     },
     {
       "id": "wikis:fandom:e40c76af0ae902b0",
@@ -39974,7 +40158,8 @@
       },
       "download_sha1": "de6cb1b6fb8da67f7e238b5ff5d3a628f38dcf9d",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "b"
     },
     {
       "id": "wikis:fandom:e6c546b3824fd53f",
@@ -40197,7 +40382,8 @@
       },
       "download_sha1": "0bb29c871b3f55e0e3f5447623b06085ef713153",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Chamber Chu"
     },
     {
       "id": "wikis:fandom:e7b2bb7b655a5181",
@@ -40243,7 +40429,8 @@
       },
       "download_sha1": "7d83649dfc7a64572ce2f758c609beecd6814e1e",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Kobayashi Project feat. Ayano"
     },
     {
       "id": "wikis:fandom:e7c6f2fd67c65f75",
@@ -40461,6 +40648,7 @@
       "download_sha1": "960a982ff69abffe4eda67fbe7eead7b1c149dca",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili collection Vol. 2"
       ]
@@ -41076,6 +41264,7 @@
       "download_sha1": "3f4bb6a739734567170a5d0d1dab041e1b534d02",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Rayark Sound Team \"Ice\"",
       "collection_aliases": [
         "Ice collection"
       ]
@@ -41124,7 +41313,8 @@
       },
       "download_sha1": "d3e85aecb7e332032fa2c144bb73a49be142ac0b",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Rabpit"
     },
     {
       "id": "wikis:fandom:eec8f51370936382",
@@ -41170,7 +41360,8 @@
       },
       "download_sha1": "266bd7ee6a1091f38b06265d70d65b015866df69",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Feryquitous feat. F9"
     },
     {
       "id": "wikis:fandom:ef1516e699cc6dfd",
@@ -41318,7 +41509,8 @@
       },
       "download_sha1": "3b8df364dfe4f172a6c46ed5b20686ce92014d3d",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Eshen"
     },
     {
       "id": "wikis:fandom:f148e935d42ea6bd",
@@ -41366,6 +41558,7 @@
       "download_sha1": "079631d68706f320eb3c48f15eeea1afb742dee2",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "Ice vs. Morimori Atsushi",
       "collection_aliases": [
         "Ice collection"
       ]
@@ -41515,7 +41708,8 @@
       },
       "download_sha1": "7148157cee08239537493a6faaaa4f67dc35d448",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Tatsh"
     },
     {
       "id": "wikis:fandom:f57d444c2829759c",
@@ -41562,6 +41756,7 @@
       "download_sha1": "68743026c7911e142466c28cfa66eda1d8cfc2eb",
       "wiki_original_size_matches": true,
       "wiki_original_sha1_matches": true,
+      "composer": "MILI",
       "collection_aliases": [
         "Mili Collection Vol.3"
       ]
@@ -41716,7 +41911,8 @@
       },
       "download_sha1": "7082c80d2dfe89fbdc3dc592bf252dbc3859ff3b",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "V.K"
     },
     {
       "id": "wikis:fandom:f781f4e353a6ebc4",
@@ -41813,7 +42009,8 @@
       },
       "download_sha1": "3ec88a7b2fcfad332e7eac9b98952148fbae16df",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Ice"
     },
     {
       "id": "wikis:fandom:fa571a87c627881c",
@@ -41907,7 +42104,8 @@
       },
       "download_sha1": "c9224af662cceaa53700bc126e33981db2ab991d",
       "wiki_original_size_matches": true,
-      "wiki_original_sha1_matches": true
+      "wiki_original_sha1_matches": true,
+      "composer": "Yu-dachi"
     },
     {
       "id": "wikis:fandom:fd41b6ae89ebdccd",
