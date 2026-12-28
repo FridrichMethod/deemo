@@ -1,6 +1,259 @@
 {
   "schema_version": 1,
-  "fetched_at": "2026-10-08T11:40:06.359430Z",
+  "fetched_at": "2026-12-28T11:03:53.887802Z",
+  "stats": {
+    "fandom": {
+      "song_pages": 478,
+      "collection_pages": 88,
+      "excluded": []
+    },
+    "bwiki": {
+      "song_pages": 182,
+      "allimages_count": 480,
+      "excluded_large_images": [
+        {
+          "title": "文件:Deemo-room-map.png",
+          "width": 650,
+          "height": 1218,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Deemo -Last Dream-.jpg",
+          "width": 1000,
+          "height": 562,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Deemo ac.png",
+          "width": 1200,
+          "height": 675,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Deemo fc.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Difficulty menu.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Dream-transparent.png",
+          "width": 798,
+          "height": 1178,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Easy.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Extra.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Hard.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Hundotte-头像.jpg",
+          "width": 1000,
+          "height": 1000,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:In a Cradle-头像.jpg",
+          "width": 600,
+          "height": 600,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:In a cradle-头像.jpg",
+          "width": 600,
+          "height": 600,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Menu characters background.png",
+          "width": 750,
+          "height": 750,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Menu create background.png",
+          "width": 660,
+          "height": 660,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Menu explore background.png",
+          "width": 800,
+          "height": 800,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Menu game play background.png",
+          "width": 800,
+          "height": 800,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Menu songs background.png",
+          "width": 500,
+          "height": 500,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Menu story background.png",
+          "width": 700,
+          "height": 700,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Normal.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Scoring menu.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Screen menu.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Setting menu.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Undo transparent.png",
+          "width": 930,
+          "height": 932,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:Upper stairs.png",
+          "width": 1000,
+          "height": 1000,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:V37cigarette.png",
+          "width": 1024,
+          "height": 1024,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:封面图.jpg",
+          "width": 1920,
+          "height": 1080,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:封面图1.jpg",
+          "width": 2205,
+          "height": 1242,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:封面图2.jpg",
+          "width": 2204,
+          "height": 1242,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:封面图3.png",
+          "width": 2204,
+          "height": 1242,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:封面图4.png",
+          "width": 2204,
+          "height": 1242,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:封面图5.png",
+          "width": 2204,
+          "height": 1242,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:封面图6.png",
+          "width": 2204,
+          "height": 1242,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:歌曲选择界面.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:游戏界面.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:照片24.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:照片25.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:照片26.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:照片27.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:背景（？）.jpg",
+          "width": 1900,
+          "height": 1000,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        },
+        {
+          "title": "文件:调整菜单.png",
+          "width": 3040,
+          "height": 1440,
+          "reason": "No exact song/collection title mapping; not automatically identified as song artwork"
+        }
+      ]
+    }
+  },
   "candidates": [
     {
       "source": "fandom",
@@ -5198,6 +5451,210 @@
         "Epilogue"
       ],
       "composer": "Chamber Chu"
+    },
+    {
+      "source": "fandom",
+      "file_title": "File:Deemo Reborn Golden Sheets Collection.png",
+      "info": {
+        "timestamp": "2020-09-09T10:22:04Z",
+        "size": 266991,
+        "width": 450,
+        "height": 396,
+        "url": "https://static.wikia.nocookie.net/deemo/images/3/39/Deemo_Reborn_Golden_Sheets_Collection.png/revision/latest?cb=20200909102204",
+        "descriptionurl": "https://deemo.fandom.com/wiki/File:Deemo_Reborn_Golden_Sheets_Collection.png",
+        "descriptionshorturl": "https://deemo.fandom.com/index.php?curid=16514",
+        "sha1": "478c50839dffb46e7c7427a91725e5a1033ba639",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2020-09-09T10:22:04Z",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Deemo Reborn Golden Sheets Collection",
+            "source": "mediawiki-metadata"
+          }
+        },
+        "mime": "image/png"
+      },
+      "kind": "collection_cover",
+      "song_titles": [],
+      "related_pages": [
+        "https://deemo.fandom.com/wiki/Golden_Sheets_Collection"
+      ],
+      "collections": [
+        "Golden Sheets Collection"
+      ]
+    },
+    {
+      "source": "fandom",
+      "file_title": "File:Deemo Reborn Greatest Hits Vol.1.png",
+      "info": {
+        "timestamp": "2021-02-12T10:19:34Z",
+        "size": 349712,
+        "width": 390,
+        "height": 428,
+        "url": "https://static.wikia.nocookie.net/deemo/images/8/8f/Deemo_Reborn_Greatest_Hits_Vol.1.png/revision/latest?cb=20210212101934",
+        "descriptionurl": "https://deemo.fandom.com/wiki/File:Deemo_Reborn_Greatest_Hits_Vol.1.png",
+        "descriptionshorturl": "https://deemo.fandom.com/index.php?curid=16972",
+        "sha1": "f34878b01e5c5c4c99b2a64dc555ab7d984df847",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2021-02-12T10:19:34Z",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Deemo Reborn Greatest Hits Vol.1",
+            "source": "mediawiki-metadata"
+          }
+        },
+        "mime": "image/png"
+      },
+      "kind": "collection_cover",
+      "song_titles": [],
+      "related_pages": [
+        "https://deemo.fandom.com/wiki/Greatest_Hits_Vol.1"
+      ],
+      "collections": [
+        "Greatest Hits Vol.1"
+      ]
+    },
+    {
+      "source": "fandom",
+      "file_title": "File:Deemo Reborn Greatest Hits Vol.2.png",
+      "info": {
+        "timestamp": "2021-02-12T10:19:28Z",
+        "size": 294278,
+        "width": 390,
+        "height": 417,
+        "url": "https://static.wikia.nocookie.net/deemo/images/5/52/Deemo_Reborn_Greatest_Hits_Vol.2.png/revision/latest?cb=20210212101928",
+        "descriptionurl": "https://deemo.fandom.com/wiki/File:Deemo_Reborn_Greatest_Hits_Vol.2.png",
+        "descriptionshorturl": "https://deemo.fandom.com/index.php?curid=16973",
+        "sha1": "d04d330a0741ffff69d03c8d9bf987c3a81b3d9c",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2021-02-12T10:19:28Z",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Deemo Reborn Greatest Hits Vol.2",
+            "source": "mediawiki-metadata"
+          }
+        },
+        "mime": "image/png"
+      },
+      "kind": "collection_cover",
+      "song_titles": [],
+      "related_pages": [
+        "https://deemo.fandom.com/wiki/Greatest_Hits_Vol.2"
+      ],
+      "collections": [
+        "Greatest Hits Vol.2"
+      ]
+    },
+    {
+      "source": "fandom",
+      "file_title": "File:Deemo Reborn Stone Monument.png",
+      "info": {
+        "timestamp": "2020-09-09T10:21:59Z",
+        "size": 186758,
+        "width": 416,
+        "height": 450,
+        "url": "https://static.wikia.nocookie.net/deemo/images/0/08/Deemo_Reborn_Stone_Monument.png/revision/latest?cb=20200909102159",
+        "descriptionurl": "https://deemo.fandom.com/wiki/File:Deemo_Reborn_Stone_Monument.png",
+        "descriptionshorturl": "https://deemo.fandom.com/index.php?curid=16513",
+        "sha1": "e6702b4be53ab3fa989d690939450e5be2b2f697",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2020-09-09T10:21:59Z",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Deemo Reborn Stone Monument",
+            "source": "mediawiki-metadata"
+          }
+        },
+        "mime": "image/png"
+      },
+      "kind": "collection_cover",
+      "song_titles": [],
+      "related_pages": [
+        "https://deemo.fandom.com/wiki/Stone_Monument_Collection"
+      ],
+      "collections": [
+        "Stone Monument Collection"
+      ]
+    },
+    {
+      "source": "fandom",
+      "file_title": "File:Deemo Reborn Taiko no Tatsujin Collection.png",
+      "info": {
+        "timestamp": "2021-02-12T10:19:15Z",
+        "size": 323857,
+        "width": 448,
+        "height": 448,
+        "url": "https://static.wikia.nocookie.net/deemo/images/3/3e/Deemo_Reborn_Taiko_no_Tatsujin_Collection.png/revision/latest?cb=20210212101915",
+        "descriptionurl": "https://deemo.fandom.com/wiki/File:Deemo_Reborn_Taiko_no_Tatsujin_Collection.png",
+        "descriptionshorturl": "https://deemo.fandom.com/index.php?curid=16964",
+        "sha1": "0d495e277003cae5cd998db4a9d17554d44f8ec6",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2021-02-12T10:19:15Z",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Deemo Reborn Taiko no Tatsujin Collection",
+            "source": "mediawiki-metadata"
+          }
+        },
+        "mime": "image/png"
+      },
+      "kind": "collection_cover",
+      "song_titles": [],
+      "related_pages": [
+        "https://deemo.fandom.com/wiki/Taiko_no_Tatsujin_Collection"
+      ],
+      "collections": [
+        "Taiko no Tatsujin Collection"
+      ]
+    },
+    {
+      "source": "fandom",
+      "file_title": "File:Deemo Reborn Vocal Collection.png",
+      "info": {
+        "timestamp": "2020-09-09T10:21:53Z",
+        "size": 170155,
+        "width": 377,
+        "height": 420,
+        "url": "https://static.wikia.nocookie.net/deemo/images/8/85/Deemo_Reborn_Vocal_Collection.png/revision/latest?cb=20200909102153",
+        "descriptionurl": "https://deemo.fandom.com/wiki/File:Deemo_Reborn_Vocal_Collection.png",
+        "descriptionshorturl": "https://deemo.fandom.com/index.php?curid=16512",
+        "sha1": "9ccbe26a6406c40991b8a2dfade0c3db02a144e9",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2020-09-09T10:21:53Z",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Deemo Reborn Vocal Collection",
+            "source": "mediawiki-metadata"
+          }
+        },
+        "mime": "image/png"
+      },
+      "kind": "collection_cover",
+      "song_titles": [],
+      "related_pages": [
+        "https://deemo.fandom.com/wiki/Vocal_Collection"
+      ],
+      "collections": [
+        "Vocal Collection"
+      ]
     },
     {
       "source": "fandom",
